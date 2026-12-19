@@ -1,8 +1,8 @@
 # GP-0067 — C07 (Safety Governor) Project State
 
-**Last Updated:** 2026-12-20 (K01–K05 DONE; K06 C08 wire-alignment fixes applied, remote attached)  
+**Last Updated:** 2026-12-20 (K01–K05 DONE; Mahmoud C08 re-verified 27/27 on `538bdd3`)  
 **Owner:** Kareem (Project Lead, owner of C07 — Safety Governor)  
-**Current Task:** `K06` — **`IN PROGRESS`** (C08 offline vector check passed `21/21` by Mahmoud; 3 wire-alignment fixes applied on C07; awaiting Husseini CS canonical package & three-owner `F1` rehearsal)
+**Current Task:** `K06` — **`IN PROGRESS`** (Independent C07 `K00`–`K05` + C07-side `K06` handoff **DONE**; Mahmoud C08 offline re-verification **DONE** — `27/27 passing` on `538bdd3` with zero workarounds; awaiting Husseini CS shared Pydantic contracts & three-owner `F1` rehearsal)
 
 ---
 
@@ -170,7 +170,7 @@ All root source files are treated as **read-only**.
 | `K03` | Final Gate 8 re-evaluation & contract-compatible Ed25519 signing over exact immutable CS reservation | **DONE** | Implemented `governor/signer.py` (separate grant/release keys, drift/generation checks, one-use consent, offline `verify_signed_grant`). Verified **9/9 PASS** in `test_k03_gate8_signing.py`. |
 | `K04` | Signed `RevocationSnapshot` producer (monotonic seq, freshness/trust, negative tests) | **DONE** | Implemented `governor/revocation.py` (monotonic seq, UTF-16 sorted unique IDs, duplicate no-refresh, rollback/conflict 409, restart persistence). Verified **5/5 PASS** in `test_k04_revocation.py`. |
 | `K05` | C07 source audit, immutable decision/authorization tests, `EV-07.1` & `EV-07.3` F0 records | **DONE** | Implemented `governor/audit.py` (11-field `SourceAttestation`, hash chain, checkpoint, `GovernorService` façade) and `scripts/generate_f0_evidence.py`. Verified **3/3 PASS** in `test_k05_audit_and_evidence.py`; generated sanitized `evidence/EV-07.1_f0_decision_audit.json` & `evidence/EV-07.3_f0_grant_metadata.json`. |
-| `K06` | Three-owner handoff & `F1` no-effect rehearsal with Husseini (CS) and Mahmoud (C08/C09) | **IN PROGRESS** | Kareem handoff artifacts READY (`docs/K06_INTEGRATION_HANDOFF.md`, `evidence/K06_test_vectors.json`). Mahmoud confirmed C08 offline verification (`21/21` F0 tests using `public_trust_bundle` only) and raised 3 small wire-alignment items — all 3 fixed on C07 side and covered by regression tests. **Awaiting Husseini (CS) canonical package, confirmation of locked executor/error conventions, and three-owner `F1` rehearsal.** |
+| `K06` | Three-owner handoff & `F1` no-effect rehearsal with Husseini (CS) and Mahmoud (C08/C09) | **IN PROGRESS** | Kareem handoff artifacts READY (`docs/K06_INTEGRATION_HANDOFF.md`, `evidence/K06_test_vectors.json`, commit `538bdd3`). Mahmoud re-verified regenerated vectors against C08 with **zero workarounds** (**`27/27` passing in `1.65s`**, `public_trust_bundle` only). **Awaiting Husseini (CS) shared Pydantic contracts package + confirmation of locked executor/error conventions, then three-owner `F1` rehearsal.** |
 
 ---
 
@@ -211,12 +211,12 @@ All root source files are treated as **read-only**.
 1. **GitHub Remote Connected:** `origin` set to `https://github.com/Kariim14/SCARD-Demo.git` (`branch: main`).
 2. **Peer Integration for K06 / F1 (external dependency):**
    - Husseini's canonical shared Python Pydantic contracts package, confirmation of locked executor IDs & `REVOCATION_FUTURE_TIMESTAMP = 403`, durable CS reservation, approval signing public key, `EV-07.2`, and `EV-08.1` ledger are pending.
-   - Mahmoud (C08/C09) verified K06 public vectors offline (`21/21` isolated F0 tests, zero private keys). Local lab integration noted by Mahmoud on personal machine (`MAHMOUDAHMED`, 8 Linked-Clone VMs, NFR-01 isolated, `*-ip-ready` snapshots; clearly separated from formal university D09 baseline). M02/M03/M04 and three-owner `F1` rehearsal remain pending.
+   - Mahmoud (C08/C09) re-verified regenerated K06 public vectors from commit `538bdd3` against C08 with **zero field stripping or workarounds** (**`27/27` passing in `1.65s`**, `public_trust_bundle` only, zero private keys/seeds, `trust_domain=gp0067-test-enforcement`). Local lab integration noted by Mahmoud on personal machine (`MAHMOUDAHMED`, 8 Linked-Clone VMs, NFR-01 isolated, `*-ip-ready` snapshots; clearly separated from formal university D09 baseline). M02/M03/M04 and three-owner `F1` rehearsal remain pending.
 3. **Formal/Pre-F2 Limitation:** Local prototype scope is project-lead-reported supervisor approval only; original standalone D1–D6/G24 amendment file and evidence register remain unattached for reconciliation prior to any future `F2` live run. `F0`/`F1` simulation never replaces genuine `F2` live evidence.
 
 ### Immediate Next Step
-1. Share the updated `evidence/K06_test_vectors.json`, `docs/K06_INTEGRATION_HANDOFF.md`, and `https://github.com/Kariim14/SCARD-Demo` with Mahmoud (C08/C09) and Husseini (CS).
-2. Reconcile `governor/contracts.py` against Husseini's canonical contracts package prior to the three-owner `F1` rehearsal.
+1. Wait for Husseini (CS) to deliver the canonical shared Python Pydantic contracts package (`schema_version = "1.0"`) and confirm `"gw01-nftables-adapter"` / `"dec01-cowrie-controller"` and `REVOCATION_FUTURE_TIMESTAMP = 403`.
+2. Reconcile `governor/contracts.py` imports against Husseini's canonical contracts package and run the three-owner no-effect `F1` rehearsal with Husseini (CS) and Mahmoud (C08/C09) to close `K06`.
 
 ---
 
@@ -225,6 +225,6 @@ All root source files are treated as **read-only**.
 - [ ] **Husseini (CS):** Confirm canonical shared Python Pydantic contract package & exact version (`schema_version = "1.0"`).
 - [ ] **Husseini (CS):** Confirm exact committed `StateSnapshot` / `ActionProposal` context delivery, durable reservation payload, `approval_binding_hash` attestation, signed-byte persistence, and dispatch ledger (`EV-07.2`, `EV-08.1`).
 - [ ] **Husseini (CS):** Confirm CS relays C07 signed `RevocationSnapshot` unchanged over existing management path.
-- [x] **Mahmoud (C08/C09):** Share public test trust material **only** (never private keys), signing/revocation test vectors, and expected failure behavior. *(Offline C08 check passed `21/21` with `public_trust_bundle` only; 3 wire-alignment fixes applied on C07 side.)*
-- [x] **Mahmoud (C08/C09):** Offline grant verification, revocation trust-domain isolation (`403`), duplicate no-refresh (`200`, stale > 15 s -> `503`), rollback/conflict (`409`), idempotent grant replay (`200`), and rejected-branch absence (`404`) confirmed in isolated F0 C08 tests.
-- [ ] **Mahmoud (C08/C09):** Re-verify updated K06 vectors after the 3 wire-alignment fixes, complete M02/M03/M04, and execute three-owner `F1` rehearsal (`EV-08.2` & simulated `EV-10.x`).
+- [x] **Mahmoud (C08/C09):** Share public test trust material **only** (never private keys), signing/revocation test vectors, and expected failure behavior. *(Re-verified on commit `538bdd3`: `27/27` passing in `1.65s`, zero workarounds, `public_trust_bundle` only.)*
+- [x] **Mahmoud (C08/C09):** Offline grant verification, byte-for-byte canonical match, `201 accepted_applied`, `200` idempotent grant replay, `422` on injected `expected_decoy_state_generation: null`, revocation trust-domain isolation (`403`), duplicate no-refresh (`200`, stale > 15 s -> `503`), rollback/conflict (`409`), `gw01-nftables-adapter`, `REVOCATION_FUTURE_TIMESTAMP = 403`, and rejected-branch absence (`404`) confirmed in isolated F0 C08 tests.
+- [ ] **Mahmoud (C08/C09):** Complete M02/M03/M04 and execute three-owner `F1` rehearsal (`EV-08.2` & simulated `EV-10.x`) once Husseini confirms the shared Pydantic contracts package.
