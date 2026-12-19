@@ -877,21 +877,35 @@ class GatewayService:
         self._require_role(caller_role, READ_ALLOWED_ROLES)
         now_utc = self.clock.now_utc()
         now_str = format_utc_ms(now_utc)
-        rules = [
-            GatewayReadbackActiveRule(
-                nft_rule_handle=r.nft_rule_handle,
-                nft_table_and_chain=r.nft_table_and_chain,
-                nft_subchain=r.nft_subchain,
-                nft_interface=r.nft_interface,
-                comment_tag=r.comment_tag,
-                action_type=r.action_type,  # type: ignore[arg-type]
-                target_asset_id=r.target_asset_id,
-                scope_summary=r.scope_summary,
-                applied_at_utc=r.applied_at_utc,
-                reassessment_due_at_utc=r.reassessment_due_at_utc,
+        rules: list[GatewayReadbackActiveRule] = []
+        has_attempt_lookup = hasattr(self.store, "get_attempt_record")
+        for r in self.executor.list_active_rules():
+            action_type = r.action_type
+            target_asset_id = r.target_asset_id or "unknown"
+            applied_at_utc = r.applied_at_utc
+            if has_attempt_lookup and r.comment_tag.startswith("gp0067:"):
+                parts = r.comment_tag.split(":", 3)
+                if len(parts) == 4:
+                    rec = self.store.get_attempt_record(parts[1], parts[2], parts[3])  # type: ignore[attr-defined]
+                    if rec is not None:
+                        action_type = rec.action_type
+                        target_asset_id = rec.target_asset_id
+                        if applied_at_utc == "1970-01-01T00:00:00.000Z" and rec.applied_at_utc:
+                            applied_at_utc = rec.applied_at_utc
+            rules.append(
+                GatewayReadbackActiveRule(
+                    nft_rule_handle=r.nft_rule_handle,
+                    nft_table_and_chain=r.nft_table_and_chain,
+                    nft_subchain=r.nft_subchain,
+                    nft_interface=r.nft_interface,
+                    comment_tag=r.comment_tag,
+                    action_type=action_type,  # type: ignore[arg-type]
+                    target_asset_id=target_asset_id,
+                    scope_summary=r.scope_summary,
+                    applied_at_utc=applied_at_utc,
+                    reassessment_due_at_utc=r.reassessment_due_at_utc,
+                )
             )
-            for r in self.executor.list_active_rules()
-        ]
         updated_str = (
             format_utc_ms(self.revocation_cache.issued_at)
             if self.revocation_cache.issued_at is not None

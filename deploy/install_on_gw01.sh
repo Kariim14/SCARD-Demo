@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Offline install of GP-0067 C08 Trusted Gateway Adapter on GW-01.
+# Expects gp0067_prototype.iso attached on /dev/sr0 and offline wheels at /opt/gp0067_prep/wheelhouse.
+
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "ERROR: Run with sudo: sudo bash $0" >&2
+  exit 1
+fi
+
+MNT=/mnt/gp0067_proto
+APP_DIR=/opt/gp0067/app
+VENV_DIR=/opt/gp0067/venv
+WHL_DIR=/opt/gp0067_prep/wheelhouse
+DATA_DIR=/var/lib/gp0067-gw
+ETC_DIR=/etc/gp0067
+KEY_DIR=/etc/gp0067/keys
+
+echo "[1/6] Mounting read-only prototype ISO from /dev/sr0..."
+mkdir -p "${MNT}"
+if ! mountpoint -q "${MNT}"; then
+  mount -o ro /dev/sr0 "${MNT}"
+fi
+
+echo "[2/6] Copying application code into ${APP_DIR}..."
+rm -rf "${APP_DIR}"
+mkdir -p "${APP_DIR}" "${DATA_DIR}" "${KEY_DIR}"
+chmod 700 "${KEY_DIR}"
+cp -r "${MNT}/contracts" "${MNT}/gateway" "${MNT}/verifier" "${MNT}/deploy" "${MNT}/pyproject.toml" "${APP_DIR}/"
+chown -R root:root "${APP_DIR}"
+chmod -R a+rX "${APP_DIR}"
+
+echo "[3/6] Creating offline Python venv from ${WHL_DIR}..."
+if [[ ! -d "${VENV_DIR}" ]]; then
+  python3 -m venv "${VENV_DIR}"
+fi
+"${VENV_DIR}/bin/pip" install --no-index --find-links="${WHL_DIR}" \
+  fastapi==0.168.3 uvicorn==0.58.0 pydantic==2.14.4 pydantic-settings==2.16.4 \
+  httpx==0.29.0 cryptography==51.0.1 PyYAML==6.0.5
+
+echo "[4/6] Generating isolated GW-01 Ed25519 source key (if absent)..."
+"${VENV_DIR}/bin/python" "${APP_DIR}/deploy/generate_local_lab_keys.py" \
+  --key-id gw01-source-key-01 \
+  --issuer GW-01 \
+  --purpose source_evidence \
+  --trust-domain gp0067-enforcement \
+  --priv-out "${KEY_DIR}/gw01_source_ed25519.pem" \
+  --pub-out "${ETC_DIR}/gw01_source_pub.json"
+
+if [[ ! -f "${ETC_DIR}/trust_bundle.json" ]]; then
+  # Provision empty bundle until Kareem's real C07 public bundle is loaded.
+  # C08 fails closed on any execute/rollback request when bundle has no C07 key.
+  echo '{}' > "${ETC_DIR}/trust_bundle.json"
+  chmod 644 "${ETC_DIR}/trust_bundle.json"
+fi
+
+echo "[5/6] Installing systemd unit gp0067-gw.service..."
+cat <<'EOF' > /etc/systemd/system/gp0067-gw.service
+[Unit]
+Description=GP-0067 C08 Trusted Gateway Adapter (GW-01)
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/gp0067/app
+Environment=PYTHONPATH=/opt/gp0067/app
+Environment=GP0067_GW_DB_PATH=/var/lib/gp0067-gw/gateway.db
+Environment=GP0067_GW_TRUST_BUNDLE_PATH=/etc/gp0067/trust_bundle.json
+Environment=GP0067_GW_TRUST_DOMAIN=gp0067-enforcement
+Environment=GP0067_GW_SOURCE_KEY_PATH=/etc/gp0067/keys/gw01_source_ed25519.pem
+Environment=GP0067_GW_SOURCE_KEY_ID=gw01-source-key-01
+Environment=GP0067_GW_EXECUTOR_MODE=nftables
+Environment=GP0067_GW_NFT_POLICY_VERSION=v1.3
+Environment=GP0067_GW_ALLOW_ISOLATED_LOCAL_CLOCK=true
+Environment=GP0067_GW_HOST=0.0.0.0
+Environment=GP0067_GW_PORT=8443
+ExecStart=/opt/gp0067/venv/bin/python -m gateway.main
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable --now gp0067-gw.service
+
+echo "[6/6] Unmounting ISO..."
+umount "${MNT}" || true
+systemctl --no-pager status gp0067-gw.service | head -n 15
+echo "DONE: GW-01 C08 deployed offline. Run: sudo bash ${APP_DIR}/deploy/preflight_ev01_2.sh --role gw01"

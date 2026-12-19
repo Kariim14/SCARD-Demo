@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Offline install of GP-0067 C09 Independent Verifier on VER-01.
+# Expects gp0067_prototype.iso attached on /dev/sr0 and offline wheels at /opt/gp0067_prep/wheelhouse.
+
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "ERROR: Run with sudo: sudo bash $0" >&2
+  exit 1
+fi
+
+MNT=/mnt/gp0067_proto
+APP_DIR=/opt/gp0067/app
+VENV_DIR=/opt/gp0067/venv
+WHL_DIR=/opt/gp0067_prep/wheelhouse
+DATA_DIR=/var/lib/gp0067-ver
+ETC_DIR=/etc/gp0067
+KEY_DIR=/etc/gp0067/keys
+
+echo "[1/6] Mounting read-only prototype ISO from /dev/sr0..."
+mkdir -p "${MNT}"
+if ! mountpoint -q "${MNT}"; then
+  mount -o ro /dev/sr0 "${MNT}"
+fi
+
+echo "[2/6] Copying application code into ${APP_DIR}..."
+rm -rf "${APP_DIR}"
+mkdir -p "${APP_DIR}" "${DATA_DIR}" "${KEY_DIR}"
+chmod 700 "${KEY_DIR}"
+cp -r "${MNT}/contracts" "${MNT}/gateway" "${MNT}/verifier" "${MNT}/deploy" "${MNT}/pyproject.toml" "${APP_DIR}/"
+chown -R root:root "${APP_DIR}"
+chmod -R a+rX "${APP_DIR}"
+
+echo "[3/6] Creating offline Python venv from ${WHL_DIR}..."
+if [[ ! -d "${VENV_DIR}" ]]; then
+  python3 -m venv "${VENV_DIR}"
+fi
+"${VENV_DIR}/bin/pip" install --no-index --find-links="${WHL_DIR}" \
+  fastapi==0.168.3 uvicorn==0.58.0 pydantic==2.14.4 pydantic-settings==2.16.4 \
+  httpx==0.29.0 cryptography==51.0.1 PyYAML==6.0.5
+
+echo "[4/6] Generating isolated VER-01 Ed25519 source key (separate from GW-01)..."
+"${VENV_DIR}/bin/python" "${APP_DIR}/deploy/generate_local_lab_keys.py" \
+  --key-id ver01-source-key-01 \
+  --issuer VER-01 \
+  --purpose source_evidence \
+  --trust-domain gp0067-enforcement \
+  --priv-out "${KEY_DIR}/ver01_source_ed25519.pem" \
+  --pub-out "${ETC_DIR}/ver01_source_pub.json"
+
+echo "[5/6] Installing systemd unit gp0067-ver.service..."
+cat <<'EOF' > /etc/systemd/system/gp0067-ver.service
+[Unit]
+Description=GP-0067 C09 Independent Verifier (VER-01)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/gp0067/app
+Environment=PYTHONPATH=/opt/gp0067/app
+Environment=GP0067_VER_DB_PATH=/var/lib/gp0067-ver/verifier.db
+Environment=GP0067_VER_SOURCE_KEY_PATH=/etc/gp0067/keys/ver01_source_ed25519.pem
+Environment=GP0067_VER_SOURCE_KEY_ID=ver01-source-key-01
+Environment=GP0067_VER_GW_READBACK_URL=http://10.67.60.1:8443
+Environment=GP0067_VER_ALLOW_ISOLATED_LOCAL_CLOCK=true
+Environment=GP0067_VER_HOST=10.67.60.10
+Environment=GP0067_VER_PORT=8444
+ExecStart=/opt/gp0067/venv/bin/python -m verifier.main
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable --now gp0067-ver.service
+
+echo "[6/6] Unmounting ISO..."
+umount "${MNT}" || true
+systemctl --no-pager status gp0067-ver.service | head -n 15
+echo "DONE: VER-01 C09 deployed offline. Run: sudo bash ${APP_DIR}/deploy/preflight_ev01_2.sh --role ver01"

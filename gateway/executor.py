@@ -341,8 +341,20 @@ class LinuxNftablesExecutor:
                         iface = str(right)
                     elif "payload" in left:
                         pl = left["payload"]
-                        key = f"{pl.get('protocol')}.{pl.get('field')}"
-                        scope[key] = right
+                        proto = str(pl.get("protocol", ""))
+                        fld = str(pl.get("field", ""))
+                        if proto == "ip" and fld == "saddr":
+                            scope["source_ip"] = right
+                        elif proto == "ip" and fld == "daddr":
+                            scope["dest_ip"] = right
+                        elif proto in ("tcp", "udp") and fld == "dport":
+                            scope["protocol"] = proto
+                            scope["dest_port"] = int(right) if isinstance(right, (int, str)) and str(right).isdigit() else right
+                        elif proto == "ip" and fld == "protocol" and right == "icmp":
+                            scope["protocol"] = "icmp"
+                            scope["dest_port"] = None
+                        else:
+                            scope[f"{proto}.{fld}"] = right
                 elif "drop" in expr:
                     scope["verdict"] = "drop"
             records.append(
@@ -353,7 +365,7 @@ class LinuxNftablesExecutor:
                     nft_interface=iface,
                     comment_tag=comment,
                     action_type="A2_block_flow",
-                    target_asset_id="",
+                    target_asset_id="unknown",
                     scope_summary=scope,
                     applied_at_utc="1970-01-01T00:00:00.000Z",
                     reassessment_due_at_utc="1970-01-01T00:00:00.000Z",
