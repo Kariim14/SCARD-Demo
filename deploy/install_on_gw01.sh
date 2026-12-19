@@ -87,6 +87,20 @@ EOF
 systemctl daemon-reload
 systemctl enable --now gp0067-gw.service
 
+echo "Waiting up to 20s for gp0067-gw.service on 127.0.0.1:8443..."
+GW_READY=0
+for _ in $(seq 1 20); do
+  if curl -sf --max-time 2 -H "X-GP0067-Caller-Role: verifier_readonly" http://127.0.0.1:8443/api/v1/gateway/ruleset/readback >/dev/null 2>&1; then
+    GW_READY=1
+    break
+  fi
+  sleep 1
+done
+if [[ "${GW_READY}" -ne 1 ]]; then
+  echo "WARNING: gp0067-gw.service did not respond on 127.0.0.1:8443 within 20s"
+  journalctl -u gp0067-gw.service -n 30 --no-pager || true
+fi
+
 echo "[6/6] Unmounting ISO..."
 umount "${MNT}" || true
 systemctl --no-pager status gp0067-gw.service | head -n 15

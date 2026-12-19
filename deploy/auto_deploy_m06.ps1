@@ -117,7 +117,7 @@ try {
 
     & $runCmd -VmName "GW-01" -Username $Username -SecurePassword $securePw -LogPath $gwLog `
         -LoginFirst -BootWaitSeconds $BootWaitSeconds -TimeoutSeconds 300 `
-        -Command "sudo -k -S sh -c 'mkdir -p /mnt && (mountpoint -q /mnt || mount -o ro /dev/sr0 /mnt) && bash /mnt/deploy/m06_run_gw01.sh'" `
+        -Command "sudo -k -S sh -c 'mkdir -p /mnt/gp0067_proto && (mountpoint -q /mnt/gp0067_proto || mount -o ro /dev/sr0 /mnt/gp0067_proto) && cp /mnt/gp0067_proto/deploy/m06_run_gw01.sh /tmp/m06_run_gw01.sh && bash /tmp/m06_run_gw01.sh'" `
         -SendSudoPassword `
         -PassMarker "===GP0067_RESULT:GW01:PASS===" `
         -FailMarker "===GP0067_RESULT:GW01:FAIL:\d+==="
@@ -131,7 +131,7 @@ try {
 
     & $runCmd -VmName "VER-01" -Username $Username -SecurePassword $securePw -LogPath $verLog `
         -LoginFirst -BootWaitSeconds $BootWaitSeconds -TimeoutSeconds 300 `
-        -Command "sudo -k -S sh -c 'mkdir -p /mnt && (mountpoint -q /mnt || mount -o ro /dev/sr0 /mnt) && bash /mnt/deploy/m06_run_ver01.sh'" `
+        -Command "sudo -k -S sh -c 'mkdir -p /mnt/gp0067_proto && (mountpoint -q /mnt/gp0067_proto || mount -o ro /dev/sr0 /mnt/gp0067_proto) && cp /mnt/gp0067_proto/deploy/m06_run_ver01.sh /tmp/m06_run_ver01.sh && bash /tmp/m06_run_ver01.sh'" `
         -SendSudoPassword `
         -PassMarker "===GP0067_RESULT:VER01:PASS===" `
         -FailMarker "===GP0067_RESULT:VER01:FAIL:\d+==="

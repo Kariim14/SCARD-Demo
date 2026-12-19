@@ -77,6 +77,20 @@ EOF
 systemctl daemon-reload
 systemctl enable --now gp0067-ver.service
 
+echo "Waiting up to 20s for gp0067-ver.service on 10.67.60.10:8444..."
+VER_READY=0
+for _ in $(seq 1 20); do
+  if curl -sf --max-time 2 -H "X-GP0067-Caller-Role: monitoring_readonly" http://10.67.60.10:8444/api/v1/verifier/health >/dev/null 2>&1; then
+    VER_READY=1
+    break
+  fi
+  sleep 1
+done
+if [[ "${VER_READY}" -ne 1 ]]; then
+  echo "WARNING: gp0067-ver.service did not respond on 10.67.60.10:8444 within 20s"
+  journalctl -u gp0067-ver.service -n 30 --no-pager || true
+fi
+
 echo "[6/6] Unmounting ISO..."
 umount "${MNT}" || true
 systemctl --no-pager status gp0067-ver.service | head -n 15

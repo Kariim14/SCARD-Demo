@@ -16,9 +16,8 @@ if [[ "${EUID}" -ne 0 ]]; then
   exit 1
 fi
 
-cp /mnt/deploy/install_on_gw01.sh /tmp/install_on_gw01.sh
+cp /mnt/gp0067_proto/deploy/install_on_gw01.sh /tmp/install_on_gw01.sh
 chmod +x /tmp/install_on_gw01.sh
-umount /mnt || true
 
 bash /tmp/install_on_gw01.sh
 RC_INST=$?
