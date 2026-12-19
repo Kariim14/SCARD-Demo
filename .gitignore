@@ -1,0 +1,40 @@
+# Python / virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Security / secrets / keys / raw logs / VM images
+*.key
+*.pem
+*.p12
+*.pfx
+*.jwk
+.env
+.env.*
+*.log
+*.pcap
+*.pcapng
+*.vmdk
+*.vdi
+*.qcow2
+*.ova
+*.iso
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local read-only reference documents & large archives (kept locally, not pushed)
+GP0067_C07_Antigravity_Implementation_Prompt_v2.md
+GP0067_Project_I_Consolidated_Working_Draft.pdf
+GP0067_Project_I_Kareem_Independent_Work_Order.md
+Kareem_Final_Design_Handoff_v1.6.zip

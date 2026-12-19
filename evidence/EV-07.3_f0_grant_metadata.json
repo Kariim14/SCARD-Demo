@@ -1,0 +1,55 @@
+{
+  "evidence_id": "EV-07.3",
+  "provenance": {
+    "evidence_mode": "F0_synthetic_unit_test",
+    "live_lab_evidence": false,
+    "physical_effect_invoked": false,
+    "trust_domain": "gp0067-test-enforcement",
+    "schema_version": "1.0",
+    "policy_version": "policy-test-v1.0",
+    "catalog_version": "catalog-lab9-v1.0",
+    "run_id": "fixture-run-001",
+    "limitations": [
+      "Generated in isolated F0 local prototype using synthetic fixtures and test-only ephemeral keys.",
+      "Does NOT satisfy genuine F2 live D16 evidence, CS/C08 dispatch ledgers (EV-08.1/08.2), or 10s sustained verification (EV-10.x)."
+    ]
+  },
+  "positive_grant": {
+    "action_id": "fixture-action-allow",
+    "authorization_id": "auth-f0-allow-001",
+    "attempt_id": "att-f0-allow-001",
+    "governor_decision_id": "gd-f0-001",
+    "intended_executor": "gw01-nftables-adapter",
+    "expected_enforcement_generation": 1,
+    "approval_required": false,
+    "approval_reference": null,
+    "issued_at": "2026-12-19T12:00:00.000Z",
+    "authorization_expires_at_utc": "2026-12-19T12:00:30.000Z",
+    "restriction_ttl_seconds": 300,
+    "signed_authorization": {
+      "record_type": "SignedAuthorization",
+      "purpose": "execution_authorization",
+      "issuer": "C07",
+      "key_id": "test-c07-grant-key-01",
+      "algorithm": "Ed25519",
+      "payload_digest": "sha256:698aac2d41fa2bf2519fda0e9549b5eda1640e3bacaf1750bc06b573537c67e8",
+      "approval_binding_hash": null,
+      "signature": "u2KYMCQdfmkLOLrye07hD95vwssDqdm5y3uPZ5R4ISZ-2g2AIAG8t_h7HgxgB5HvSpcIjFMta1-YZX4_xCn4CQ"
+    },
+    "offline_verification": {
+      "valid": true,
+      "reason_code": "OK",
+      "payload_digest": "sha256:698aac2d41fa2bf2519fda0e9549b5eda1640e3bacaf1750bc06b573537c67e8"
+    }
+  },
+  "rejected_branch_grant_absent": {
+    "action_id": "fixture-action-deny",
+    "decision": "REJECT",
+    "signed_grant_issued": false,
+    "peer_ledger_coordination_pending": [
+      "EV-07.2 (CS)",
+      "EV-08.1 (CS)",
+      "EV-08.2 (C08)"
+    ]
+  }
+}

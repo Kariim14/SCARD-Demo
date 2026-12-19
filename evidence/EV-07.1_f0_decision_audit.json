@@ -1,0 +1,455 @@
+{
+  "evidence_id": "EV-07.1",
+  "provenance": {
+    "evidence_mode": "F0_synthetic_unit_test",
+    "live_lab_evidence": false,
+    "physical_effect_invoked": false,
+    "trust_domain": "gp0067-test-enforcement",
+    "schema_version": "1.0",
+    "policy_version": "policy-test-v1.0",
+    "catalog_version": "catalog-lab9-v1.0",
+    "run_id": "fixture-run-001",
+    "limitations": [
+      "Generated in isolated F0 local prototype using synthetic fixtures and test-only ephemeral keys.",
+      "Does NOT satisfy genuine F2 live D16 evidence, CS/C08 dispatch ledgers (EV-08.1/08.2), or 10s sustained verification (EV-10.x)."
+    ]
+  },
+  "decisions": [
+    {
+      "branch": "allow_optional_a2",
+      "expected": "ADMIT",
+      "observed": "ADMIT",
+      "record": {
+        "schema_version": "1.0",
+        "decision_id": "gd-f0-001",
+        "run_id": "fixture-run-001",
+        "action_id": "fixture-action-allow",
+        "state_id": "fixture-state-001",
+        "policy_version": "policy-test-v1.0",
+        "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+        "action_hash": "sha256:d07a38314fd229bb6e692e0a0e7fd16c7ce66bcc1e12dceb2689e4fc5c1e329f",
+        "reviewed_context_hash": "sha256:3ee7ba329d54c46baf978a99daf4b155ea3e1bed4b052aed2bcef21b3efca7a4",
+        "evidence_references": [
+          {
+            "record_type": "ActionProposal",
+            "record_id": "fixture-action-allow"
+          },
+          {
+            "record_type": "IncidentObservation",
+            "run_id": "fixture-run-001",
+            "source_id": "fixture-source-001",
+            "event_id": "fixture-event-001"
+          },
+          {
+            "record_type": "StateSnapshot",
+            "record_id": "fixture-state-001"
+          }
+        ],
+        "evaluated_at": "2026-12-19T12:00:00.000Z",
+        "decision": "ADMIT",
+        "reason": "All gates 1-7 passed (eligibility only; L0 explicit low-impact policy requires no consent)",
+        "approval_required": false,
+        "approval_reference": null
+      }
+    },
+    {
+      "branch": "deny_required_dependency_a2",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "grant_issued": false,
+      "signing_blocked": true,
+      "record": {
+        "schema_version": "1.0",
+        "decision_id": "gd-f0-002",
+        "run_id": "fixture-run-001",
+        "action_id": "fixture-action-deny",
+        "state_id": "fixture-state-001",
+        "policy_version": "policy-test-v1.0",
+        "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+        "action_hash": "sha256:47562425d66cd3f088d0375e3c5ff152f829e0af9e3eda4eacf65bbbb8e5d070",
+        "reviewed_context_hash": "sha256:e1369b6ba427527ead77db05b2dcdcd9c5622db1fbcb247c1bd817b50dd4289a",
+        "evidence_references": [
+          {
+            "record_type": "ActionProposal",
+            "record_id": "fixture-action-deny"
+          },
+          {
+            "record_type": "IncidentObservation",
+            "run_id": "fixture-run-001",
+            "source_id": "fixture-source-001",
+            "event_id": "fixture-event-001"
+          },
+          {
+            "record_type": "StateSnapshot",
+            "record_id": "fixture-state-001"
+          }
+        ],
+        "evaluated_at": "2026-12-19T12:00:00.000Z",
+        "decision": "REJECT",
+        "reason": "REQUIRED_DEPENDENCY_BLOCKED: Candidate A2 rule blocks required dependency: dep-biz-order-api",
+        "approval_required": false,
+        "approval_reference": null
+      }
+    },
+    {
+      "branch": "missing_critical_context",
+      "expected": "ESCALATE",
+      "observed": "ESCALATE",
+      "grant_issued": false,
+      "record": {
+        "schema_version": "1.0",
+        "decision_id": "gd-f0-003",
+        "run_id": "fixture-run-001",
+        "action_id": "fixture-action-escalate",
+        "state_id": "fixture-state-001",
+        "policy_version": "policy-test-v1.0",
+        "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+        "action_hash": "sha256:ab071e235a5c0dad8db2a7872f67d7ffb077742e2384a48a9ea090c01b049edf",
+        "reviewed_context_hash": "sha256:775fa4feaf03b4acbea10ef25121f8f81b083409d62686963ccc9df731e090d7",
+        "evidence_references": [
+          {
+            "record_type": "ActionProposal",
+            "record_id": "fixture-action-escalate"
+          },
+          {
+            "record_type": "IncidentObservation",
+            "run_id": "fixture-run-001",
+            "source_id": "fixture-source-001",
+            "event_id": "fixture-event-001"
+          },
+          {
+            "record_type": "StateSnapshot",
+            "record_id": "fixture-state-001"
+          }
+        ],
+        "evaluated_at": "2026-12-19T12:00:00.000Z",
+        "decision": "ESCALATE",
+        "reason": "MISSING_DEPENDENCY_MODEL: Critical dependency_reference None missing or mismatched",
+        "approval_required": false,
+        "approval_reference": null
+      }
+    }
+  ],
+  "audit_chain_verification": {
+    "valid": true,
+    "record_count": 6,
+    "reason_code": "OK"
+  },
+  "audit_records": [
+    {
+      "schema_version": "1.0",
+      "audit_id": "aud-c07-000001-738adbdc",
+      "run_id": null,
+      "action_id": null,
+      "event_id": null,
+      "source_id": null,
+      "approval_request_id": null,
+      "approval_id": null,
+      "attempt_id": null,
+      "authorization_id": null,
+      "timestamp_utc": "2026-12-19T12:00:00.000Z",
+      "recorded_at": null,
+      "actor_id": "governor-001",
+      "actor_type": "service",
+      "lifecycle_stage": "revocation",
+      "status": "recorded",
+      "decision": null,
+      "reason": "Issued RevocationSnapshot seq=1 for gp0067-test-enforcement",
+      "error_code": null,
+      "policy_version": null,
+      "model_version": null,
+      "evidence_references": [],
+      "source_attestation": {
+        "record_type": "AuditRecord",
+        "purpose": "source_evidence",
+        "issuer": "C07",
+        "stream_id": "c07-governor-audit",
+        "stream_epoch": 1,
+        "source_key_id": "test-c07-audit-key-01",
+        "algorithm": "Ed25519",
+        "audit_seq": 1,
+        "prev_record_hash": null,
+        "payload_digest": "sha256:8eae0347551194fe8f5f116be56b470d412611c8977b940b3b7298ce4760a06f",
+        "signature": "JePGtI0jnp79dKiZMNlBzUbWgC8Scm-eOkR5bYFkociI8_wdsMtYO7y2PUMSMo2P6ENKRpEAlUA15AXm_q3kCw"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "audit_id": "aud-c07-000002-3ead773c",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-allow",
+      "event_id": null,
+      "source_id": null,
+      "approval_request_id": null,
+      "approval_id": null,
+      "attempt_id": null,
+      "authorization_id": null,
+      "timestamp_utc": "2026-12-19T12:00:00.000Z",
+      "recorded_at": null,
+      "actor_id": "governor-001",
+      "actor_type": "service",
+      "lifecycle_stage": "governor_decision",
+      "status": "recorded",
+      "decision": "ADMIT",
+      "reason": "All gates 1-7 passed (eligibility only; L0 explicit low-impact policy requires no consent)",
+      "error_code": null,
+      "policy_version": "policy-test-v1.0",
+      "model_version": null,
+      "evidence_references": [
+        {
+          "record_type": "GovernorDecision",
+          "record_id": "gd-f0-001"
+        },
+        {
+          "record_type": "ActionProposal",
+          "record_id": "fixture-action-allow"
+        },
+        {
+          "record_type": "IncidentObservation",
+          "run_id": "fixture-run-001",
+          "source_id": "fixture-source-001",
+          "event_id": "fixture-event-001"
+        },
+        {
+          "record_type": "StateSnapshot",
+          "record_id": "fixture-state-001"
+        }
+      ],
+      "source_attestation": {
+        "record_type": "AuditRecord",
+        "purpose": "source_evidence",
+        "issuer": "C07",
+        "stream_id": "c07-governor-audit",
+        "stream_epoch": 1,
+        "source_key_id": "test-c07-audit-key-01",
+        "algorithm": "Ed25519",
+        "audit_seq": 2,
+        "prev_record_hash": "sha256:26a093ec6fc87b4ea07198668f73f0b10ce2e5682d2328b31414d43a1e21f3fe",
+        "payload_digest": "sha256:00885bb10ecc45d8de7be55bf875056176146c7d0ea7ff5cbbcdc0d812c40308",
+        "signature": "nhOyVJeciV2yU5Ysl2QVlI6JUMQelHY0ljs6cCuAbfWZiWBG1V8otz8JF88EFryNViDySHqwiMDPSF4TicARDw"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "audit_id": "aud-c07-000003-b8a41b2b",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-allow",
+      "event_id": null,
+      "source_id": null,
+      "approval_request_id": null,
+      "approval_id": null,
+      "attempt_id": "att-f0-allow-001",
+      "authorization_id": "auth-f0-allow-001",
+      "timestamp_utc": "2026-12-19T12:00:00.000Z",
+      "recorded_at": null,
+      "actor_id": "governor-001",
+      "actor_type": "service",
+      "lifecycle_stage": "authorization",
+      "status": "succeeded",
+      "decision": "ADMIT",
+      "reason": "Signed immutable grant with key_id=test-c07-grant-key-01",
+      "error_code": null,
+      "policy_version": "policy-test-v1.0",
+      "model_version": null,
+      "evidence_references": [
+        {
+          "record_type": "GovernorDecision",
+          "record_id": "gd-f0-001"
+        },
+        {
+          "record_type": "SignedAuthorization",
+          "record_id": "auth-f0-allow-001"
+        }
+      ],
+      "source_attestation": {
+        "record_type": "AuditRecord",
+        "purpose": "source_evidence",
+        "issuer": "C07",
+        "stream_id": "c07-governor-audit",
+        "stream_epoch": 1,
+        "source_key_id": "test-c07-audit-key-01",
+        "algorithm": "Ed25519",
+        "audit_seq": 3,
+        "prev_record_hash": "sha256:07a6d122804b01cbdfeb6ca860a91dedec48b63317573be77ec2ac4953b15d1d",
+        "payload_digest": "sha256:988580a9503fdf535e13e4b45094b62f1117f9bb964fdb4004439d2160c86d5b",
+        "signature": "phJKdPfTDIFJZsVdM5x_NlCMMjH66Lm0YXryqJgvQjT-nTmlDt2yQiYLigD77_K9l6Rja8xX4zgo4_YnUepoAw"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "audit_id": "aud-c07-000004-594c6b66",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-deny",
+      "event_id": null,
+      "source_id": null,
+      "approval_request_id": null,
+      "approval_id": null,
+      "attempt_id": null,
+      "authorization_id": null,
+      "timestamp_utc": "2026-12-19T12:00:00.000Z",
+      "recorded_at": null,
+      "actor_id": "governor-001",
+      "actor_type": "service",
+      "lifecycle_stage": "governor_decision",
+      "status": "rejected",
+      "decision": "REJECT",
+      "reason": "REQUIRED_DEPENDENCY_BLOCKED: Candidate A2 rule blocks required dependency: dep-biz-order-api",
+      "error_code": null,
+      "policy_version": "policy-test-v1.0",
+      "model_version": null,
+      "evidence_references": [
+        {
+          "record_type": "GovernorDecision",
+          "record_id": "gd-f0-002"
+        },
+        {
+          "record_type": "ActionProposal",
+          "record_id": "fixture-action-deny"
+        },
+        {
+          "record_type": "IncidentObservation",
+          "run_id": "fixture-run-001",
+          "source_id": "fixture-source-001",
+          "event_id": "fixture-event-001"
+        },
+        {
+          "record_type": "StateSnapshot",
+          "record_id": "fixture-state-001"
+        }
+      ],
+      "source_attestation": {
+        "record_type": "AuditRecord",
+        "purpose": "source_evidence",
+        "issuer": "C07",
+        "stream_id": "c07-governor-audit",
+        "stream_epoch": 1,
+        "source_key_id": "test-c07-audit-key-01",
+        "algorithm": "Ed25519",
+        "audit_seq": 4,
+        "prev_record_hash": "sha256:b6e6e6d16715c7a2eb32e5c7c9b9964ef2ae8d0fcc3334ad1398c690d972e809",
+        "payload_digest": "sha256:ed941848633bda2a07d5a3aab0b626a667d16b55893dc9c3e40c3ea80a9f9dc3",
+        "signature": "S9aSMlw_UHxipq641-oFV9Ol4UwQX7Fc7NZ5EU2-2abpojauCQ8w-6fC65MpC_G7Fywb4xvsO9zOlZKPy6ELCw"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "audit_id": "aud-c07-000005-2129debd",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-deny",
+      "event_id": null,
+      "source_id": null,
+      "approval_request_id": null,
+      "approval_id": null,
+      "attempt_id": "att-f0-deny-001",
+      "authorization_id": "auth-f0-deny-001",
+      "timestamp_utc": "2026-12-19T12:00:00.000Z",
+      "recorded_at": null,
+      "actor_id": "governor-001",
+      "actor_type": "service",
+      "lifecycle_stage": "authorization",
+      "status": "rejected",
+      "decision": null,
+      "reason": "Cannot sign grant for non-ADMIT decision 'REJECT'",
+      "error_code": "DECISION_NOT_ADMIT",
+      "policy_version": "policy-test-v1.0",
+      "model_version": null,
+      "evidence_references": [
+        {
+          "record_type": "GovernorDecision",
+          "record_id": "gd-f0-002"
+        }
+      ],
+      "source_attestation": {
+        "record_type": "AuditRecord",
+        "purpose": "source_evidence",
+        "issuer": "C07",
+        "stream_id": "c07-governor-audit",
+        "stream_epoch": 1,
+        "source_key_id": "test-c07-audit-key-01",
+        "algorithm": "Ed25519",
+        "audit_seq": 5,
+        "prev_record_hash": "sha256:54b283c4480f7dd715d60da8289ce9d34f4cd930df88c22a4660b1d9bd7b6fdb",
+        "payload_digest": "sha256:22744865c4b8da68212006824e4bcce912bc59b02551f2dab2e2e90de6ca7085",
+        "signature": "nzad3-35LzrIDCVqU0sN8k9y0ViKAujmHc6SFLrJ7kk3_955IqNYZSu4qliZfe3ewEjWK1jj4XB2xW1LVLk4Bw"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "audit_id": "aud-c07-000006-5d96123c",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-escalate",
+      "event_id": null,
+      "source_id": null,
+      "approval_request_id": null,
+      "approval_id": null,
+      "attempt_id": null,
+      "authorization_id": null,
+      "timestamp_utc": "2026-12-19T12:00:00.000Z",
+      "recorded_at": null,
+      "actor_id": "governor-001",
+      "actor_type": "service",
+      "lifecycle_stage": "governor_decision",
+      "status": "recorded",
+      "decision": "ESCALATE",
+      "reason": "MISSING_DEPENDENCY_MODEL: Critical dependency_reference None missing or mismatched",
+      "error_code": null,
+      "policy_version": "policy-test-v1.0",
+      "model_version": null,
+      "evidence_references": [
+        {
+          "record_type": "GovernorDecision",
+          "record_id": "gd-f0-003"
+        },
+        {
+          "record_type": "ActionProposal",
+          "record_id": "fixture-action-escalate"
+        },
+        {
+          "record_type": "IncidentObservation",
+          "run_id": "fixture-run-001",
+          "source_id": "fixture-source-001",
+          "event_id": "fixture-event-001"
+        },
+        {
+          "record_type": "StateSnapshot",
+          "record_id": "fixture-state-001"
+        }
+      ],
+      "source_attestation": {
+        "record_type": "AuditRecord",
+        "purpose": "source_evidence",
+        "issuer": "C07",
+        "stream_id": "c07-governor-audit",
+        "stream_epoch": 1,
+        "source_key_id": "test-c07-audit-key-01",
+        "algorithm": "Ed25519",
+        "audit_seq": 6,
+        "prev_record_hash": "sha256:5d5a8c48ad69a9b394c4692bee07f411c7397c5a42fa56623f20c52199a739b5",
+        "payload_digest": "sha256:995ca89f94322e009302fdc7324810525c81f23d40bbe4544ae9f5377cc2a74b",
+        "signature": "DkSngwyZ9OFWxHZxExo_uJhevS1CRBeOfQLyVskZidUiLnm5Wj8ModZpYamWzgMBhJAgOawxFFVnfL93Lg5_AQ"
+      }
+    }
+  ],
+  "checkpoint": {
+    "schema_version": "1.0",
+    "stream_id": "c07-governor-audit",
+    "stream_epoch": 1,
+    "checkpoint_seq": 6,
+    "checkpoint_hash": "sha256:e8af80492479c8c75568a57b5dbbdfcf8cc440aa0befe2fb7e886a66f6e2effc",
+    "issued_at": "2026-12-19T12:00:00.000Z",
+    "previous_checkpoint_hash": null,
+    "attestation": {
+      "record_type": "SourceCheckpoint",
+      "purpose": "source_checkpoint",
+      "issuer": "C07",
+      "stream_id": "c07-governor-audit",
+      "stream_epoch": 1,
+      "source_key_id": "test-c07-checkpoint-key-01",
+      "algorithm": "Ed25519",
+      "audit_seq": 6,
+      "prev_record_hash": null,
+      "payload_digest": "sha256:de6ff27689a30f00ee581bc4a5d73750384932e8aa9df27d061d07b8a90286fe",
+      "signature": "Mu8pf_RgvbJQ0biG9WZdVQzXo97Y8XY4Sx0kmiG4evHNMmKajK8EgfNWvkvZhYKk7W23SrDdatUqdKhk_qIWCA"
+    }
+  }
+}

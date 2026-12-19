@@ -1,0 +1,267 @@
+{
+  "provenance": {
+    "evidence_mode": "F0_synthetic_unit_test",
+    "live_lab_evidence": false,
+    "physical_effect_invoked": false,
+    "trust_domain": "gp0067-test-enforcement",
+    "schema_version": "1.0",
+    "policy_version": "policy-test-v1.0",
+    "catalog_version": "catalog-lab9-v1.0",
+    "run_id": "fixture-run-001",
+    "limitations": [
+      "Generated in isolated F0 local prototype using synthetic fixtures and test-only ephemeral keys.",
+      "Does NOT satisfy genuine F2 live D16 evidence, CS/C08 dispatch ledgers (EV-08.1/08.2), or 10s sustained verification (EV-10.x)."
+    ]
+  },
+  "warning": "PUBLIC TEST KEYS AND TEST VECTORS ONLY (trust_domain=gp0067-test-enforcement). Never trust in real lab or production.",
+  "public_trust_bundle": {
+    "test-policy-key-01": {
+      "issuer": "policy-admin",
+      "purpose": "policy_bundle",
+      "algorithm": "Ed25519",
+      "trust_domain": "gp0067-test-enforcement",
+      "public_key_b64url": "YC0t35NuIHYKRNCJ2iHcggxNdBN7EZsUwLsceGCCMWo"
+    },
+    "test-c07-grant-key-01": {
+      "issuer": "C07",
+      "purpose": "execution_authorization",
+      "algorithm": "Ed25519",
+      "trust_domain": "gp0067-test-enforcement",
+      "public_key_b64url": "9GS6q6Jg7hGqzzjCUDmAAEx1Gj3RG4Pigk6_h5HAa1I"
+    },
+    "test-c07-release-key-01": {
+      "issuer": "C07",
+      "purpose": "restriction_release",
+      "algorithm": "Ed25519",
+      "trust_domain": "gp0067-test-enforcement",
+      "public_key_b64url": "vvHT008HqmReSJU8u_XKNKS8u3IvG0zOYGxU5RkcqZY"
+    },
+    "test-c07-revocation-key-01": {
+      "issuer": "C07",
+      "purpose": "authorization_revocation",
+      "algorithm": "Ed25519",
+      "trust_domain": "gp0067-test-enforcement",
+      "public_key_b64url": "o-g6aCgL0BJF7YTH5QvuG2HSoz9iyAV6FVjbqeEpyDw"
+    },
+    "test-cs-approval-key-01": {
+      "issuer": "CS",
+      "purpose": "human_approval",
+      "algorithm": "Ed25519",
+      "trust_domain": "gp0067-test-enforcement",
+      "public_key_b64url": "6pqC5sFd90WOD6KkH3RhQJboYnQkMkacmUdW3vIbxNA"
+    },
+    "test-c07-audit-key-01": {
+      "issuer": "C07",
+      "purpose": "source_evidence",
+      "algorithm": "Ed25519",
+      "trust_domain": "gp0067-test-enforcement",
+      "public_key_b64url": "qAA4MihnvspvbJUG6b5h9Z_ekYIpFqXK0BYKPC7M70Q"
+    },
+    "test-c07-checkpoint-key-01": {
+      "issuer": "C07",
+      "purpose": "source_checkpoint",
+      "algorithm": "Ed25519",
+      "trust_domain": "gp0067-test-enforcement",
+      "public_key_b64url": "oBP8oqq9lD8N9mj5qw_vEp0JSqsvmw2ssk7joBnuTd0"
+    }
+  },
+  "vectors": {
+    "action_intent_allow_a2": {
+      "schema_version": "1.0",
+      "purpose": "action_intent",
+      "intent_kind": "execute",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-allow",
+      "target_asset_id": "WS-01",
+      "inventory_reference": "inventory-lab9-v1.0",
+      "catalog_version": "catalog-lab9-v1.0",
+      "intended_executor": "gw01-nftables-adapter",
+      "action_type": "A2_block_flow",
+      "parameters": {
+        "source_asset_id": "WS-01",
+        "dest_asset_id": "APP-01",
+        "source_ip": "10.67.20.20",
+        "dest_ip": "10.67.30.10",
+        "interface": "if-client",
+        "protocol": "tcp",
+        "dest_port": 22,
+        "match_ephemeral_source_port": false,
+        "traffic_states": [
+          "new",
+          "established"
+        ],
+        "insert_before_stateful_accept": true,
+        "direction": "forward",
+        "rule_action": "drop"
+      },
+      "preconditions": [
+        "scope_and_paths_confirmed",
+        "stable_authorized_asset_identity"
+      ],
+      "expected_postconditions": [
+        "matching_new_and_established_flow_blocked",
+        "unrelated_traffic_preserved"
+      ],
+      "ttl_seconds": 300,
+      "compensation_policy": {
+        "rollback_supported": true,
+        "on_ttl_expiry": "retain_and_trigger_reassessment"
+      }
+    },
+    "action_hash_allow_a2": "sha256:d07a38314fd229bb6e692e0a0e7fd16c7ce66bcc1e12dceb2689e4fc5c1e329f",
+    "reviewed_context_hash_allow_a2": "sha256:3ee7ba329d54c46baf978a99daf4b155ea3e1bed4b052aed2bcef21b3efca7a4",
+    "material_context_hash_allow_a2": "sha256:53feac1e68916a800241805abf6e7b3f2db0c5951533d935691f685850b58063",
+    "signed_grant_allow_a2": {
+      "schema_version": "1.0",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-allow",
+      "attempt_id": "att-f0-allow-001",
+      "authorization_id": "auth-f0-allow-001",
+      "governor_decision_id": "gd-f0-001",
+      "intended_executor": "gw01-nftables-adapter",
+      "action_type": "A2_block_flow",
+      "target_asset_id": "WS-01",
+      "inventory_reference": "inventory-lab9-v1.0",
+      "catalog_version": "catalog-lab9-v1.0",
+      "state_id": "fixture-state-001",
+      "parameters": {
+        "source_asset_id": "WS-01",
+        "dest_asset_id": "APP-01",
+        "source_ip": "10.67.20.20",
+        "dest_ip": "10.67.30.10",
+        "interface": "if-client",
+        "protocol": "tcp",
+        "dest_port": 22,
+        "match_ephemeral_source_port": false,
+        "traffic_states": [
+          "new",
+          "established"
+        ],
+        "insert_before_stateful_accept": true,
+        "direction": "forward",
+        "rule_action": "drop"
+      },
+      "compensation_policy": {
+        "rollback_supported": true,
+        "on_ttl_expiry": "retain_and_trigger_reassessment"
+      },
+      "policy_version": "policy-test-v1.0",
+      "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+      "action_hash": "sha256:d07a38314fd229bb6e692e0a0e7fd16c7ce66bcc1e12dceb2689e4fc5c1e329f",
+      "reviewed_context_hash": "sha256:3ee7ba329d54c46baf978a99daf4b155ea3e1bed4b052aed2bcef21b3efca7a4",
+      "evidence_references": [
+        {
+          "record_type": "ActionProposal",
+          "record_id": "fixture-action-allow"
+        },
+        {
+          "record_type": "IncidentObservation",
+          "run_id": "fixture-run-001",
+          "source_id": "fixture-source-001",
+          "event_id": "fixture-event-001"
+        },
+        {
+          "record_type": "StateSnapshot",
+          "record_id": "fixture-state-001"
+        }
+      ],
+      "expected_enforcement_generation": 1,
+      "approval_required": false,
+      "approval_reference": null,
+      "issued_at": "2026-12-19T12:00:00.000Z",
+      "authorization_expires_at_utc": "2026-12-19T12:00:30.000Z",
+      "restriction_ttl_seconds": 300,
+      "signed_authorization": {
+        "record_type": "SignedAuthorization",
+        "purpose": "execution_authorization",
+        "issuer": "C07",
+        "key_id": "test-c07-grant-key-01",
+        "algorithm": "Ed25519",
+        "payload_digest": "sha256:698aac2d41fa2bf2519fda0e9549b5eda1640e3bacaf1750bc06b573537c67e8",
+        "approval_binding_hash": null,
+        "signature": "u2KYMCQdfmkLOLrye07hD95vwssDqdm5y3uPZ5R4ISZ-2g2AIAG8t_h7HgxgB5HvSpcIjFMta1-YZX4_xCn4CQ"
+      }
+    },
+    "signed_grant_canonical_utf8": "{\"action_hash\":\"sha256:d07a38314fd229bb6e692e0a0e7fd16c7ce66bcc1e12dceb2689e4fc5c1e329f\",\"action_id\":\"fixture-action-allow\",\"action_type\":\"A2_block_flow\",\"approval_reference\":null,\"approval_required\":false,\"attempt_id\":\"att-f0-allow-001\",\"authorization_expires_at_utc\":\"2026-12-19T12:00:30.000Z\",\"authorization_id\":\"auth-f0-allow-001\",\"catalog_version\":\"catalog-lab9-v1.0\",\"compensation_policy\":{\"on_ttl_expiry\":\"retain_and_trigger_reassessment\",\"rollback_supported\":true},\"evidence_references\":[{\"record_id\":\"fixture-action-allow\",\"record_type\":\"ActionProposal\"},{\"event_id\":\"fixture-event-001\",\"record_type\":\"IncidentObservation\",\"run_id\":\"fixture-run-001\",\"source_id\":\"fixture-source-001\"},{\"record_id\":\"fixture-state-001\",\"record_type\":\"StateSnapshot\"}],\"expected_enforcement_generation\":1,\"governor_decision_id\":\"gd-f0-001\",\"intended_executor\":\"gw01-nftables-adapter\",\"inventory_reference\":\"inventory-lab9-v1.0\",\"issued_at\":\"2026-12-19T12:00:00.000Z\",\"parameters\":{\"dest_asset_id\":\"APP-01\",\"dest_ip\":\"10.67.30.10\",\"dest_port\":22,\"direction\":\"forward\",\"insert_before_stateful_accept\":true,\"interface\":\"if-client\",\"match_ephemeral_source_port\":false,\"protocol\":\"tcp\",\"rule_action\":\"drop\",\"source_asset_id\":\"WS-01\",\"source_ip\":\"10.67.20.20\",\"traffic_states\":[\"new\",\"established\"]},\"policy_hash\":\"sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417\",\"policy_version\":\"policy-test-v1.0\",\"restriction_ttl_seconds\":300,\"reviewed_context_hash\":\"sha256:3ee7ba329d54c46baf978a99daf4b155ea3e1bed4b052aed2bcef21b3efca7a4\",\"run_id\":\"fixture-run-001\",\"schema_version\":\"1.0\",\"signed_authorization\":{\"algorithm\":\"Ed25519\",\"approval_binding_hash\":null,\"issuer\":\"C07\",\"key_id\":\"test-c07-grant-key-01\",\"purpose\":\"execution_authorization\",\"record_type\":\"SignedAuthorization\"},\"state_id\":\"fixture-state-001\",\"target_asset_id\":\"WS-01\"}",
+    "revocation_snapshot_seq1": {
+      "schema_version": "1.0",
+      "record_type": "RevocationSnapshot",
+      "purpose": "authorization_revocation",
+      "issuer": "C07",
+      "key_id": "test-c07-revocation-key-01",
+      "algorithm": "Ed25519",
+      "trust_domain": "gp0067-test-enforcement",
+      "sequence": 1,
+      "issued_at": "2026-12-19T12:00:00.000Z",
+      "revoked_authorization_ids": [],
+      "revoked_key_ids": [],
+      "payload_digest": "sha256:3f88b8c7f1218b8b2305ff587df6f12e7bb5a493574e9af3959874016bd31967",
+      "signature": "1pYdh5t32vHI3RZdj5NjtTcbAIaol3RNNAfZUgbBuiwd_dlDtY2qJEcqj828O3uKLGbmc91oKl_9rf_iNXHuDQ"
+    },
+    "revocation_canonical_utf8": "{\"algorithm\":\"Ed25519\",\"issued_at\":\"2026-12-19T12:00:00.000Z\",\"issuer\":\"C07\",\"key_id\":\"test-c07-revocation-key-01\",\"purpose\":\"authorization_revocation\",\"record_type\":\"RevocationSnapshot\",\"revoked_authorization_ids\":[],\"revoked_key_ids\":[],\"schema_version\":\"1.0\",\"sequence\":1,\"trust_domain\":\"gp0067-test-enforcement\"}",
+    "rejected_decision": {
+      "schema_version": "1.0",
+      "decision_id": "gd-f0-002",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-deny",
+      "state_id": "fixture-state-001",
+      "policy_version": "policy-test-v1.0",
+      "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+      "action_hash": "sha256:47562425d66cd3f088d0375e3c5ff152f829e0af9e3eda4eacf65bbbb8e5d070",
+      "reviewed_context_hash": "sha256:e1369b6ba427527ead77db05b2dcdcd9c5622db1fbcb247c1bd817b50dd4289a",
+      "evidence_references": [
+        {
+          "record_type": "ActionProposal",
+          "record_id": "fixture-action-deny"
+        },
+        {
+          "record_type": "IncidentObservation",
+          "run_id": "fixture-run-001",
+          "source_id": "fixture-source-001",
+          "event_id": "fixture-event-001"
+        },
+        {
+          "record_type": "StateSnapshot",
+          "record_id": "fixture-state-001"
+        }
+      ],
+      "evaluated_at": "2026-12-19T12:00:00.000Z",
+      "decision": "REJECT",
+      "reason": "REQUIRED_DEPENDENCY_BLOCKED: Candidate A2 rule blocks required dependency: dep-biz-order-api",
+      "approval_required": false,
+      "approval_reference": null
+    },
+    "escalated_decision": {
+      "schema_version": "1.0",
+      "decision_id": "gd-f0-003",
+      "run_id": "fixture-run-001",
+      "action_id": "fixture-action-escalate",
+      "state_id": "fixture-state-001",
+      "policy_version": "policy-test-v1.0",
+      "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+      "action_hash": "sha256:ab071e235a5c0dad8db2a7872f67d7ffb077742e2384a48a9ea090c01b049edf",
+      "reviewed_context_hash": "sha256:775fa4feaf03b4acbea10ef25121f8f81b083409d62686963ccc9df731e090d7",
+      "evidence_references": [
+        {
+          "record_type": "ActionProposal",
+          "record_id": "fixture-action-escalate"
+        },
+        {
+          "record_type": "IncidentObservation",
+          "run_id": "fixture-run-001",
+          "source_id": "fixture-source-001",
+          "event_id": "fixture-event-001"
+        },
+        {
+          "record_type": "StateSnapshot",
+          "record_id": "fixture-state-001"
+        }
+      ],
+      "evaluated_at": "2026-12-19T12:00:00.000Z",
+      "decision": "ESCALATE",
+      "reason": "MISSING_DEPENDENCY_MODEL: Critical dependency_reference None missing or mismatched",
+      "approval_required": false,
+      "approval_reference": null
+    }
+  }
+}
