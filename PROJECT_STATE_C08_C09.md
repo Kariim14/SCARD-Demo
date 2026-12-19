@@ -1,0 +1,66 @@
+# PROJECT_STATE — GP-0067 Local Prototype (Mahmoud: Mini Lab, C08, C09)
+
+**Last Updated:** 2026-12-20
+**Owner:** Mahmoud Ahmed Ibrahim Ahmed Abdelmageed (`CY Lead`)
+**Active Local Lab Host:** `MAHMOUDAHMED` (Dell G15 5520, i7-12700H, `15.69 GB` RAM, `D:\` `11.1 GB` free, VirtualBox `7.2.6r172322`, `8.75 GB` total 8-VM Linked-Clone profile — boot active slice only, e.g., `GW-01 + WS-01 + VER-01 + CTRL-01` = `5 GB`).
+**Formal Baseline Note:** University `64 GB` workstation (`CY-01`) remains the formal SDD/evaluation baseline. Local prototype runs are **never** confused with formal `D09` university experiments.
+**Git Remote:** `https://github.com/Kariim14/SCARD-Demo.git` (branch `mahmoud/c08-c09`, branched from `origin/main`)
+
+## Verified Local Lab Snapshots (`D:\GP0067_Lab\VMs\`, `NFR-01` Isolated)
+
+| VM | RAM | Network / Static IP | Snapshot Name | UUID |
+|---|---|---|---|---|
+| `GP0067-BASE` | Base | `nic1=none`, ISO ejected | `clean-base-no-nat` | `f2878b63-07b8-4c23-88db-9b39680d6989` |
+| `GW-01` | `1024 MB` | 7 `intnet` NICs (`if-attack`..`if-verification`, `10.67.10.1`..`10.67.60.1`, default-DROP) | `gw01-base-drop` | `f4b26bae-9bdd-4b87-83b0-811ae7df21f1` |
+| `WS-01` | `1024 MB` | `gp0067-client` (`10.67.20.20/24`) | `ws01-ip-ready` | `eb64cf6c-df35-43b4-ab5f-77b618d74038` |
+| `VER-01` | `1024 MB` | `gp0067-verif` (`10.67.60.10/24`) | `ver01-ip-ready` | `a49defb5-4241-40d7-88b5-b34c4aec795f` |
+| `CTRL-01` | `2048 MB` | `gp0067-mgmt` (`10.67.50.10/24` + `10.67.50.20/24`) | `ctrl01-ip-ready` | `e11aba55-8824-464e-8394-0d3ab9fc2fad` |
+| `BENIGN-01` | `768 MB` | `gp0067-client` (`10.67.20.10/24`) | `benign01-ip-ready` | `74e16514-a26d-4b58-9d6e-e182bae2e4e1` |
+| `APP-01` | `1024 MB` | `gp0067-business` (`10.67.30.10/24`) | `app01-ip-ready` | `c735eaff-9628-4828-bb72-bf07ecd2101f` |
+| `DB-01` | `1024 MB` | `gp0067-database` (`10.67.31.20/24`) | `db01-ip-ready` | `16b16e2e-5db7-456b-8e2d-a4924ae0e4af` |
+| `DEC-01` | `1024 MB` | `gp0067-decoy` (`10.67.40.10/24`) | `dec01-ip-ready` | `162e2966-384c-4050-8ab4-a6d12cc218b9` |
+
+*(Linux user in all 8 VMs: `gp0067`; Ubuntu Server `26.04.1 LTS`, `Python 3.14`; 31 offline wheels in `/opt/gp0067_prep/wheelhouse/`.)*
+
+## Task Tracker
+
+| Task | Description | Status | Verification / Notes |
+|---|---|---|---|
+| `M00` | Local lab state locked in, 7 `*-ip-ready` snapshots taken | `DONE` | All 9 snapshots verified via `VBoxManage`; `D:\` free `11.1 GB`. See `docs/M00_Local_Demo_Plan.md`. |
+| `Env Prep` | Local repo layout, `.gitignore`, `pyproject.toml`, `.venv`, deps, smoke test | `DONE` | `3 passed in 0.82s` (`tests/test_env_smoke.py`). Exact package versions match wheelhouse. |
+| `M01` | Shared `contracts/` (RFC 8785 JCS + Ed25519 + strict Pydantic v2) & `C08` validation boundary + FastAPI scaffold + Kareem `K06` interop | `DONE` | `21 passed, 1 warning in 1.11s` (`test_m01_gateway_validation.py` + `test_k06_kareem_interop.py` + smoke). `F0` isolated tests only — not live evidence. |
+| `M02` | `C08` durable SQLite WAL ledger, intent-before-effect, 11-field `source_attestation` hash chain, `LinuxNftablesExecutor` + `NoEffectFakeExecutor`, `NFR-09` reconciliation | `DONE` | `27 passed, 1 warning in 2.22s` (all 6 `M02` tests + 21 prior tests). Thread-safe `RLock` + `check_same_thread=False`. `F0` only — not live evidence. |
+| `M03` | `C09` independent job & cycle/result evaluator (`SustainedWindowEvaluator`, D1/D2 precedence, monotonic clock) | `NEXT` | Independent of `M01`/`M02` and AI (`F0`). |
+| `M04` | `C09` independent SQLite WAL source ledger, 32-field `R16` correlation, 11-field `source_attestation` | `PENDING` | Depends on `M03`. |
+| `M05` | Three-owner integration rehearsal (`F1`) with Husseini & Kareem | `PENDING` | Requires canonical `contracts` merge + Kareem real test grant via Husseini. No physical effect. |
+| `M06` | Deploy `C08` on `GW-01` & `C09` on `VER-01` via read-only `.iso` + five-step isolation preflight (`EV-01.2`) | `PENDING` | Boot active slice only (`5 GB`). Keep `NFR-01` zero-NAT. |
+| `M07` | Local `D16` prototype run: one authorized gateway `nftables` action + independent verifier observation | `PENDING` | Clearly labeled local prototype run (distinct from formal university `D09` run). |
+
+## Environment & Package Versions
+
+- Host Python: `Python 3.13.2` (`.venv\`) — guest VMs: `Python 3.14` (offline wheels in `/opt/gp0067_prep/wheelhouse/`)
+- `fastapi==0.168.3`, `uvicorn==0.58.0`, `pydantic==2.14.4`, `pydantic-settings==2.16.4`, `httpx==0.29.0`, `cryptography==51.0.1`, `PyYAML==6.0.5`, `pytest==9.2.0`
+
+## Test Execution Log
+
+| Date | Mode | Command | Result | Notes |
+|---|---|---|---|---|
+| 2026-12-19 | `F0` (env smoke) | `& ".\.venv\Scripts\python.exe" -m pytest -v` | `3 passed in 0.82s` (`exit=0`) | Environment check only; not live evidence. |
+| 2026-12-20 | `F0` (`M01` + `K06` + `M02` + smoke) | `& ".\.venv\Scripts\python.exe" -m pytest -v` | `27 passed, 1 warning in 2.22s` (`exit=0`) | Adds 6 `M02` tests: SQLite WAL restart persistence + immutable `applied_at_utc` + `UNIQUE(authorization_id)` + revocation anti-rollback, 11-field `source_attestation` hash chain + `SourceCheckpoint` + replay non-mutation, `NFR-09` crash-after-apply / crash-before-apply / scope-mismatch reconciliation, and `LinuxNftablesExecutor` mock-runner argv & JSON readback parser. `F0` only — not live evidence. |
+| 2026-12-20 | `F0` (`K06 @ 538bdd3` raw interop + `M01` + `M02` + smoke) | `& ".\.venv\Scripts\python.exe" -m pytest -v` | `27 passed, 1 warning in 1.65s` (`exit=0`) | Synced `evidence/K06_test_vectors.json` directly from the shared repo (`Kariim14/SCARD-Demo@538bdd3`, public keys only, 0 private-key/seed hits). Raw grant accepted with canonical `gw01-nftables-adapter` and zero field stripping (`201`/`200` replay); negative regression check rejects injected `expected_decoy_state_generation: null` (`422`). `F0` only — not live evidence. |
+
+## Open Blockers & External Dependencies
+
+1. **Kareem `K06` wire alignment items — RESOLVED on `Kariim14/SCARD-Demo@538bdd3` (`F0` re-verified):**
+   - `signed_grant_allow_a2` strictly omits unselected `expected_decoy_state_generation` and unset transport fields (`dispatched_by`, `dispatched_at_utc`); raw grant passes `C08` with zero stripping (`201`/`200`), and injecting `expected_decoy_state_generation: null` fails strict `422`.
+   - Canonical `intended_executor` locked to `"gw01-nftables-adapter"` (`A2`/`A3`/`A7`) and `"dec01-cowrie-controller"` (`A1`).
+   - `REVOCATION_FUTURE_TIMESTAMP` HTTP status aligned to `403`.
+   - *Remaining external confirmation:* awaiting Husseini's confirmation of `"gw01-nftables-adapter"`/`"dec01-cowrie-controller"` and `REVOCATION_FUTURE_TIMESTAMP = 403` in the shared Pydantic contracts package for `F1`.
+2. **Drive Sync command:** Use `python "D:\college\7th Term\Project I\Drive_sync.py" pull|push` whenever syncing Drive.
+3. **GitHub remote:** Waiting for repo URL from Mahmoud.
+4. **Husseini canonical `contracts` merge:** Required before `M05` (`F1` rehearsal).
+5. **Ali static Cowrie (`DEC-01` / `EV-04`) & `ATT-01` Kali VM:** Pending separately; do not block `C08`/`C09` build.
+
+## Next Task
+
+- Start **`M03`** (`C09` Independent Verifier job model, `SustainedWindowEvaluator` 10s monotonic window, D1/D2 precedence, explicit `not_applicable`/`unknown`/`ineffective`, and FastAPI endpoints).
