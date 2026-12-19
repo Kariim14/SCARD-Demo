@@ -11,7 +11,7 @@ param(
     [string]$IsoPath = "D:\GP0067_Lab\ISOs\gp0067_prototype.iso",
     [string]$ReportsDir = "D:\GP0067_Lab\Reports",
     [string]$Username = "gp0067",
-    [int]$BootWaitSeconds = 45,
+    [int]$BootWaitSeconds = 180,
     [switch]$ShowGui,
     [switch]$SkipSnapshots
 )
@@ -40,7 +40,7 @@ function Stop-VmCleanly {
     if (-not (Test-VmRunning -VmName $VmName)) { return }
     Write-Host "[$VmName] Sending graceful sudo poweroff..." -ForegroundColor Cyan
     try {
-        & $vbox controlvm $VmName keyboardputstring "sudo -S poweroff" | Out-Null
+        & $vbox controlvm $VmName keyboardputstring "sudo -k -S poweroff" | Out-Null
         Start-Sleep -Milliseconds 120
         & $vbox controlvm $VmName keyboardputscancode 1c 9c | Out-Null
         Start-Sleep -Milliseconds 800
@@ -68,7 +68,7 @@ function Stop-VmCleanly {
     }
     Write-Warning "[$VmName] Sending acpipowerbutton fallback..."
     & $vbox controlvm $VmName acpipowerbutton | Out-Null
-    $deadline2 = (Get-Date).AddSeconds(30)
+    $deadline2 = (Get-Date).AddSeconds(60)
     while ((Get-Date) -lt $deadline2) {
         if (-not (Test-VmRunning -VmName $VmName)) {
             Write-Host "[$VmName] Powered off via ACPI." -ForegroundColor Green
@@ -99,9 +99,11 @@ try {
         if (Test-Path $lp) { Remove-Item -Path $lp -Force }
     }
 
-    # Configure serial log file & attach prototype ISO (zero extra NICs!)
+    # Configure serial log file, 1 vCPU (NEM stability), & attach prototype ISO (zero extra NICs!)
     foreach ($pair in @(@{ Name = "GW-01"; Log = $gwLog }, @{ Name = "VER-01"; Log = $verLog })) {
-        Write-Host "[$($pair.Name)] Configuring serial log + prototype ISO..." -ForegroundColor Cyan
+        Write-Host "[$($pair.Name)] Configuring serial log + prototype ISO (1 vCPU for Windows NEM stability)..." -ForegroundColor Cyan
+        & $vbox modifyvm $pair.Name --cpus 1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Failed to set --cpus 1 on $($pair.Name)" }
         & $vbox modifyvm $pair.Name --uart1 0x3F8 4 --uart-mode1 file $pair.Log | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "Failed to configure UART1 on $($pair.Name)" }
         & $vbox storageattach $pair.Name --storagectl "SATA" --port 1 --device 0 --type dvddrive --medium $IsoPath | Out-Null
