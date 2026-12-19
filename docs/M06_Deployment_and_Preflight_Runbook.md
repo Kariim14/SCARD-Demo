@@ -17,13 +17,29 @@
 ## 2. Built Read-Only Prototype ISO (Attached to Powered-Off `GW-01` & `VER-01`)
 
 - **ISO Path:** `D:\GP0067_Lab\ISOs\gp0067_prototype.iso`
-- **Size:** `360,448` bytes (`ISO9660 + Joliet`, VolumeName `GP0067_PROTO`, LF endings normalized on `.sh` files, zero `.pem`/`.db`/`__pycache__`)
-- **SHA-256:** `25a6ccbfa1d7f6d9970f1ac2355fc92a6664b6352226eea844e00dbdb3332c1d`
+- **Size:** `378,880` bytes (`ISO9660 + Joliet`, VolumeName `GP0067_PROTO`, LF endings normalized on `.sh` files, includes `m06_run_gw01.sh` & `m06_run_ver01.sh`, zero `.pem`/`.db`/`__pycache__`)
+- **SHA-256:** `03be477cda1627621671243614237135fac1e3d16a80e2a2dd697e8d3a855f86`
 - **Verified Attachments:**
   - `GW-01`: `SATA-1-0="D:\GP0067_Lab\ISOs\gp0067_prototype.iso"` (`nic1..nic7=intnet`, `nic8=none`)
   - `VER-01`: `SATA-1-0="D:\GP0067_Lab\ISOs\gp0067_prototype.iso"` (`nic1=intnet`, `nic2..nic8=none`)
 
-## 3. Exact In-VM Console Commands (`PENDING IN-VM EXECUTION`)
+## 3. Option A (Recommended): One-Command Zero-Typing Auto-Deploy (`NFR-01` Safe)
+
+Run **one** PowerShell command on Windows (enter `gp0067` password **once**, hidden in memory; zero typing inside VirtualBox; zero extra NICs — uses `--uart-mode1 file` + `keyboardputstring`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "D:\college\7th Term\Project I\gp0067_prototype\deploy\auto_deploy_m06.ps1"
+```
+
+What it automates:
+1. Attaches `gp0067_prototype.iso` + serial log files (`D:\GP0067_Lab\Reports\gw01_m06_serial.log` & `ver01_m06_serial.log`).
+2. Boots `GW-01` headless (`1024 MB`), verifies login+sudo handshake, runs `install_on_gw01.sh` + `preflight_ev01_2.sh --role gw01`, checks `===GP0067_RESULT:GW01:PASS===`.
+3. Keeps `GW-01` running, boots `VER-01` headless (`1024 MB`; `2 GB` total slice), runs `install_on_ver01.sh` + `preflight_ev01_2.sh --role ver01`, checks `===GP0067_RESULT:VER01:PASS===`.
+4. Cleanly powers off both VMs, turns `--uart1 off`, detaches ISO, and takes snapshots `gw01-c08-ready` & `ver01-c09-ready`.
+
+*(For future `M07` commands, reuse `deploy\run_vm_cmd.ps1` directly.)*
+
+## 4. Option B (Manual Fallback): Exact In-VM Console Commands (`PENDING IN-VM EXECUTION`)
 
 Log in as user `gp0067` inside each VM console (boot only `GW-01` + `VER-01` = `2 GB` RAM first, or add `WS-01` = `3 GB` RAM for the `ws01` boundary check).
 
