@@ -148,4 +148,14 @@ comparison. Live D16 and the real C09 integration remain pending.
   - `pytest tests/test_m05_h07_three_owner_integration.py -v`: `1 passed, 1 warning in 8.53s`
 - See `docs/H07_Integration_Handoff_Return_Report.md` and `docs/M07_Local_Prototype_Evidence_Summary.md` for full evidence manifests, scope limitations, and open joint dependencies.
 
+## C07 M07 Live-VM Pipeline Wiring (Kareem)
+
+**Status: WIRED locally (`PENDING VM RE-RUN` on `MAHMOUDAHMED`).** See `PROJECT_STATE_C07.md` for full C07 tracking.
+
+- Audited `origin/main@a3fd151`: confirmed in-process `F1` (`scard_cs/` + `tests/test_m05_h07_three_owner_integration.py`) already used real `governor/`, whereas the live 4-VM `M07` scripts omitted `governor/` and `config/` from `gp0067_prototype.iso` and `deploy/m07_gw01_driver.py` fabricated hardcoded admit/tamper-reject envelopes.
+- Added `SystemClock` (`governor/clock.py`), pure-Python RFC 8785 JCS fallback (`governor/canonical.py` for offline VM wheelhouses without `rfc8785`), `build_local_demo_catalogue()` (`governor/policy.py`, keeping `build_default_lab9_catalogue()` unchanged), and `config/local_demo_policy_bundle.json`.
+- Updated `deploy/build_prototype_iso.ps1`, `deploy/install_on_gw01.sh`, `deploy/m07_run_gw01_prep.sh` (LF normalized), and rewrote `deploy/m07_gw01_driver.py` to run real Kareem C07 Gates 1–8 (6 purpose-separated ephemeral keys wiped on `postcheck`, signed `PolicyBundle`, real `RevocationManager` seq 1–2, Gate 5 `REJECT` with Gate 8 `403` refusal and zero dispatch, defense-in-depth C08 tamper probe `403`, real L0 `ADMIT` + Gate 8 grant for `WS-01 -> APP-01:8080`, `SourceCheckpoint`, and verified audit chain).
+- Verification on Python 3.12.10: `generate_f0_evidence.py` exit 0; `pytest tests/unit -v` → **`51 passed in 1.50s`**; `pytest` C08/C09/K06/shared contracts → **`65 passed, 46 subtests passed in 5.91s`** (`0` failed, `0` skipped).
+- `evidence/m07_local_prototype_manifest.json` was **not** modified; Mahmoud must pull `main`, rebuild `gp0067_prototype.iso`, and re-run `deploy/auto_run_m07.ps1` to capture live `F2` `c07_evidence`.
+
 

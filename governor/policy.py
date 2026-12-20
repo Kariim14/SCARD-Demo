@@ -566,6 +566,74 @@ def build_default_lab9_catalogue(
     )
 
 
+def build_local_demo_catalogue(
+    *,
+    catalog_version: str = "catalog-local-demo-v1.0",
+) -> InventoryCatalogueStore:
+    """Build local-demo catalogue extending lab9 with M07 APP-01 HTTP/health ports.
+
+    - Adds APP-01 exposed ports tcp:8080 (synthetic target) and tcp:8081 (health).
+    - Adds WS-01 -> APP-01:tcp:8080 as optional (eligible for L0 A2_block_flow).
+    - Adds VER-01 -> APP-01:tcp:8081 as required (protected business health check).
+    """
+    base = build_default_lab9_catalogue(catalog_version=catalog_version)
+    assets = dict(base.assets)
+    app01 = assets["APP-01"]
+    assets["APP-01"] = AssetRecord(
+        asset_id=app01.asset_id,
+        subnet=app01.subnet,
+        ip_addresses=app01.ip_addresses,
+        gateway_interface=app01.gateway_interface,
+        trust_assumption=app01.trust_assumption,
+        owner_component=app01.owner_component,
+        exposed_ports=app01.exposed_ports + (("tcp", 8080), ("tcp", 8081)),
+    )
+    dependency_links = base.dependency_links + (
+        DependencyLink(
+            "ws01_app01_local_demo_http",
+            "WS-01",
+            "APP-01",
+            "tcp",
+            8080,
+            "optional",
+            "non_critical_workstation_access",
+            True,
+        ),
+        DependencyLink(
+            "dep-biz-local-demo-health",
+            "VER-01",
+            "APP-01",
+            "tcp",
+            8081,
+            "required",
+            "critical_business_workflow",
+            False,
+        ),
+    )
+    inv_digest = _digest_for("inventory-local-demo-v1.0", {"assets": sorted(assets.keys())})
+    dep_digest = _digest_for(
+        "deps-local-demo-v1.0",
+        {
+            "links": [
+                f"{l.dependency_id}:{l.source_asset_id}->{l.dest_asset_id}:{l.protocol}:{l.port}"
+                for l in dependency_links
+            ]
+        },
+    )
+    return InventoryCatalogueStore(
+        inventory_reference="inventory-local-demo-v1.0",
+        inventory_digest=inv_digest,
+        dependency_reference="deps-local-demo-v1.0",
+        dependency_digest=dep_digest,
+        catalog_version=catalog_version,
+        assets=assets,
+        dependency_links=dependency_links,
+        allowlist_profiles=base.allowlist_profiles,
+        decoy_profiles=base.decoy_profiles,
+        approved_a0_sources=base.approved_a0_sources,
+    )
+
+
 def approval_level_max(a: ApprovalLevel, b: ApprovalLevel) -> ApprovalLevel:
     order = {"L0": 0, "L1": 1, "L2": 2}
     return a if order[a] >= order[b] else b

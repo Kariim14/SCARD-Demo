@@ -8,6 +8,7 @@ An untrusted clock fails closed for affected privileged operations.
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Protocol, runtime_checkable
@@ -68,6 +69,22 @@ class FixedTestClock:
 
     def set_trusted(self, trusted: bool) -> None:
         self._trusted = trusted
+
+
+@dataclass
+class SystemClock:
+    """Host UTC + monotonic clock for isolated local VM deployments."""
+
+    trusted: bool = True
+
+    def now_utc(self) -> datetime:
+        return datetime.now(timezone.utc)
+
+    def monotonic_seconds(self) -> float:
+        return time.monotonic()
+
+    def is_trusted(self) -> bool:
+        return self.trusted
 
 
 def format_utc_ms(dt: datetime) -> str:

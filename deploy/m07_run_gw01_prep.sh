@@ -15,8 +15,8 @@ if ! mountpoint -q "${MNT}"; then
   mount -o ro /dev/sr0 "${MNT}"
 fi
 
-echo "[GW-01] Syncing updated prototype code from ISO..."
-cp -r "${MNT}/contracts" "${MNT}/gateway" "${MNT}/verifier" "${MNT}/deploy" "${APP_DIR}/"
+echo "[GW-01] Syncing updated prototype code (incl. real C07 governor + config) from ISO..."
+cp -r "${MNT}/contracts" "${MNT}/gateway" "${MNT}/verifier" "${MNT}/governor" "${MNT}/config" "${MNT}/deploy" "${APP_DIR}/"
 chmod -R a+rX "${APP_DIR}"
 
 echo "[GW-01] Adding temporary scoped M07 baseline forward rules (AFTER ct state established,related accept)..."
@@ -27,7 +27,7 @@ if ! nft list chain inet filter forward | grep -q "m07-baseline-ver-app-8081"; t
   nft add rule inet filter forward iifname "if-verification" ip saddr 10.67.60.10 ip daddr 10.67.30.10 tcp dport 8081 accept comment '"m07-baseline-ver-app-8081"'
 fi
 
-echo "[GW-01] Running M07 driver prep (ephemeral local-demo trust bundle + revocation snapshot)..."
+echo "[GW-01] Running M07 driver prep (real C07 signed policy bundle + local-demo trust bundle + revocation seq=1)..."
 PYTHONPATH="${APP_DIR}" "${VENV_PY}" "${APP_DIR}/deploy/m07_gw01_driver.py" prep
 
 echo "===GP0067_RESULT:GW01_PREP:PASS==="

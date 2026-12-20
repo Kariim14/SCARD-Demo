@@ -7,7 +7,7 @@ revocation snapshots, and tamper-evident source-attested audit logging.
 """
 
 from .audit import GovernorAuditLogger, GovernorService, verify_audit_chain
-from .clock import Clock, FixedTestClock, format_utc_ms, parse_utc_timestamp
+from .clock import Clock, FixedTestClock, SystemClock, format_utc_ms, parse_utc_timestamp
 from .decision import DecisionEngine, DecisionOutcome
 from .errors import GovernorRequestError
 from .evaluator import (
@@ -24,6 +24,7 @@ from .policy import (
     PolicyBundle,
     PolicySnapshotManager,
     build_default_lab9_catalogue,
+    build_local_demo_catalogue,
 )
 from .revocation import RevocationCache, RevocationManager
 from .signer import AuthorizationSigner, GrantVerificationResult, verify_signed_grant
@@ -50,7 +51,9 @@ __all__ = [
     "RevocationCache",
     "RevocationManager",
     "SensorHealth",
+    "SystemClock",
     "build_default_lab9_catalogue",
+    "build_local_demo_catalogue",
     "format_utc_ms",
     "parse_utc_timestamp",
     "verify_audit_chain",

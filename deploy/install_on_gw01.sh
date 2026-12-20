@@ -53,7 +53,7 @@ echo "[2/6] Copying application code into ${APP_DIR}..."
 rm -rf "${APP_DIR}"
 mkdir -p "${APP_DIR}" "${DATA_DIR}" "${KEY_DIR}"
 chmod 700 "${KEY_DIR}"
-cp -r "${MNT}/contracts" "${MNT}/gateway" "${MNT}/verifier" "${MNT}/deploy" "${MNT}/pyproject.toml" "${APP_DIR}/"
+cp -r "${MNT}/contracts" "${MNT}/gateway" "${MNT}/verifier" "${MNT}/governor" "${MNT}/config" "${MNT}/deploy" "${MNT}/pyproject.toml" "${APP_DIR}/"
 chown -R root:root "${APP_DIR}"
 chmod -R a+rX "${APP_DIR}"
 

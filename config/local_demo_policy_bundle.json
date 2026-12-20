@@ -1,0 +1,56 @@
+{
+  "_notice": "LOCAL ISOLATED DEMO UNSIGNED TEMPLATE for the 4-VM gp0067-local-demo M07 prototype run. Signed ephemerally on GW-01 at prep time by the local demo policy-admin key and wiped on postcheck. NOT formal university D09 authorization.",
+  "schema_version": "1.0",
+  "policy_version": "policy-local-demo-v1.0",
+  "trust_domain": "gp0067-local-demo",
+  "catalog_version": "catalog-local-demo-v1.0",
+  "inventory_reference": "inventory-local-demo-v1.0",
+  "dependency_reference": "deps-local-demo-v1.0",
+  "sequence": 1,
+  "allowed_actions": [
+    "A0_observe",
+    "A1_activate_decoy",
+    "A2_block_flow",
+    "A3_allowlist",
+    "A7_quarantine"
+  ],
+  "intended_executors": {
+    "A1_activate_decoy": "dec01-cowrie-controller",
+    "A2_block_flow": "gw01-nftables-adapter",
+    "A3_allowlist": "gw01-nftables-adapter",
+    "A7_quarantine": "gw01-nftables-adapter"
+  },
+  "allowed_callers": [
+    "cs-orchestrator",
+    "cs-approval-workflow",
+    "m07-local-demo-driver"
+  ],
+  "l0_explicit_allow": {
+    "A0_observe": true,
+    "A1_activate_decoy": true,
+    "A2_block_flow_optional_low_impact": true,
+    "A3_allowlist": false,
+    "A7_quarantine": false
+  },
+  "l2_rules": {
+    "A7_strict_requires_l2": true,
+    "subnet_allowlist_requires_l2": true
+  },
+  "protected_release_rules": {
+    "A7_release_min_level": "L1"
+  },
+  "timing_defaults": {
+    "l1_approval_deadline_s": 120,
+    "l2_approval_deadline_s": 300,
+    "grant_start_validity_s": 30,
+    "default_ttl_s": 300,
+    "min_ttl_s": 60,
+    "max_ttl_s": 600,
+    "evidence_max_age_s": 60,
+    "clock_skew_s": 5,
+    "revocation_refresh_s": 5,
+    "revocation_max_stale_s": 15,
+    "max_incident_proposals": 3,
+    "cooldown_s": 10
+  }
+}

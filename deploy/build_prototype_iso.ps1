@@ -14,14 +14,14 @@ $stageDir = Join-Path ([System.IO.Path]::GetTempPath()) ("gp0067_iso_stage_" + [
 New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
 
 try {
-    foreach ($rel in @("contracts", "gateway", "verifier", "deploy")) {
+    foreach ($rel in @("contracts", "gateway", "verifier", "governor", "config", "deploy")) {
         $src = Join-Path $RepoRoot $rel
         $dst = Join-Path $stageDir $rel
         if (-not (Test-Path $src)) { throw "Missing source folder: $src" }
         Copy-Item -Path $src -Destination $dst -Recurse -Force
-        # Strip __pycache__ and .pyc files
+        # Strip __pycache__, compiled bytecode, local DBs, and private key files
         Get-ChildItem -Path $dst -Recurse -Force | Where-Object {
-            $_.Name -eq "__pycache__" -or $_.Extension -eq ".pyc" -or $_.Extension -eq ".db" -or $_.Extension -eq ".pem"
+            $_.Name -eq "__pycache__" -or $_.Extension -eq ".pyc" -or $_.Extension -eq ".db" -or $_.Extension -eq ".pem" -or $_.Extension -eq ".key"
         } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
     }
     Copy-Item -Path (Join-Path $RepoRoot "pyproject.toml") -Destination (Join-Path $stageDir "pyproject.toml") -Force

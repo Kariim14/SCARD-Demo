@@ -65,5 +65,6 @@ True source-scoped `WS-01 (10.67.20.20) -> APP-01:8080` containment is directly 
 ## 5. Additional Limitations
 
 - Local laptop prototype run only; does **not** constitute formal university `D09` authorization or evaluation data.
-- `C07` signing inside `M07` used an ephemeral `gp0067-local-demo` local driver key (not Husseini's PostgreSQL CS control server or Kareem's live policy bundle). Full three-owner CS+C07+C08+C09 integration is rehearsed separately in `F1` (`integration/d16-consolidated`).
+- `C07` signing inside the **previous** `M07` run (`run-m07-local-001` manifest above) used an ephemeral `gp0067-local-demo` local driver key (not Husseini's PostgreSQL CS control server or Kareem's C07 engine/policy bundle).
+- **Update (Real C07 Wired — Pending VM Re-Run):** `deploy/build_prototype_iso.ps1`, `deploy/install_on_gw01.sh`, `deploy/m07_run_gw01_prep.sh`, and `deploy/m07_gw01_driver.py` are now wired with **real Kareem C07** (`GovernorService`, Gates 1–8, `build_local_demo_catalogue`, `config/local_demo_policy_bundle.json`, `RevocationManager`, `GovernorAuditLogger`, pure-Python RFC 8785 JCS fallback requiring zero extra offline wheels). To capture live `F2` `c07_evidence` in `evidence/m07_local_prototype_manifest.json`, pull `main`, rebuild `gp0067_prototype.iso`, and re-run `deploy/auto_run_m07.ps1` on `MAHMOUDAHMED`.
 - Only one `A2_block_flow` action was executed in accordance with `D16` scope.

@@ -13,7 +13,10 @@ import math
 import re
 from typing import Any, Sequence
 
-import rfc8785
+try:
+    import rfc8785  # type: ignore[import-untyped]
+except ImportError:  # pragma: no cover - exercised via monkeypatch and offline VMs
+    rfc8785 = None
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
@@ -97,10 +100,60 @@ def strict_json_loads(raw: str | bytes) -> Any:
     return data
 
 
+def _jcs_format_number(value: int | float) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, int):
+        return str(value)
+    if not math.isfinite(value):
+        raise ValueError("Non-finite float rejected in JCS serialization")
+    if value == 0.0:
+        return "0"
+    if value.is_integer() and abs(value) < 1e21:
+        return str(int(value))
+    # Python repr produces shortest IEEE-754 round-trip representation.
+    text = repr(value)
+    if "e" in text or "E" in text:
+        mantissa, exp_str = text.lower().split("e")
+        exp = int(exp_str)
+        if mantissa.endswith(".0"):
+            mantissa = mantissa[:-2]
+        return f"{mantissa}e{exp:+d}" if exp < 0 else f"{mantissa}e+{exp}"
+    return text
+
+
+def _jcs_dumps_str(obj: Any) -> str:
+    if obj is None:
+        return "null"
+    if isinstance(obj, bool):
+        return "true" if obj else "false"
+    if isinstance(obj, (int, float)):
+        return _jcs_format_number(obj)
+    if isinstance(obj, str):
+        return json.dumps(obj, ensure_ascii=False, allow_nan=False)
+    if isinstance(obj, list):
+        return "[" + ",".join(_jcs_dumps_str(item) for item in obj) + "]"
+    if isinstance(obj, dict):
+        keys = sorted(obj.keys(), key=utf16_sort_key)
+        parts = [
+            f"{json.dumps(k, ensure_ascii=False, allow_nan=False)}:{_jcs_dumps_str(obj[k])}"
+            for k in keys
+        ]
+        return "{" + ",".join(parts) + "}"
+    raise ValueError(f"Unsupported type for strict canonical JSON: {type(obj).__name__}")
+
+
+def _jcs_dumps_pure(obj: Any) -> bytes:
+    """Pure-Python RFC 8785 JCS fallback for offline VMs without the rfc8785 wheel."""
+    return _jcs_dumps_str(obj).encode("utf-8", errors="strict")
+
+
 def canonicalize_jcs(obj: Any) -> bytes:
     """Return RFC 8785 JCS canonical UTF-8 bytes after strict validation."""
     _validate_json_values(obj)
-    return rfc8785.dumps(obj)
+    if rfc8785 is not None:
+        return rfc8785.dumps(obj)
+    return _jcs_dumps_pure(obj)
 
 
 def sha256_digest(data: bytes) -> str:
