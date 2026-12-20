@@ -1,0 +1,13 @@
+# Consolidated GP-0067 D16 prototype requirements (CS + C07 + C08 + C09)
+# Verified on Python 3.13.2 with `pip check` -> No broken requirements found.
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+psycopg[binary]==3.3.10
+httpx==0.29.0
+httpx2==2.18.1
+cryptography==51.0.1
+rfc8785==0.1.4
+PyYAML==6.0.5
+pytest==9.2.0

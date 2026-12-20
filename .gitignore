@@ -38,3 +38,23 @@ GP0067_C07_Antigravity_Implementation_Prompt_v2.md
 GP0067_Project_I_Consolidated_Working_Draft.pdf
 GP0067_Project_I_Kareem_Independent_Work_Order.md
 Kareem_Final_Design_Handoff_v1.6.zip
+
+# Local SQLite ledgers and WAL artifacts (C08/C09)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Extra certificates, build artifacts, raw runtime evidence, and VirtualBox files (C08/C09)
+*.crt
+*.cer
+raw_evidence/
+*.pyo
+dist/
+build/
+*.vhd
+*.vhdx
+*.ovf
+*.vbox
+*.vbox-prev

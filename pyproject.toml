@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gp0067-prototype"
+version = "0.1.0"
+description = "GP-0067 local isolated prototype for C08 (Gateway Adapter) and C09 (Independent Verifier)"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

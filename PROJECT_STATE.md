@@ -1,230 +1,151 @@
-# GP-0067 — C07 (Safety Governor) Project State
+# SCARD Demo project state
 
-**Last Updated:** 2026-12-20 (K01–K05 DONE; Mahmoud C08 re-verified 27/27 on `538bdd3`)  
-**Owner:** Kareem (Project Lead, owner of C07 — Safety Governor)  
-**Current Task:** `K06` — **`IN PROGRESS`** (Independent C07 `K00`–`K05` + C07-side `K06` handoff **DONE**; Mahmoud C08 offline re-verification **DONE** — `27/27 passing` on `538bdd3` with zero workarounds; awaiting Husseini CS shared Pydantic contracts & three-owner `F1` rehearsal)
+## H00: Workspace inspection and contract planning
 
----
+**Status: DONE.** Inventory and fixture plan recorded. Husseini confirmed that the supervisor's approval covers local H01 implementation.
 
-## 1. Scope & Authorization Provenance
+- The existing `main` branch has no commits or tracked project files. The initial workspace contained `.git` and `.venv`.
+- Git 2.56.1 is available. `./.venv/Scripts/python.exe --version` succeeded with Python 3.13.17 after the sandbox denied access to the configured base interpreter.
+- Primary reference: Husseini's independent work order dated 19 December 2026. The two Downloads copies match. H01 uses the three embedded structural schemas and the canonical contract extracts in that work order.
+- The project owner reports supervisor approval for a small isolated local demo and confirmed D09 coverage for H01 in chat. The university laboratory and nine-VM topology are outside the current scope.
 
-- **Component Scope:** Minimum functional, real deterministic C07 (Safety Governor) required for the updated Project I D16 isolated local prototype (evaluation pipeline, dynamic L0/L1/L2 classification, final eligibility recheck, exclusive Ed25519 grant signing over immutable CS reservations, signed revocation snapshot producer, immutable C07 audit, and unit/integration tests).
-- **Latest Scope Update (Provenance):** **Project-lead-reported supervisor approval** for a small, isolated local prototype on personal computers. This supersedes the older Work Order / Consolidated Working Draft statements that all implementation is blocked pending D09 and their assumption that the full nine-VM university laboratory is required for Project I.
-  - *Guardrail:* Recorded strictly as project-lead-reported supervisor approval. No written approval reference is fabricated, and no formal broader authorization or live lab authorization is claimed.
-  - *Non-override:* Technical safety invariants, canonical contract semantics, cryptographic profile, and ownership boundaries from the Work Order, Integrated SDD v1.2, and CS-03 v0.8 remain in full force.
-- **Execution Modes:**
-  - **`F0` (Current Target):** Isolated local C07 contract/unit tests with fixed synthetic typed inputs, injectable clock, test-only keys, distinct test trust domain, and zero physical effects.
-  - **`F1` (Later Integration):** Three-owner local integrated software rehearsal (Husseini CS + Kareem C07 + Mahmoud C08/C09) with explicit simulated executor/readback and separately supplied verifier inputs.
-  - **`F2` (Out of Scope for Local Prototype):** Genuine authorized live lab run. Simulation (`F0`/`F1`) **never** satisfies live D16 evidence rows, sustained 10-second verification, or AI accuracy claims.
-- **Host Hardware (User-Reported):** HP Envy, AMD Ryzen 7 7730U, 16 GB RAM. (`Get-CimInstance` was unavailable in the sandboxed shell, so hardware specs are recorded as user-reported.)
-  - No 9-VM university lab, GPU/model server, external AI APIs, Docker, PostgreSQL, or FastAPI server is required for independent C07 work.
-- **Strict Boundaries:** No public/campus targets, no actual network enforcement, no private keys/secrets/raw logs/VM images in Git, no competing production contracts package, and no implementation of other team members' production modules (CS, C08, C09, simulator/prediction, estimator, Cowrie).
+### H01 contract and fixture plan
 
----
-
-## 2. Observed Environment Readiness (K00 Read-Only Inspection)
-
-All inspection commands below were read-only. No global packages were installed, no files were modified (prior to creating this file), no `.venv` was created, and no archive was extracted.
-
-| Check | Command Run | Observed Result |
+| Contract | Reference | Planned synthetic fixture coverage |
 | --- | --- | --- |
-| OS | `[System.Environment]::OSVersion.VersionString` | `Microsoft Windows NT 10.0.26300.0` (Windows 11, 64-bit) |
-| Shell | `$PSVersionTable.PSVersion.ToString()` | `5.1.26100.10248` (Windows PowerShell 5.1) |
-| Working Directory | `Get-Location` | `D:\UNI\Year 4\GRAD\GP0067-Implementation` |
-| Python Interpreter | `python --version` and `python -c "import sys; print(sys.executable); print(sys.version)"` | `Python 3.12.10` (64-bit AMD64) at `C:\Users\Kareem\AppData\Local\Programs\Python\Python312\python.exe` |
-| Python Launcher / Alias | `py -0p`; `Get-Command python, python3, py, pip, pip3, git, uv, poetry, pytest` | `py -0p`: `No installed Pythons found!`; `python3.exe` resolves to WindowsApps store alias (`C:\Users\Kareem\AppData\Local\Microsoft\WindowsApps\python3.exe`). **Use `python` (or `.venv\Scripts\python.exe` once created).** |
-| pip | `python -m pip --version` | `pip 26.2.1` |
-| venv Capability | `python -m venv --help` | Available (command succeeded, exited 0) |
-| Git & Repo Status | `git --version`; `git init`; `git status` | `git version 2.55.0.windows.3` (`C:\Program Files\Git\cmd\git.exe`). Local Git repository initialized on `main` and attached to remote `origin` (`https://github.com/Kariim14/SCARD-Demo.git`). `.gitignore` excludes `.venv/`, caches, keys/secrets, raw logs, VM images, and the 4 large local read-only reference files. |
-| Other Tooling | `Get-Command uv, poetry, pytest` | Not installed globally on `PATH`; `pytest 9.2.0` is installed inside `.venv`. |
-| Installed Python Packages (Global) | `python -m pip list` | Clean global environment — only `pip 26.2.1` installed. No global packages added. |
-| Local Virtual Environment (`.venv`) | `python -m venv .venv`; `.venv\Scripts\python.exe -m pip list` | Created at `D:\UNI\Year 4\GRAD\GP0067-Implementation\.venv` (`Python 3.12.10`, `pip 25.0.1`). Verified installed core packages: **`pydantic 2.14.4`** (`pydantic_core 2.50.5`), **`cryptography 51.0.1`**, **`rfc8785 0.1.4`**, **`pytest 9.2.0`**. Smoke check verified Ed25519 keygen/sign/verify + RFC 8785 JCS canonical output (`{"a":"ok","b":1}`). |
-| Workspace Tree | `Get-ChildItem -Recurse -Force` (pre-setup) | Started with 4 read-only root source files only — no `pyproject.toml`/`requirements.txt`, no `governor/` code, no `tests/`, and no Husseini canonical shared Pydantic contract package. Now also contains `PROJECT_STATE.md`, `.gitignore`, `.git/` (local repo), and `.venv/` (gitignored). |
+| `ObservationSubmission` | Embedded `ObservationSubmission.schema.json` and the G24 monitoring provenance rules | Complete monitoring provenance and registry binding. Omit required provenance to exercise rejection. |
+| `EvidenceRef` | Embedded `EvidenceRef.schema.json` | Resolve a registered test-only record and reject missing and cross-run references. |
+| `ActionProposal` | Embedded `ActionProposal.schema.json` and the canonical proposal rules | Two distinct schema-valid proposals tied to the same fixture state. Reject malformed action parameters and mismatched run or state bindings. |
+| `StateSnapshot` and `IntakeReceipt` | Embedded canonical intake and state definitions and examples | Supply a committed-state fixture with observation references and a matching receipt for contract checks. |
 
-- **Python Version / Dependency Pin Check:** Read-only search of `GP0067_Kareem_C07_SDD_v1.2.md` and `CS_03_Shared_API_Data_Contracts_v08.md` inside `Kareem_Final_Design_Handoff_v1.6.zip` confirmed **no pinned Python version or pinned package versions**. The design specifies Python, strict Pydantic, Ed25519 (RFC 8032), RFC 8785 JCS, and SHA-256. `Python 3.12.10` is suitable without inventing an artificial version pin.
+Use `fixture-run-001`, `fixture-source-001`, `fixture-event-001`, and `fixture-state-001` for related fixtures. Use `fixture-action-allow` and `fixture-action-deny` as distinct proposal IDs. Keep fixture provenance in the test manifest. Fixtures carry no execution authority and use no live services. Validate types, enums, schema version, unknown fields, and reference scope. Defer the three AI schemas until producer integration.
 
----
+## Root Git ignore rules
 
-## 3. Source Inventory & Compact Source Map
+**Status: DONE.** Added `.gitignore` for the local virtual environment, generated Python files, credentials, private documents, evidence, logs, local databases, and VM images. `git check-ignore -v` matched all seven representative paths. `git status --short --ignored` confirmed `.venv` is ignored.
 
-All root source files are treated as **read-only**.
+## Minimal package layout
 
-### Present in Workspace
+**Status: DONE.** Created `contracts`, `tests`, and `tests/fixtures`. A Python 3.13.17 import check resolved both the contract and fixture packages from this workspace.
 
-| File | Size (bytes) | Inspection Status | Role / Authority |
-| --- | ---: | --- | --- |
-| `GP0067_C07_Antigravity_Implementation_Prompt_v2.md` | 16,176 | Read in full | Active operational instructions; latest local prototype scope override |
-| `GP0067_Project_I_Kareem_Independent_Work_Order.md` | 105,517 | Read in full | Primary technical & operational reference (K00–K06, embedded Integrated SDD v1.2 extracts §§3.1.3, 3.1.4, 3.1.13.1–4, 3.1.16.1/3/4/5/7, 9.1.4.1/2/4, embedded `ActionProposal.schema.json` & `EvidenceRef.schema.json`, conditional positive proposal shape, D1–D6/G24 amendments, 21-row evidence register) |
-| `GP0067_Project_I_Consolidated_Working_Draft.pdf` | 8,679,970 | Present (not read yet) | Consult §§4.2, 4.4, 5.1–5.3 only for material gaps |
-| `Kareem_Final_Design_Handoff_v1.6.zip` | 24,201,800 | Inspected read-only (no extraction) | Contains active CS-03 v0.8 & C07 SDD v1.2 sources, schemas, and unsigned shape examples (see below) |
+## H01 dependency installation
 
-### Key Verified Contents Inside `Kareem_Final_Design_Handoff_v1.6.zip`
+**Status: DONE.** Pydantic 2.14.4 and its required dependencies are installed in the existing `.venv`. `./.venv/Scripts/python.exe -m pip check` passed. The direct dependency is pinned in `requirements.txt`.
 
-- `GP0067_Final_Design_Handoff_v1.6/ACTIVE_SOURCE_MAP.md` (read)
-- `GP0067_Final_Design_Handoff_v1.6/CS_03/CS_03_Shared_API_Data_Contracts_v08.md` (canonical integration seam; searched for Python/package specs)
-- `GP0067_Final_Design_Handoff_v1.6/CS_03/design_schemas/` (`SCHEMA_MANIFEST.md` read):
-  - `ActionProposal.schema.json`, `EvidenceRef.schema.json`, `CandidateActionRequest.schema.json`, `OutcomeEstimate.schema.json`, `PredictionResult.schema.json`, `ObservationSubmission.schema.json`, `J02_projection_unsigned_examples.json`, `AI_design_examples.json`
-- `GP0067_Final_Design_Handoff_v1.6/Team_Design/Kareem/GP0067_Kareem_C07_SDD_v1.2.md` (active C07 design; `README.md` & `examples/README.md` read)
-- `GP0067_Final_Design_Handoff_v1.6/Team_Design/Kareem/examples/`:
-  - `GovernorDecision_REJECT_unsigned_shape.json`, `SignedAuthorization_A2_UNSIGNED_shape.json`, `RevocationSnapshot_UNSIGNED_shape.json`
-- `GP0067_Final_Design_Handoff_v1.6/Integration_References/01-GP-0067_Final_Revised_SRS.docx` and `GP0067_Integrated_Decision_Register_v14.md`
-- Verified no production Python contract package exists in the zip — only 2 helper scripts (`CS_02/State_Update_Sequence.py` and `Team_Design/Kareem/diagrams/render_sequences.py`).
+## H01: Shared contracts
 
-### Missing / External Items
+**Status: DONE for the local contract slice.** The `contracts` package defines the three embedded wire families plus the snapshot and intake receipt. The package validates closed payloads, supported versions and enums, monitoring and decoy provenance, explicit snapshot uncertainty, proposal state binding, and evidence scope through a caller-supplied lookup. The embedded top-level proposal union selects A0, A2, A3, and A7. The three deferred AI schemas remain outside this slice.
 
-- **Husseini's canonical shared Python Pydantic contracts package** — not yet present in workspace. (Does not block `F0` work; use local test-only contract models/adapters aligned to CS-03 v0.8 & Work Order extracts, then reconcile before `F1` integration.)
-- Standalone `GP0067_Integrated_SDD_v1.2.pdf` (covered by embedded extracts in Work Order + `CS_03` & `C07_SDD_v1.2` inside the zip).
-- `mermaid-diagram.webp` (non-normative rehearsal diagram).
-- Original standalone D1–D6/G24 amendment file and original approved evidence register (provisions reproduced in Work Order / consolidated draft; reconciliation remains an explicit gate before `F2`).
+| Fixture source | Classification | Observed use |
+| --- | --- | --- |
+| `tests/fixtures/shared_contracts.py` | F0, fixed synthetic payloads | Local validation and in-memory reference resolution. Both proposal labels identify fixture cases. The tests assert structural validity and reference scope. |
 
----
+`./.venv/Scripts/python.exe -m unittest discover -v` passed all 16 tests. These tests exercised the wire models and in-memory lookup. Live source registration, intake durability, policy verdicts, and execution evidence remain pending.
 
-## 4. Compact Normative Reference (Continuity Anchor)
+Next work order task: H02, durable PostgreSQL intake and immutable state snapshots.
 
-- **Authority Order:** Approved SRS -> Integrated SDD v1.2 Chapter 3 / CS-03 v0.8 canonical contracts -> Active component SDD (`GP0067_Kareem_C07_SDD_v1.2.md`) -> Project-lead-reported local prototype scope update (scope/hosting only).
-- **8-Gate Deterministic Pipeline:**
-  1. Request / provenance (strict schema/version, auth, identity, run links)
-  2. Policy / catalogue (immutable verified active policy, approved catalogue/version)
-  3. Trusted committed context (`StateSnapshot`, inventory, dependencies, source evidence, freshness/consistency)
-  4. Action validator (exact authoritative parameters, preconditions/postconditions, compensation; no arbitrary commands)
-  5. Effective state projection (candidate delta + current protections + dependent paths + management/recovery invariants)
-  6. Policy composition (typed predicates: scope, impact, continuity, reversibility, evidence, TTL, protected transition, budgets; strongest approval floor; intersect bounds; no risk score override)
-  7. Consent verification (dynamic L0/L1/L2, exact reviewed intent, distinct eligible votes, role, deadline, backend attestation)
-  8. Final eligibility & signing (re-evaluate affected material context, policy, evidence, generation, deadlines; exclusive Ed25519 signature over unchanged immutable CS reservation)
-- **Verdict Semantics:**
-  - Invalid / unauthenticated / unbindable input -> structured error (`422` / `403` / `409` / `503`), **NOT** a fake `GovernorDecision`.
-  - Known mandatory violation / prohibited scope / explicit denial -> `REJECT` (no reservation, no grant, no dispatch).
-  - Unresolved mandatory evidence/context or required missing consent -> `ESCALATE` (no grant).
-  - All applicable mandatory conditions pass (including required consent) -> `ADMIT` (eligibility only; **never** execution permission by itself).
-  - Fail closed; skipped checks are never recorded as passed; neither AI confidence nor human approval overrides hard constraints.
-- **Approval Levels & Provisional Pilot Defaults (CS-03 v0.8 §11.3 / Tables 33 & 83):**
-  - `L0`: Explicit low-impact permitted policy; `approval_reference = null`, `approval_binding_hash = null`, non-null `reviewed_context_hash`.
-  - `L1`: 1 eligible approver; **120 s** deadline. Protected A7 downgrade/release >= L1.
-  - `L2`: 2 distinct eligible approvers over identical reviewed context; **300 s** deadline. Never downgrade due to operator unavailability.
-  - Grant start validity: **30 s** (not renewable by transport replay).
-  - Reassessment TTL (`A1`/`A2`/`A3`/`A7`): **300 s** (TTL triggers reassessment, never implicit release).
-  - Revocation snapshot: **5 s** refresh, **15 s** max signed issuance age, `sequence >= 1` monotonically increasing per trust domain (`gp0067-enforcement` in prod; distinct test trust domain in `F0`/`F1`).
-- **Cryptographic & Canonical Profile:**
-  - Strict UTF-8 JSON (reject duplicate keys, non-finite numbers, unknown fields/versions, invalid UTF-8, lone surrogates).
-  - Signed UTC timestamp format: `YYYY-MM-DDTHH:mm:ss.SSSZ` (normalize before signing; no post-sign truncation).
-  - RFC 8785 JCS canonical UTF-8 bytes; SHA-256 digests encoded `sha256:<64 lowercase hex>`.
-  - Ed25519 (RFC 8032) detached 64-byte unpadded base64url signatures over **exact canonical JCS bytes** (not digest text).
-  - Distinct purposes and keys for: `action_intent`, `reviewed_context`, `material_context`, `execution_authorization`, `restriction_release`, `authorization_revocation`, `human_approval`, `source_evidence`.
-  - Exact CS-owned IDs: `attempt_id`, `authorization_id`, `rollback_id`; C01 owns `state_id`; C07 owns `decision_id` and exclusive grant/revocation signing.
-  - No fixture-source field inside signed or wire records; track provenance in separate manifests.
-- **Evidence Ownership:**
-  - Kareem owns: **`EV-07.1`** (C07 decision audit) and **`EV-07.3`** (grant metadata).
-  - Coordinates: `EV-07.2` (CS reservation), `EV-08.1` / `EV-08.2` (affirmative zero-dispatch proof on rejected branch), and `EV-01` (authorization/isolation).
+## H02: Durable intake and immutable state
 
----
+**Status: DONE for the isolated F0 slice.** Husseini confirmed in chat that the supervisor's written approval covers local implementation and testing, including H02. The previous VS Code Codex turn had completed H01 and a read-only status report before this handoff.
 
-## 5. Minimal Setup & Fixture Plan (Setup Completed in K00)
+- The Control Server app factory is `scard_cs.api.create_app`. Its approved observation and state routes reuse the H01 wire models. Recipient-scoped service credentials, run/source registration, known assets and locally registered evidence references gate intake.
+- PostgreSQL commits the observation, original receipt, pending marker and audit together before HTTP 202. Valid canonical replays retain the original receipt. Conflicting content returns 409. Invalid submissions leave the database unchanged.
+- The state worker processes durable markers in a separate transaction under a run lock. It commits a new immutable revision together with its processing marker and audit. State reads are authenticated and scoped to the run. Missing context stays explicit. F0 uses a fixed clock and registered synthetic monitoring evidence. Producer-specific fact comparison and genuine telemetry require approved source mappings and integration data.
+- The test harness starts a fresh, password-protected PostgreSQL cluster on a random loopback port and stops it after the tests. PostgreSQL 17.12 binaries for this workspace are in the ignored `.venv/scard-h02-pg` directory. The F0 HTTP tests run in-process.
+- Actual results: 24 passed, including 16 H01 tests and 8 H02 tests on PostgreSQL 17.12. The H02 cases covered durable 202, invalid 422 without mutation, source and run scope, canonical replay and conflict, concurrent writes and workers, rollback and retry, immutable revision history, and automatic polling. The OpenAPI document contains only the three selected H02 routes and resolves both observation variant schemas. `pip check` passed.
 
-### Minimal Local Setup (Completed & Verified)
-1. Isolated local virtual environment created:
-   ```powershell
-   python -m venv .venv
-   ```
-   Verified: `Python 3.12.10` at `.venv\Scripts\python.exe`.
-2. Minimal 4 dependencies installed inside `.venv` (not global):
-   ```powershell
-   .venv\Scripts\python.exe -m pip install pydantic cryptography rfc8785 pytest
-   ```
-   - `pydantic 2.14.4` — strict typed contracts/validation
-   - `cryptography 51.0.1` — Ed25519 key generation, signing, verification (standard RFC 8032)
-   - `rfc8785 0.1.4` — RFC 8785 JSON Canonicalization Scheme (JCS)
-   - `pytest 9.2.0` — reproducible unit/negative test runner
-3. Local Git repository initialized (`git init`, branch `master`, no commits yet, no remote configured yet — Kareem will supply the remote repository later) with `.gitignore` excluding `.venv/`, Python caches, private keys/secrets, raw logs, VM images, and IDE artifacts.
+```powershell
+$env:SCARD_TEST_POSTGRES_BIN = (Resolve-Path -LiteralPath '.venv/scard-h02-pg/bin').Path
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe -m pip check
+```
 
-*Explicitly excluded for independent C07 work:* Docker, PostgreSQL, FastAPI servers, network listeners, VMs, AI/ML libraries, external APIs.
+Next work order task: H03, the fixed proposal test adapter, proposal persistence and scoped lifecycle. Feed it the H02 committed state and separate F0 proposal fixtures. Kareem retains C07 decision and grant ownership. Mahmoud retains C08 execution and C09 independent verification ownership. Live service integration and D16 runtime evidence are pending.
 
-### Proposed Directory Layout (starting K01 after setup approval)
-- `governor/` — C07 deterministic implementation (policy evaluator, context checks, decision engine, canonical/crypto signing, revocation snapshot producer, audit)
-- `tests/unit/` — focused positive/negative unit tests
-- `tests/fixtures/` — deterministic synthetic `F0` fixtures & separate provenance manifest (no private keys in Git)
-- `docs/` — compact technical notes / handoff docs
-- `evidence/` — sanitized `F0`/`F1` test run records (`EV-07.1`, `EV-07.3` metadata)
-- `config/` — separate test trust-domain & provisional policy config (distinct from any real/lab config)
-- `PROJECT_STATE.md` — this continuity tracker
-- Root read-only reference files remain untouched. No second competing production `contracts` package will be created.
 
-### Deterministic F0 Fixture Plan
-- `run_id = "fixture-run-001"`
-- Observation: `source_id = "fixture-source-001"`, `event_id = "fixture-event-001"` (registry-bound synthetic profile)
-- Committed state: `state_id = "fixture-state-001"`
-- Positive eligible action: `action_id = "fixture-action-allow"` (bounded `A2_block_flow` over coherent synthetic `inventory-lab9-v1.0` / `deps-orderapp-v1.0` / `allowlist-ws01-baseline-v1` context)
-- Distinct forbidden action: `action_id = "fixture-action-deny"` (well-formed, resolvable, policy-forbidden scope -> `REJECT`, zero grant)
-- Missing critical context case (e.g., missing mandatory dependency/evidence -> `ESCALATE`, zero grant)
-- Malformed / unbindable input case (structured error, no fake `GovernorDecision`)
-- Injectable test clock + isolated test-only Ed25519 keys + distinct test trust domain (never accepted by a real executor).
+## H03: Durable proposals and scoped lifecycle
 
----
+**Status: DONE for the isolated F0 slice.** The Control Server stores immutable C04 proposals keyed by run and action. H03 resolves the committed H02 snapshot and checks its exact producer input and candidate binding before acceptance. Proposal creation and audit commit in one transaction. Creation returns 201, an identical authorized replay returns 200, conflicting content returns 409, and malformed or unresolved input returns 422.
 
-## 6. Task Tracker (K00–K06)
+- The existing proposal and lifecycle read routes require separate run-scoped permissions. The lifecycle reports the persisted proposal as recorded and links it to its state. Both fixed fixture IDs identify scenarios. C07 evaluation and authorization remain H04 work.
+- The F0 adapter builds two distinct proposals from the state committed by H02 in a disposable PostgreSQL database. Fixture registration is confined to the test harness. The migration in `scard_cs/h03.sql` adds the H03 tables to an existing H02 schema. Apply it once via `ProposalStore(store).install_schema()` during database setup. The fixture tests applied it after committing a snapshot and then used that same snapshot.
+- Actual results: `python -m unittest discover -v` passed all 29 tests from the project directory with `SCARD_TEST_POSTGRES_BIN` set as in H02. This includes five H03 PostgreSQL 17.12 tests covering two fixed proposals linked to one state, route and producer scope, concurrent replay, conflict, unresolved references, immutability, and atomic proposal/audit rollback. `pip check` passed. OpenAPI resolves the shared proposal variants and declares the selected paths and 201/200 receipts.
 
-| Task | Description | Status | Notes |
-| --- | --- | --- | --- |
-| `K00` | Environment readiness, updated local scope, source/contract inventory, minimal setup & fixture plan | **DONE** | Read-only inspection verified; `.venv` created (`Python 3.12.10`); `pydantic 2.14.4`, `cryptography 51.0.1`, `rfc8785 0.1.4`, `pytest 9.2.0` installed & smoke-checked; local `git init` + `.gitignore` verified (no commit/remote yet). |
-| `K01` | Typed real policy evaluator & registered synthetic test-context fixture (8 gates, separate test config) | **DONE** | Implemented Gates 1–6 in `governor/evaluator.py`, `policy.py`, `canonical.py`, `contracts.py`, `clock.py`, `errors.py`, `config/test_policy_bundle.json`, and `tests/fixtures/f0_fixtures.py`. Verified **19/19 PASS** in `test_k01_policy_evaluator.py`. |
-| `K02` | Real `GovernorDecision` producer, dynamic L0/L1/L2 classification, consent checks, structured errors | **DONE** | Implemented `governor/decision.py` (Gate 7, dynamic L0/L1/L2, CS-attested votes, no signing side effects). Verified **8/8 PASS** in `test_k02_governor_decision.py`. |
-| `K03` | Final Gate 8 re-evaluation & contract-compatible Ed25519 signing over exact immutable CS reservation | **DONE** | Implemented `governor/signer.py` (separate grant/release keys, drift/generation checks, one-use consent, offline `verify_signed_grant`). Verified **9/9 PASS** in `test_k03_gate8_signing.py`. |
-| `K04` | Signed `RevocationSnapshot` producer (monotonic seq, freshness/trust, negative tests) | **DONE** | Implemented `governor/revocation.py` (monotonic seq, UTF-16 sorted unique IDs, duplicate no-refresh, rollback/conflict 409, restart persistence). Verified **5/5 PASS** in `test_k04_revocation.py`. |
-| `K05` | C07 source audit, immutable decision/authorization tests, `EV-07.1` & `EV-07.3` F0 records | **DONE** | Implemented `governor/audit.py` (11-field `SourceAttestation`, hash chain, checkpoint, `GovernorService` façade) and `scripts/generate_f0_evidence.py`. Verified **3/3 PASS** in `test_k05_audit_and_evidence.py`; generated sanitized `evidence/EV-07.1_f0_decision_audit.json` & `evidence/EV-07.3_f0_grant_metadata.json`. |
-| `K06` | Three-owner handoff & `F1` no-effect rehearsal with Husseini (CS) and Mahmoud (C08/C09) | **IN PROGRESS** | Kareem handoff artifacts READY (`docs/K06_INTEGRATION_HANDOFF.md`, `evidence/K06_test_vectors.json`, commit `538bdd3`). Mahmoud re-verified regenerated vectors against C08 with **zero workarounds** (**`27/27` passing in `1.65s`**, `public_trust_bundle` only). **Awaiting Husseini (CS) shared Pydantic contracts package + confirmation of locked executor/error conventions, then three-owner `F1` rehearsal.** |
+Next work order task: H04. Integrate Kareem's C07 decision seam and exact reviewed context without treating proposal persistence as a policy outcome. Mahmoud's C08/C09 integration remains downstream.
 
----
 
-## 7. Commands, Changed Files & Test Log
+## H04: Persisted C07 decisions, exact review and CS reservation
 
-- **Changed Files (Cumulative through K06 handoff preparation):**
-  - Core package (`governor/`): `__init__.py`, `clock.py`, `errors.py`, `contracts.py` *(local CS-03 v0.8 adapters, NOT a competing production package)*, `canonical.py`, `policy.py`, `evaluator.py`, `decision.py`, `revocation.py`, `signer.py`, `audit.py`.
-  - Test config & fixtures: `config/test_policy_bundle.json` *(unsigned template; zero private keys)*, `tests/fixtures/f0_fixtures.py` *(in-memory ephemeral test-only keys, `gp0067-test-enforcement` trust domain)*.
-  - Unit tests (`tests/unit/`): `test_k01_policy_evaluator.py` (19 tests), `test_k02_governor_decision.py` (8 tests), `test_k03_gate8_signing.py` (9 tests), `test_k04_revocation.py` (5 tests), `test_k05_audit_and_evidence.py` (3 tests), `test_k06_handoff_rehearsal.py` (2 tests).
-  - Scripts, docs & sanitized F0 evidence: `scripts/generate_f0_evidence.py`, `README.md`, `docs/K06_INTEGRATION_HANDOFF.md`, `evidence/EV-07.1_f0_decision_audit.json`, `evidence/EV-07.3_f0_grant_metadata.json`, `evidence/K06_test_vectors.json`.
-  - Repo/meta: `PROJECT_STATE.md`, `.gitignore`, `.git/` (remote `origin`: `https://github.com/Kariim14/SCARD-Demo.git`, branch `main`), `.venv/` (gitignored).
-  - All 4 read-only root reference files remain untouched locally and are gitignored from `SCARD-Demo`.
-- **C08 Wire-Alignment Fixes (2026-12-20, from Mahmoud offline check):**
-  1. Strict Table 31 omission of unselected generation variant keys on `CSReservation` / `SignedAuthorizationEnvelope` (`@model_validator(mode="before")` rejects unselected key even as `null`; `@model_serializer(mode="wrap")` omits unselected generation key and `None` transport-only fields while preserving required `null` fields).
-  2. Canonical `intended_executor` strings locked to CS-03 v0.8 / C08 / C06: `"gw01-nftables-adapter"` (A2/A3/A7) and `"dec01-cowrie-controller"` (A1).
-  3. `REVOCATION_FUTURE_TIMESTAMP` aligned to HTTP `403` in `governor/revocation.py` and `docs/K06_INTEGRATION_HANDOFF.md`.
-- **C07 Test Suite Status:** **`48 passed in 1.06s` (0 failed, 0 errors, 0 skipped)**
-  - Run command: `.venv\Scripts\python.exe -m pytest --basetemp=.pytest_cache/tmp -v`
-  - Added regression tests: `test_wire_serialization_omits_unselected_generation_and_rejects_null_variant` (K03), `test_future_issued_at_beyond_clock_skew_rejected_403` (K04), and strengthened `test_k06_exported_public_vectors_verify_offline_without_private_keys` (K06).
-  - Note: `--basetemp=.pytest_cache/tmp` is used inside the Windows sandbox because pytest's default `%TEMP%` directory raises `WinError 5` in sandbox mode.
-- **F0 Evidence Generation & Security Scan:**
-  - `.venv\Scripts\python.exe scripts/generate_f0_evidence.py` -> PASS (`Generated F0 evidence & K06 public test vectors successfully.`)
-  - Private key/seed scan across `evidence/`, `config/`, `docs/`, `README.md` -> PASS (`SEC_HITS=0`, `OLD_EXEC_HITS=0`).
-- **Evidence Provenance Notice:** All generated `evidence/*.json` files carry explicit `evidence_mode: "F0_synthetic_unit_test"`, `live_lab_evidence: false`, `physical_effect_invoked: false`. They do **NOT** satisfy genuine `F2` live D16 evidence, `EV-07.2` (CS reservation), `EV-08.1`/`EV-08.2` (CS/C08 dispatch ledgers), or `EV-10.x` (10s sustained verification).
-- **Commands Run (Earlier K00 + K01–K06):**
-  - K00 read-only inspection & `.venv` setup + `git init` -> PASS (previously verified)
-  - K01: `.venv\Scripts\python.exe -m pytest tests/unit/test_k01_policy_evaluator.py -v` -> **19 passed in 1.13s**
-  - K02: initial run 7 passed / 1 failed (`test_expired_approval_request_cannot_admit` hit Gate 3 `OBSERVATION_STALE` before Gate 7 because advancing clock 125s also aged the 10s observation past 60s); adjusted test fixture to issue the request 125s ago while keeping the observation fresh -> re-run **8 passed in 0.54s**
-  - K03+K04: initial run 11 passed / 1 error (`tmp_path` hit sandbox `%TEMP%` `WinError 5`); added A0 no-grant & A7 release >= L1 tests and ran with `--basetemp=.pytest_cache/tmp` -> **14 passed in 0.55s**
-  - Full suite + evidence generation: `scripts/generate_f0_evidence.py` + `pytest --basetemp=.pytest_cache/tmp -v` -> **46 passed in 0.92s**
-  - Security scan + `git status -u` -> PASS (`SECURITY_SCAN_CLEAN`; clean untracked file list; no commits yet)
+**Status: DONE for isolated F0 integration with the real C07 decision engine.** C07 source and F0 fixtures came from `Kariim14/SCARD-Demo` at `1197743d1d5b6a2c24dd3b7df3a59fa802ae130e`. Key local C07 and fixture file blobs match upstream. The integration tests use Kareem's actual Gates 1–7 and a signed policy in the F0 test trust domain with ephemeral keys.
 
----
+- `scard_cs.c07_adapter.KareemC07` calls the upstream `DecisionEngine` on the exact proposal and state loaded by CS. The trusted context provider must use that same snapshot. CS stores the decision, RFC 8785 action and reviewed-context bytes, and an audit record atomically. Both hashes are verified against the exact bytes. The planner lifecycle projects scoped decision status and the committed state reference.
+- `ADMIT` is an eligibility decision. CS creates an L0 execution reservation only after an explicit request and real C07 re-evaluation of the same reviewed context. IDs are generated by CS and committed with the authorization audit. Concurrent identical requests recover the same IDs. A different evaluation cannot allocate a second reservation for the same action on this path. The signing and dispatch paths are outside H04.
+- Apply `scard_cs/h04.sql` once after H03 using `GovernorIntegration.install_schema()`. Pass the C07 adapter into `create_app(..., c07=adapter)` to wire the CS-owned integration and lifecycle projection. The actual context provider and trust inputs must be configured for any later deployment. The optional human approval path is pending. H04 holds any reservation requiring L1/L2 consent until an approved consumption path is integrated.
+- Actual results: all 35 tests passed on the project workspace, including six H04 tests on isolated PostgreSQL 17.12. Real C07 produced separate `ADMIT` and `REJECT` results on a committed F0 revision with synthetic model references. On the original H02 snapshot with unknown context it produced `ESCALATE`. Tests also covered state substitution, scoped lifecycle, re-evaluation, conflicting and concurrent reservation, and atomic audit rollback. `pip check` passed. Synthetic inputs and test keys constitute F0 evidence only.
 
-## 8. Blockers, Limitations & Immediate Next Step
+Next work order task: H05, signed-grant persistence and the dispatch seam with Kareem and Mahmoud. Any later grant signing requires C07's final check. Live evidence remains pending.
 
-### Blockers / Open Items
-1. **GitHub Remote Connected:** `origin` set to `https://github.com/Kariim14/SCARD-Demo.git` (`branch: main`).
-2. **Peer Integration for K06 / F1 (external dependency):**
-   - Husseini's canonical shared Python Pydantic contracts package, confirmation of locked executor IDs & `REVOCATION_FUTURE_TIMESTAMP = 403`, durable CS reservation, approval signing public key, `EV-07.2`, and `EV-08.1` ledger are pending.
-   - Mahmoud (C08/C09) re-verified regenerated K06 public vectors from commit `538bdd3` against C08 with **zero field stripping or workarounds** (**`27/27` passing in `1.65s`**, `public_trust_bundle` only, zero private keys/seeds, `trust_domain=gp0067-test-enforcement`). Local lab integration noted by Mahmoud on personal machine (`MAHMOUDAHMED`, 8 Linked-Clone VMs, NFR-01 isolated, `*-ip-ready` snapshots; clearly separated from formal university D09 baseline). M02/M03/M04 and three-owner `F1` rehearsal remain pending.
-3. **Formal/Pre-F2 Limitation:** Local prototype scope is project-lead-reported supervisor approval only; original standalone D1–D6/G24 amendment file and evidence register remain unattached for reconciliation prior to any future `F2` live run. `F0`/`F1` simulation never replaces genuine `F2` live evidence.
 
-### Immediate Next Step
-1. Wait for Husseini (CS) to deliver the canonical shared Python Pydantic contracts package (`schema_version = "1.0"`) and confirm `"gw01-nftables-adapter"` / `"dec01-cowrie-controller"` and `REVOCATION_FUTURE_TIMESTAMP = 403`.
-2. Reconcile `governor/contracts.py` imports against Husseini's canonical contracts package and run the three-owner no-effect `F1` rehearsal with Husseini (CS) and Mahmoud (C08/C09) to close `K06`.
+## H05: Durable C07 grant, C08 dispatch and receipt reconciliation
 
----
+**Status: DONE for the isolated F0 integration.** The C08 runtime modules and their execute wire contracts match Mahmoud's `mahmoud/c08-c09` commit `3dcd7b14cf9b9b0c9e6691ed7fae067018d0c3e1` in `Kariim14/SCARD-Demo`. The C07 adapter calls Kareem's real Gate 8 signer with the durable reservation, exact review and fresh C07 evaluation.
 
-## 9. Integration Checklist (For Later `K06` / `F1` Handoff)
+- `Dispatch.install_schema()` applies `scard_cs/h05.sql` once after H04. CS commits the exact signing request, then validates and commits the signed envelope and the exact canonical bytes returned by C07. Dispatch requires the current ADMIT decision, its reservation and a stored unexpired grant. CS commits the complete request and intent before posting it to the existing C08 execute route.
+- An existing intent blocks another POST. After an uncertain result, CS looks up the original run, action and attempt through C08's execution endpoint. CS verifies the pinned GW source signature and matching IDs, timestamps and result before storing the receipt and audit. Gateway readback and acknowledgment do not establish independent containment. A C09 job was not triggered in this F0 run.
+- Actual results: all 41 tests passed on PostgreSQL 17.12, including six H05 cases using the real C07 signer, the real C08 FastAPI service in-process and C08's SQLite WAL ledger. Positive dispatch used C07's exact signed bytes and called C08 once. REJECT, missing grant, expired grant and a failed grant commit produced zero execute calls. A simulated interruption after application recovered the exact receipt through GET without another execute call. `pip check` passed.
+- C08's no-effect executor was used for every H05 test. F0 keys were ephemeral, the gateway role header was confined to the in-process harness, and no network rules were applied. A real deployment requires the approved management authentication and lab configuration.
 
-- [ ] **Husseini (CS):** Confirm canonical shared Python Pydantic contract package & exact version (`schema_version = "1.0"`).
-- [ ] **Husseini (CS):** Confirm exact committed `StateSnapshot` / `ActionProposal` context delivery, durable reservation payload, `approval_binding_hash` attestation, signed-byte persistence, and dispatch ledger (`EV-07.2`, `EV-08.1`).
-- [ ] **Husseini (CS):** Confirm CS relays C07 signed `RevocationSnapshot` unchanged over existing management path.
-- [x] **Mahmoud (C08/C09):** Share public test trust material **only** (never private keys), signing/revocation test vectors, and expected failure behavior. *(Re-verified on commit `538bdd3`: `27/27` passing in `1.65s`, zero workarounds, `public_trust_bundle` only.)*
-- [x] **Mahmoud (C08/C09):** Offline grant verification, byte-for-byte canonical match, `201 accepted_applied`, `200` idempotent grant replay, `422` on injected `expected_decoy_state_generation: null`, revocation trust-domain isolation (`403`), duplicate no-refresh (`200`, stale > 15 s -> `503`), rollback/conflict (`409`), `gw01-nftables-adapter`, `REVOCATION_FUTURE_TIMESTAMP = 403`, and rejected-branch absence (`404`) confirmed in isolated F0 C08 tests.
-- [ ] **Mahmoud (C08/C09):** Complete M02/M03/M04 and execute three-owner `F1` rehearsal (`EV-08.2` & simulated `EV-10.x`) once Husseini confirms the shared Pydantic contracts package.
+Next work order task: H06, the minimal operator view for proposal, C07 decision, dispatch and gateway receipt status. Independent C09 verification and live D16 evidence remain pending.
+
+
+## H06: Read-only operator trace
+
+**Status: DONE for the isolated operator display.** The opt-in `/operator/trace`
+HTML page presents one committed action with its run, action and state IDs,
+C07 verdict and reason, grant and expiry, dispatch intent, and correlated C08
+receipt. An intent with no receipt shows an unknown outcome. A gateway receipt
+does not change independent verification. The optional C09 read-side lookup
+displays an observed cycle only for the exact run, action and attempt of a
+recorded applied receipt. Cycle observation is separate from a final or
+sustained verification result.
+
+- The page requires HTTPS and a current human session with the explicit
+  operator role in the selected run. Disabled accounts, revoked sessions,
+  changed membership, idle expiry and absolute expiry are enforced. The page
+  does not expose grant bytes, signatures, or approval, signing and execution
+  controls. The L1/L2 approval workflow remains pending.
+- `OperatorTrace.install_schema()` applies the additive H06 migration after H05.
+  The existing ASGI app factory enables the page with
+  `enable_operator_trace=True`. The H01–H05 wire routes and processing are
+  preserved. No dependencies were added to the Python environment.
+- See `docs/H06_OPERATOR_DEPLOYMENT.md` for Mahmoud's deployment handoff. HTTPS
+  and the approved CS human-session issuer are required to use the page.
+  The issuer/login flow and central C09 ingestion are not present in this
+  checkout. F0 tests used synthetic sessions and a synthetic cycle projection.
+- Actual results: all 10 targeted tests passed on PostgreSQL 17.12
+  (4 H06 operator display tests and 6 H05 C07/C08 regressions). They covered
+  current role and run scope, expiry and revocation, secure HTML and escaped
+  IDs, distinct lifecycle states, exact C09 attempt correlation, and the
+  unchanged H05 dispatch gates. `pip check` passed.
+
+Next work order task: H07, the run manifest, evidence export and ledger
+comparison. Live D16 and the real C09 integration remain pending.
+
+
+## H07 / M05: Consolidated integration (`integration/d16-consolidated` → `main`)
+
+**Status: DONE for isolated F1 three-owner integration and local F2 M07 prototype.** Branched from `origin/mahmoud/c08-c09@c2f4bb1`, pushed on `origin/integration/d16-consolidated`, and merged into `main` per Mahmoud's explicit direction on 2026-12-20.
+
+- Cleanly imported 39 source files from `SCARD-Demo.zip` (SHA-256 `8be29080ce770000b36beaddd1a4353bf7eb1885ab2b1709921cc9dfb34c2b55`) without overwriting `governor/`, `gateway/`, or `verifier/`. Portable PostgreSQL 17.12 extracted outside repo to `D:\GP0067_Lab\Tools\scard-h02-pg\bin`.
+- Merged `contracts/__init__.py` cleanly (Husseini discriminated-union `EvidenceRef` from `.evidence`; Mahmoud's `contracts.models.EvidenceRef` aliased as `GatewayEvidenceRef`).
+- Applied CS-09 Visual Design System (`Screen 04: Lifecycle`) tokens to `scard_cs/operator_page.py` with zero JS, zero external fonts, auto-computed `sha256` CSP, and emerald green reserved exclusively for independent C09 verification.
+- Wired real CS-to-C09 integration additively via `scard_cs/h07_c09.sql`, `scard_cs/c09_adapter.py`, `scard_cs/verification.py`, `scard_cs/runtime.py`, and optional `verification` routes (`POST /api/v1/verification/cycles`, `POST /api/v1/verification/results`) in `scard_cs/api.py`.
+- Consolidated `requirements.txt` pins verified with `pip check` (`No broken requirements found.`).
+- Actual results (`0` skipped):
+  - `unittest discover -v` (H01–H06 + H07 on PG 17.12): `Ran 46 tests in 61.079s — OK`
+  - `pytest tests/unit -q` (Kareem `C07`): `48 passed in 0.45s`
+  - `pytest` (Mahmoud 7 `C08`/`C09` files): `49 passed, 1 warning in 7.71s`
+  - `pytest tests/test_m05_h07_three_owner_integration.py -v`: `1 passed, 1 warning in 8.53s`
+- See `docs/H07_Integration_Handoff_Return_Report.md` and `docs/M07_Local_Prototype_Evidence_Summary.md` for full evidence manifests, scope limitations, and open joint dependencies.
+
+
