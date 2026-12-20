@@ -28,6 +28,11 @@ DATA_DIR=/var/lib/gp0067-ver
 ETC_DIR=/etc/gp0067
 KEY_DIR=/etc/gp0067/keys
 
+if ! ip -4 addr show | grep -q "10\.67\.60\.10/" || [[ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null || echo 0)" != "1" ]]; then
+  echo "[0/6] Baseline VER-01 static IP/IPv6-off missing; applying /opt/gp0067_prep/05_guest_set_static_ip.sh..."
+  bash /opt/gp0067_prep/05_guest_set_static_ip.sh VER-01 10.67.60.10/24 10.67.60.1
+fi
+
 echo "[1/6] Mounting read-only prototype ISO from /dev/sr0..."
 mkdir -p "${MNT}"
 if ! mountpoint -q "${MNT}"; then

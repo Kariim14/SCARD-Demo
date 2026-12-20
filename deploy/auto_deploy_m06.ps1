@@ -11,6 +11,7 @@ param(
     [string]$IsoPath = "D:\GP0067_Lab\ISOs\gp0067_prototype.iso",
     [string]$ReportsDir = "D:\GP0067_Lab\Reports",
     [string]$Username = "gp0067",
+    [SecureString]$SecurePassword,
     [int]$BootWaitSeconds = 180,
     [switch]$ShowGui,
     [switch]$SkipSnapshots
@@ -88,7 +89,11 @@ foreach ($vm in @("GW-01", "VER-01")) {
     }
 }
 
-$securePw = Read-Host "Enter password for VM user '$Username' (used once in memory, never logged)" -AsSecureString
+if ($SecurePassword) {
+    $securePw = $SecurePassword
+} else {
+    $securePw = Read-Host "Enter password for VM user '$Username' (used once in memory, never logged)" -AsSecureString
+}
 $startType = if ($ShowGui) { "gui" } else { "headless" }
 $gwPassed = $false
 $verPassed = $false

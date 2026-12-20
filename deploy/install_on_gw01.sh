@@ -28,6 +28,21 @@ DATA_DIR=/var/lib/gp0067-gw
 ETC_DIR=/etc/gp0067
 KEY_DIR=/etc/gp0067/keys
 
+if ! ip -4 addr show | grep -q "10\.67\.60\.1/" || ! ip link show if-verification >/dev/null 2>&1 || ! nft list table inet filter >/dev/null 2>&1 || [[ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null || echo 0)" != "1" ]]; then
+  echo "[0/6] Baseline GW-01 network/nftables missing; applying /opt/gp0067_prep/04_gw01_configure_network_and_nft.sh..."
+  bash /opt/gp0067_prep/04_gw01_configure_network_and_nft.sh
+  if ! ip link show if-verification >/dev/null 2>&1; then
+    echo "[0/6] Forcing udev net rename for enp* -> if-*..."
+    for nic in /sys/class/net/enp*; do
+      [[ -e "$nic" ]] && ip link set "$(basename "$nic")" down || true
+    done
+    udevadm trigger --subsystem-match=net --action=add || true
+    udevadm settle || true
+    netplan apply
+    nft -f /etc/nftables.conf
+  fi
+fi
+
 echo "[1/6] Mounting read-only prototype ISO from /dev/sr0..."
 mkdir -p "${MNT}"
 if ! mountpoint -q "${MNT}"; then
