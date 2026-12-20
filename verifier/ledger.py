@@ -647,6 +647,29 @@ class SQLiteVerifierLedger:
                 self._conn.execute("ROLLBACK;")
                 raise
 
+    def mark_spool_delivered_by_record_id(
+        self,
+        record_id: str,
+        target_endpoint: str,
+        now_utc_str: str,
+    ) -> bool:
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE;")
+            try:
+                cur = self._conn.execute(
+                    """
+                    UPDATE evidence_spool
+                    SET delivered = 1, delivered_at_utc = ?
+                    WHERE record_id = ? AND target_endpoint = ? AND delivered = 0
+                    """,
+                    (now_utc_str, record_id, target_endpoint),
+                )
+                self._conn.execute("COMMIT;")
+                return cur.rowcount > 0
+            except Exception:
+                self._conn.execute("ROLLBACK;")
+                raise
+
     def mark_spool_retry(self, delivery_id: str, next_retry_at_utc: str) -> bool:
         with self._lock:
             self._conn.execute("BEGIN IMMEDIATE;")

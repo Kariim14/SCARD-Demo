@@ -1,0 +1,110 @@
+﻿{
+    "schema_version":  "1.0",
+    "run_classification":  "local_laptop_f2_prototype_not_formal_d09",
+    "host":  "MAHMOUDAHMED",
+    "ram_slice_mb":  4096,
+    "vms_used":  [
+                     "APP-01",
+                     "GW-01",
+                     "WS-01",
+                     "VER-01"
+                 ],
+    "started_at_utc":  "2026-12-20T01:45:03.212Z",
+    "finished_at_utc":  "2026-12-20T01:54:05.859Z",
+    "iso_bytes":  454656,
+    "iso_sha256":  "6b80f2772b1148e44c8727307ad4008b6654c5f205474aed381dcbe8203217db",
+    "ws01_pre_probe_http_200":  true,
+    "ws01_post_probe_blocked":  true,
+    "gw01_evidence":  {
+                          "classification":  "local_laptop_f2_prototype_not_formal_d09",
+                          "trust_domain":  "gp0067-local-demo",
+                          "run_id":  "run-m07-local-001",
+                          "reject_branch":  {
+                                                "action_id":  "act-m07-reject-001",
+                                                "http_status":  403,
+                                                "error_code":  "invalid_signed_authorization",
+                                                "ledger_rows_after_reject":  0,
+                                                "total_rows_after_reject":  0
+                                            },
+                          "allow_branch":  {
+                                               "action_id":  "act-m07-allow-a2",
+                                               "attempt_id":  "att-001",
+                                               "authorization_id":  "00000000-0000-4000-8000-000000000701",
+                                               "execution_id":  "exec-5c8cd7a34e08",
+                                               "http_status":  201,
+                                               "actuator_status":  "accepted_applied",
+                                               "proof_of_containment":  false,
+                                               "enforcement_generation":  1,
+                                               "nft_table_and_chain":  "inet filter gp0067_containment",
+                                               "nft_interface":  "if-client",
+                                               "nft_rule_handle":  "25",
+                                               "ruleset_digest":  "sha256:e12818b87f557f0098031beb6633d1464b06277fb047f8c06d2452abde684b2f",
+                                               "applied_at_utc":  "2026-12-20T01:53:28.327Z",
+                                               "gw01_source_key_id":  "gw01-source-key-01",
+                                               "gw01_source_signature_verified":  true,
+                                               "ledger_after_allow":  {
+                                                                          "exists":  true,
+                                                                          "table":  "executions",
+                                                                          "enforcement_generation":  1,
+                                                                          "executions_total":  1,
+                                                                          "reject_rows":  0,
+                                                                          "allow_rows":  1
+                                                                      }
+                                           },
+                          "postcheck":  {
+                                            "checked_at_utc":  "2026-12-20T01:53:42.293Z",
+                                            "nft_drop":  {
+                                                             "packets_dropped":  3,
+                                                             "bytes_dropped":  180,
+                                                             "chain_output":  "table inet filter {\n\tchain gp0067_containment { # handle 1\n\t\tiifname \"if-client\" ip saddr 10.67.20.20 ip daddr 10.67.30.10 tcp dport 8080 ct state established,new counter packets 3 bytes 180 drop comment \"gp0067:run-m07-local-001:act-m07-allow-a2:att-001\" # handle 25\n\t}\n}"
+                                                         },
+                                            "ledger":  {
+                                                           "exists":  true,
+                                                           "table":  "executions",
+                                                           "enforcement_generation":  1,
+                                                           "executions_total":  1,
+                                                           "reject_rows":  0,
+                                                           "allow_rows":  1
+                                                       }
+                                        },
+                          "ephemeral_private_keys_wiped":  true
+                      },
+    "ver01_evidence":  {
+                           "classification":  "local_laptop_f2_prototype_not_formal_d09",
+                           "health":  {
+                                          "schema_version":  "1.0",
+                                          "verifier_id":  "VER-01",
+                                          "checked_at_utc":  "2026-12-20T01:53:47.310Z",
+                                          "verifier_heartbeat_ok":  true,
+                                          "sensor_health_status":  "healthy",
+                                          "clock_sync_ok":  true,
+                                          "clock_offset_ms":  0,
+                                          "gateway_ro_reachable":  true,
+                                          "benign_probe_partner_reachable":  true,
+                                          "active_jobs":  0,
+                                          "pending_spool_count":  0
+                                      },
+                           "gw_readback_handle":  "25",
+                           "cycles_count":  5,
+                           "first_cycle_id":  "cyc-act-m07-allow-a2-att-001-001",
+                           "last_cycle_id":  "cyc-act-m07-allow-a2-att-001-005",
+                           "all_cycle_signatures_verified":  true,
+                           "final_result_signature_verified":  true,
+                           "verification_id":  "ver-act-m07-allow-a2-att-001",
+                           "final_classification":  "verified_effective",
+                           "verdict_reason_code":  "all_checks_passed",
+                           "sustained_window_passed":  true,
+                           "sustained_window_required_seconds":  10,
+                           "sustained_window_elapsed_seconds":  11.481746,
+                           "cycles_evaluated":  5,
+                           "first_pass_timestamp_utc":  "2026-12-20T01:53:47.382Z",
+                           "sustained_window_completed_at_utc":  "2026-12-20T01:53:58.865Z",
+                           "verified_at":  "2026-12-20T01:53:58.865Z",
+                           "control_plane_readback_status":  "passed",
+                           "data_plane_negative_probe_status":  "passed",
+                           "application_positive_check_status":  "passed",
+                           "verifier_sensor_health_status":  "passed",
+                           "ver01_source_key_id":  "ver01-source-key-01",
+                           "probe_source_scope_limitation":  "VER-01 data-plane TCP probe originates from 10.67.60.10 (if-verification), blocked by GW-01 default-DROP on :8080. True WS-01 (10.67.20.20) -\u003e APP-01:8080 pre/post drop is proven separately by WS-01 curl probes and GW-01 nftables drop counter."
+                       }
+}

@@ -13,8 +13,11 @@ Provides:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import threading
+import time
 from typing import Any, Callable, Protocol
 
+import httpx
 from pydantic import ValidationError
 
 from contracts.canonical import StrictJSONError, format_utc_ms, jcs_bytes, parse_strict_json_bytes
@@ -139,13 +142,21 @@ class VerifierService:
         probe_provider: ProbeProvider,
         ledger: SQLiteVerifierLedger | None = None,
         source_signer: SourceAttestationSigner | None = None,
+        auto_run_jobs: bool = False,
+        cs_callback_url: str | None = None,
+        callback_http_client: httpx.Client | None = None,
     ) -> None:
         self.config = config or VerifierConfig()
         self.clock = clock
         self.probe_provider = probe_provider
         self.ledger = ledger
         self.source_signer = source_signer
+        self.auto_run_jobs = auto_run_jobs
+        self.cs_callback_url = cs_callback_url.rstrip("/") if cs_callback_url else None
+        self._callback_client = callback_http_client
         self._jobs: dict[tuple[str, str, str], _ManagedJob] = {}
+        self._lock = threading.RLock()
+        self._workers: dict[tuple[str, str, str], threading.Thread] = {}
 
     def _require_role(
         self,
@@ -202,55 +213,67 @@ class VerifierService:
         key = _attempt_key(req.run_id, req.action_id, req.attempt_id)
 
         # 4. Idempotent replay vs conflict check (hydrates from ledger across restarts)
-        existing = self._load_or_hydrate_job(req.run_id, req.action_id, req.attempt_id)
-        if existing is not None:
-            if existing.canonical_request_bytes != canonical_bytes:
-                raise VerifierError(
-                    409,
-                    "verification_job_conflict",
-                    f"Conflicting VerificationTriggerRequest for attempt {req.run_id}/{req.action_id}/{req.attempt_id}.",
-                    _corr(req.run_id, req.action_id, req.attempt_id),
-                )
-            status = "finalized" if existing.evaluator.is_finalized else "running"
-            return VerifierJobAcceptedResponse(
-                job_id=existing.request.job_id,
-                run_id=req.run_id,
-                action_id=req.action_id,
-                attempt_id=req.attempt_id,
-                execution_id=req.execution_id,
-                status=status,
-                idempotency_replayed=True,
-                sustained_window_required_seconds=req.sustained_window_seconds,
-                accepted_at_utc=existing.accepted_at_utc,
-            )
-
-        if self.ledger is not None:
-            existing_job_owner = self.ledger.get_job_by_id(req.job_id)
-            if existing_job_owner is not None and existing_job_owner != key:
-                raise VerifierError(
-                    409,
-                    "verification_job_conflict",
-                    f"job_id {req.job_id!r} is already bound to a different attempt.",
-                    _corr(req.run_id, req.action_id, req.attempt_id),
+        with self._lock:
+            existing = self._load_or_hydrate_job(req.run_id, req.action_id, req.attempt_id)
+            if existing is not None:
+                if existing.canonical_request_bytes != canonical_bytes:
+                    raise VerifierError(
+                        409,
+                        "verification_job_conflict",
+                        f"Conflicting VerificationTriggerRequest for attempt {req.run_id}/{req.action_id}/{req.attempt_id}.",
+                        _corr(req.run_id, req.action_id, req.attempt_id),
+                    )
+                status = "finalized" if existing.evaluator.is_finalized else "running"
+                return VerifierJobAcceptedResponse(
+                    job_id=existing.request.job_id,
+                    run_id=req.run_id,
+                    action_id=req.action_id,
+                    attempt_id=req.attempt_id,
+                    execution_id=req.execution_id,
+                    status=status,
+                    idempotency_replayed=True,
+                    sustained_window_required_seconds=req.sustained_window_seconds,
+                    accepted_at_utc=existing.accepted_at_utc,
                 )
 
-        # 5. Accept job (NEVER marks verified_effective on submit — FR-13)
-        now_utc = format_utc_ms(self.clock.now_utc())
-        evaluator = SustainedWindowEvaluator(req)
-        if self.ledger is not None:
-            self.ledger.create_job(
+            if self.ledger is not None:
+                existing_job_owner = self.ledger.get_job_by_id(req.job_id)
+                if existing_job_owner is not None and existing_job_owner != key:
+                    raise VerifierError(
+                        409,
+                        "verification_job_conflict",
+                        f"job_id {req.job_id!r} is already bound to a different attempt.",
+                        _corr(req.run_id, req.action_id, req.attempt_id),
+                    )
+
+            # 5. Accept job (NEVER marks verified_effective on submit — FR-13)
+            now_utc = format_utc_ms(self.clock.now_utc())
+            evaluator = SustainedWindowEvaluator(req)
+            if self.ledger is not None:
+                self.ledger.create_job(
+                    request=req,
+                    canonical_request_bytes=canonical_bytes,
+                    accepted_at_utc=now_utc,
+                    evaluator_state=evaluator.to_state_dict(),
+                )
+            job = _ManagedJob(
                 request=req,
                 canonical_request_bytes=canonical_bytes,
                 accepted_at_utc=now_utc,
-                evaluator_state=evaluator.to_state_dict(),
+                evaluator=evaluator,
             )
-        job = _ManagedJob(
-            request=req,
-            canonical_request_bytes=canonical_bytes,
-            accepted_at_utc=now_utc,
-            evaluator=evaluator,
-        )
-        self._jobs[key] = job
+            self._jobs[key] = job
+
+            if self.auto_run_jobs:
+                worker = threading.Thread(
+                    target=self._run_job_loop,
+                    args=(req.run_id, req.action_id, req.attempt_id),
+                    name=f"c09-{req.action_id}-{req.attempt_id}",
+                    daemon=True,
+                )
+                self._workers[key] = worker
+                worker.start()
+
         return VerifierJobAcceptedResponse(
             job_id=req.job_id,
             run_id=req.run_id,
@@ -262,6 +285,99 @@ class VerifierService:
             sustained_window_required_seconds=req.sustained_window_seconds,
             accepted_at_utc=now_utc,
         )
+
+    def _deliver_callback(
+        self,
+        endpoint: str,
+        record_id: str,
+        payload_dict: dict[str, Any],
+    ) -> None:
+        if not self.cs_callback_url and self._callback_client is None:
+            return
+        url = (
+            f"{self.cs_callback_url}/api/v1/verification/{endpoint}"
+            if self.cs_callback_url
+            else f"/api/v1/verification/{endpoint}"
+        )
+        owns_client = self._callback_client is None
+        client = self._callback_client or httpx.Client(timeout=3.0)
+        try:
+            resp = client.post(
+                url,
+                json=payload_dict,
+                headers={"X-GP0067-Caller-Role": "verifier_service"},
+            )
+            if resp.status_code in (200, 201) and self.ledger is not None:
+                self.ledger.mark_spool_delivered_by_record_id(
+                    record_id,
+                    endpoint,
+                    format_utc_ms(self.clock.now_utc()),
+                )
+        except httpx.HTTPError:
+            # Leave evidence spooled locally in SQLite WAL; never crash the verifier loop.
+            pass
+        finally:
+            if owns_client:
+                client.close()
+
+    def _run_job_loop(self, run_id: str, action_id: str, attempt_id: str) -> None:
+        start_mono = time.monotonic()
+        with self._lock:
+            job = self._load_or_hydrate_job(run_id, action_id, attempt_id)
+            if job is None:
+                return
+            poll_s = float(job.request.poll_interval_seconds)
+            timeout_s = float(job.request.verification_timeout_seconds)
+            limit = self.config.default_max_cycles
+
+        while True:
+            with self._lock:
+                job = self._load_or_hydrate_job(run_id, action_id, attempt_id)
+                if job is None or job.evaluator.is_finalized:
+                    return
+                if job.evaluator.cycles_evaluated >= limit or (time.monotonic() - start_mono) >= timeout_s:
+                    timeout_res = job.evaluator.finalize_timeout()
+                    final_res = self._sign_and_persist_timeout_final(job, timeout_res)
+                    final_dict = final_res.model_dump(mode="json")
+                    final_id = final_res.verification_id
+                    break
+                next_num = job.evaluator.cycles_evaluated + 1
+                req = job.request
+
+            try:
+                obs = self.probe_provider.observe_cycle(req, next_num)
+            except IndexError:
+                with self._lock:
+                    job = self._load_or_hydrate_job(run_id, action_id, attempt_id)
+                    if job is None or job.evaluator.is_finalized:
+                        return
+                    timeout_res = job.evaluator.finalize_timeout()
+                    final_res = self._sign_and_persist_timeout_final(job, timeout_res)
+                    final_dict = final_res.model_dump(mode="json")
+                    final_id = final_res.verification_id
+                    break
+
+            with self._lock:
+                job = self._load_or_hydrate_job(run_id, action_id, attempt_id)
+                if job is None or job.evaluator.is_finalized:
+                    return
+                outcome = job.evaluator.evaluate_cycle(obs)
+                outcome = self._sign_and_persist_outcome(job, outcome)
+                job.cycles.append(outcome.cycle_record)
+                cycle_dict = outcome.cycle_record.model_dump(mode="json")
+                cycle_id = outcome.cycle_record.cycle_id
+                fin = outcome.final_result
+                fin_dict = fin.model_dump(mode="json") if fin is not None else None
+                fin_id = fin.verification_id if fin is not None else None
+
+            self._deliver_callback("cycles", cycle_id, cycle_dict)
+            if fin_dict is not None and fin_id is not None:
+                self._deliver_callback("results", fin_id, fin_dict)
+                return
+
+            time.sleep(poll_s)
+
+        self._deliver_callback("results", final_id, final_dict)
 
     def _load_or_hydrate_job(self, run_id: str, action_id: str, attempt_id: str) -> _ManagedJob | None:
         key = _attempt_key(run_id, action_id, attempt_id)
@@ -445,22 +561,49 @@ class VerifierService:
         caller_role: str | None,
     ) -> VerifierJobStatusResponse:
         self._require_role(caller_role, JOB_ALLOWED_ROLES, _corr(run_id, action_id, attempt_id))
-        job = self._get_job(run_id, action_id, attempt_id)
-        return VerifierJobStatusResponse(
-            job_id=job.request.job_id,
-            run_id=run_id,
-            action_id=action_id,
-            attempt_id=attempt_id,
-            execution_id=job.request.execution_id,
-            status="finalized" if job.evaluator.is_finalized else "running",
-            cycles_evaluated=job.evaluator.cycles_evaluated,
-            current_streak_elapsed_seconds=job.evaluator.current_streak_elapsed_seconds,
-            sustained_window_required_seconds=job.request.sustained_window_seconds,
-            final_result=job.evaluator.final_result,
-        )
+        with self._lock:
+            job = self._get_job(run_id, action_id, attempt_id)
+            return VerifierJobStatusResponse(
+                job_id=job.request.job_id,
+                run_id=run_id,
+                action_id=action_id,
+                attempt_id=attempt_id,
+                execution_id=job.request.execution_id,
+                status="finalized" if job.evaluator.is_finalized else "running",
+                cycles_evaluated=job.evaluator.cycles_evaluated,
+                current_streak_elapsed_seconds=job.evaluator.current_streak_elapsed_seconds,
+                sustained_window_required_seconds=job.request.sustained_window_seconds,
+                final_result=job.evaluator.final_result,
+            )
 
     def get_cycles(self, run_id: str, action_id: str, attempt_id: str) -> list[VerificationCycleRecord]:
-        return list(self._get_job(run_id, action_id, attempt_id).cycles)
+        with self._lock:
+            return list(self._get_job(run_id, action_id, attempt_id).cycles)
+
+    def list_cycles_for_caller(
+        self,
+        run_id: str,
+        action_id: str,
+        attempt_id: str,
+        caller_role: str | None,
+    ) -> dict[str, Any]:
+        self._require_role(caller_role, JOB_ALLOWED_ROLES, _corr(run_id, action_id, attempt_id))
+        with self._lock:
+            job = self._get_job(run_id, action_id, attempt_id)
+            return {
+                "job_id": job.request.job_id,
+                "run_id": run_id,
+                "action_id": action_id,
+                "attempt_id": attempt_id,
+                "execution_id": job.request.execution_id,
+                "status": "finalized" if job.evaluator.is_finalized else "running",
+                "cycles": [c.model_dump(mode="json") for c in job.cycles],
+                "final_result": (
+                    job.evaluator.final_result.model_dump(mode="json")
+                    if job.evaluator.final_result is not None
+                    else None
+                ),
+            }
 
     def get_health(self, caller_role: str | None) -> tuple[int, VerifierHealthResponse]:
         self._require_role(caller_role, HEALTH_ALLOWED_ROLES)

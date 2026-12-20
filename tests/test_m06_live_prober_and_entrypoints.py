@@ -426,3 +426,97 @@ def test_entrypoints_build_and_trust_domain_fail_closed(tmp_path: Path) -> None:
     assert r_h.json()["gateway_ro_reachable"] is False
     ver_app.state.gp0067_prober.close()
     ver_app.state.gp0067_ledger.close()
+
+
+def test_verifier_auto_run_jobs_and_cycles_endpoint(tmp_path: Path) -> None:
+    from verifier.app import create_verifier_app
+
+    client = _make_mock_client(
+        readback_handler=lambda _req: httpx.Response(200, json=_readback_payload()),
+        biz_payload={
+            "business_tx_succeeded": True,
+            "db_record_verified": True,
+            "business_tx_failed_step": "none",
+            "synthetic_order_id": "ord-auto-1",
+            "business_tx_latency_ms": 10,
+        },
+    )
+    prober = LiveProbeProvider(
+        LiveProbeConfig(
+            gateway_readback_url="http://gw01.local:8443",
+            business_check_url="http://app01.local:8080/health/order",
+        ),
+        http_client=client,
+        tcp_probe_fn=lambda _ip, _port, _t: ("blocked_timeout", 80),
+        chrony_check_fn=lambda: (True, 2),
+    )
+    ledger = SQLiteVerifierLedger(tmp_path / "ver_auto.db")
+    signer = SourceAttestationSigner("ver01-k1", Ed25519PrivateKey.generate(), issuer="VER-01", stream_id="ver01-source-stream")
+    received_callbacks: list[tuple[str, str]] = []
+
+    def cb_handler(request: httpx.Request) -> httpx.Response:
+        assert request.headers.get("X-GP0067-Caller-Role") == "verifier_service"
+        body = json.loads(request.content.decode("utf-8"))
+        rec_id = body.get("cycle_id") or body.get("verification_id")
+        received_callbacks.append((request.url.path, rec_id))
+        return httpx.Response(201, json={"ok": True})
+
+    cb_client = httpx.Client(transport=httpx.MockTransport(cb_handler))
+    svc = VerifierService(
+        clock=InjectableClock(datetime.now(timezone.utc)),
+        probe_provider=prober,
+        ledger=ledger,
+        source_signer=signer,
+        auto_run_jobs=True,
+        cs_callback_url="http://cs.local",
+        callback_http_client=cb_client,
+    )
+    app = create_verifier_app(svc)
+    api = TestClient(app)
+
+    r_sub = api.post(
+        "/api/v1/verifier/jobs",
+        content=json.dumps(_a2_trigger_dict()),
+        headers={"X-GP0067-Caller-Role": "cs_integration_layer"},
+    )
+    assert r_sub.status_code == 202
+
+    # Wait briefly for background thread to run sustained window (1s)
+    deadline = time.monotonic() + 8.0
+    final_status = None
+    while time.monotonic() < deadline:
+        r_st = api.get(
+            "/api/v1/verifier/jobs/run_local_m06/act_m06_01/att_001",
+            headers={"X-GP0067-Caller-Role": "cs_integration_layer"},
+        )
+        assert r_st.status_code == 200
+        if r_st.json()["status"] == "finalized":
+            final_status = r_st.json()
+            break
+        time.sleep(0.15)
+    assert final_status is not None
+    assert final_status["final_result"]["final_classification"] == "verified_effective"
+
+    # Unauthorized caller MUST be denied on /cycles
+    r_denied = api.get(
+        "/api/v1/verifier/jobs/run_local_m06/act_m06_01/att_001/cycles",
+        headers={"X-GP0067-Caller-Role": "decoy_controller"},
+    )
+    assert r_denied.status_code == 403
+
+    r_cyc = api.get(
+        "/api/v1/verifier/jobs/run_local_m06/act_m06_01/att_001/cycles",
+        headers={"X-GP0067-Caller-Role": "cs_integration_layer"},
+    )
+    assert r_cyc.status_code == 200
+    body = r_cyc.json()
+    assert len(body["cycles"]) >= 2
+    assert body["cycles"][0]["source_attestation"]["issuer"] == "VER-01"
+    assert body["final_result"]["final_classification"] == "verified_effective"
+    assert any(p.endswith("/cycles") for p, _ in received_callbacks)
+    assert any(p.endswith("/results") for p, _ in received_callbacks)
+    assert ledger.pending_spool_count() == 0
+
+    cb_client.close()
+    client.close()
+    ledger.close()

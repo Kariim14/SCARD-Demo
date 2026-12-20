@@ -37,6 +37,8 @@ def build_verifier_app_from_env(env: Mapping[str, str] | None = None) -> FastAPI
     business_url = cfg.get("GP0067_VER_BUSINESS_CHECK_URL") or None
     probe_timeout_s = float(cfg.get("GP0067_VER_PROBE_TIMEOUT_S", "1.5"))
     allow_isolated_clock = _parse_bool(cfg.get("GP0067_VER_ALLOW_ISOLATED_LOCAL_CLOCK"), False)
+    auto_run_jobs = _parse_bool(cfg.get("GP0067_VER_AUTO_RUN_JOBS"), False)
+    cs_callback_url = cfg.get("GP0067_VER_CS_CALLBACK_URL") or None
 
     source_priv = load_ed25519_private_key_pem(source_key_path)
     source_signer = SourceAttestationSigner(
@@ -61,6 +63,8 @@ def build_verifier_app_from_env(env: Mapping[str, str] | None = None) -> FastAPI
         probe_provider=prober,
         ledger=ledger,
         source_signer=source_signer,
+        auto_run_jobs=auto_run_jobs,
+        cs_callback_url=cs_callback_url,
     )
     app = create_verifier_app(service)
     app.state.gp0067_ledger = ledger

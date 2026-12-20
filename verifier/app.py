@@ -46,6 +46,16 @@ def create_verifier_app(service: VerifierService) -> FastAPI:
         status = service.get_job_status(run_id, action_id, attempt_id, x_gp0067_caller_role)
         return JSONResponse(status_code=200, content=status.model_dump(mode="json"))
 
+    @app.get("/api/v1/verifier/jobs/{run_id}/{action_id}/{attempt_id}/cycles")
+    async def get_job_cycles(
+        run_id: str,
+        action_id: str,
+        attempt_id: str,
+        x_gp0067_caller_role: str | None = Header(default=None, alias="X-GP0067-Caller-Role"),
+    ) -> JSONResponse:
+        payload = service.list_cycles_for_caller(run_id, action_id, attempt_id, x_gp0067_caller_role)
+        return JSONResponse(status_code=200, content=payload)
+
     @app.get("/api/v1/verifier/health")
     async def get_health(
         x_gp0067_caller_role: str | None = Header(default=None, alias="X-GP0067-Caller-Role"),
