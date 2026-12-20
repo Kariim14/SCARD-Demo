@@ -12,7 +12,18 @@ fi
 MNT=/mnt/gp0067_proto
 APP_DIR=/opt/gp0067/app
 VENV_DIR=/opt/gp0067/venv
-WHL_DIR=/opt/gp0067_prep/wheelhouse
+if [[ -d /opt/gp0067_prep/wheelhouse/wheels ]]; then
+  WHL_DIR=/opt/gp0067_prep/wheelhouse/wheels
+elif ls /opt/gp0067_prep/wheelhouse/*.whl >/dev/null 2>&1; then
+  WHL_DIR=/opt/gp0067_prep/wheelhouse
+else
+  WHL_MATCH="$(find /opt/gp0067_prep -name 'fastapi-*.whl' -print -quit 2>/dev/null || true)"
+  if [[ -z "${WHL_MATCH}" ]]; then
+    echo "ERROR: Could not locate offline wheelhouse under /opt/gp0067_prep" >&2
+    exit 1
+  fi
+  WHL_DIR="$(dirname "${WHL_MATCH}")"
+fi
 DATA_DIR=/var/lib/gp0067-gw
 ETC_DIR=/etc/gp0067
 KEY_DIR=/etc/gp0067/keys
@@ -35,7 +46,7 @@ echo "[3/6] Creating offline Python venv from ${WHL_DIR}..."
 if [[ ! -d "${VENV_DIR}" ]]; then
   python3 -m venv "${VENV_DIR}"
 fi
-"${VENV_DIR}/bin/pip" install --no-index --find-links="${WHL_DIR}" \
+"${VENV_DIR}/bin/pip" install --no-index --only-binary=:all: --no-input --disable-pip-version-check --find-links="${WHL_DIR}" \
   fastapi==0.168.3 uvicorn==0.58.0 pydantic==2.14.4 pydantic-settings==2.16.4 \
   httpx==0.29.0 cryptography==51.0.1 PyYAML==6.0.5
 
@@ -103,5 +114,5 @@ fi
 
 echo "[6/6] Unmounting ISO..."
 umount "${MNT}" || true
-systemctl --no-pager status gp0067-gw.service | head -n 15
+systemctl --no-pager -n 10 status gp0067-gw.service || true
 echo "DONE: GW-01 C08 deployed offline. Run: sudo bash ${APP_DIR}/deploy/preflight_ev01_2.sh --role gw01"
