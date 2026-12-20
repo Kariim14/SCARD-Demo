@@ -132,9 +132,9 @@ Next work order task: H07, the run manifest, evidence export and ledger
 comparison. Live D16 and the real C09 integration remain pending.
 
 
-## H07 / M05: Consolidated integration (`integration/d16-consolidated`, local only)
+## H07 / M05: Consolidated integration (`integration/d16-consolidated` → `main`)
 
-**Status: DONE for isolated F1 three-owner integration and local F2 M07 prototype.** Kept on local branch `integration/d16-consolidated` (branched from `origin/mahmoud/c08-c09@c2f4bb1`); **NOT pushed to GitHub** pending Husseini's explicit approval for `scard_cs/`.
+**Status: DONE for isolated F1 three-owner integration and local F2 M07 prototype.** Branched from `origin/mahmoud/c08-c09@c2f4bb1`, pushed on `origin/integration/d16-consolidated`, and merged into `main` per Mahmoud's explicit direction on 2026-12-20.
 
 - Cleanly imported 39 source files from `SCARD-Demo.zip` (SHA-256 `8be29080ce770000b36beaddd1a4353bf7eb1885ab2b1709921cc9dfb34c2b55`) without overwriting `governor/`, `gateway/`, or `verifier/`. Portable PostgreSQL 17.12 extracted outside repo to `D:\GP0067_Lab\Tools\scard-h02-pg\bin`.
 - Merged `contracts/__init__.py` cleanly (Husseini discriminated-union `EvidenceRef` from `.evidence`; Mahmoud's `contracts.models.EvidenceRef` aliased as `GatewayEvidenceRef`).

@@ -3,7 +3,7 @@
 **Date:** 2026-12-20  
 **From:** Mahmoud Ahmed Ibrahim Ahmed Abdelmageed (`CY Lead`, Lab / `C08` / `C09` / Final Integration Host)  
 **To:** Ahmed El-Husseiny (`CS` / Deputy Lead) & Kareem (`C07` / Project Lead)  
-**Local Integration Branch:** `integration/d16-consolidated` *(kept **strictly local** — NOT pushed to GitHub pending Husseini's explicit approval for `scard_cs/`)*
+**Integration Branch:** `integration/d16-consolidated` *(pushed and merged into `main` per Mahmoud's explicit direction on 2026-12-20)*
 
 > **Honesty & Classification Boundary:** All `F0`/`F1` runs use synthetic inputs, ephemeral keys, and in-process `NoEffectFakeExecutor` / `FixtureProbeProvider`. The `M07` run is a **local laptop `F2` isolated 4-VM prototype run (`run-m07-local-001`)**. Neither constitutes a formal university `D09` laboratory experiment.
 
@@ -16,7 +16,7 @@
 | Husseini `H00–H06` source archive | `D:\college\7th Term\Project I\SCARD-Demo.zip` (`107,874,122` B, SHA-256 `8be29080ce770000b36beaddd1a4353bf7eb1885ab2b1709921cc9dfb34c2b55`, original untouched) |
 | Kareem `C07` upstream pin | `Kariim14/SCARD-Demo` commit `1197743d1d5b6a2c24dd3b7df3a59fa802ae130e` (`governor/*` untouched) |
 | Mahmoud `C08`/`C09` pushed branch | `origin/mahmoud/c08-c09` commit `c2f4bb1` (includes `M06` `EV-01.2` + `M07` `F2` live 4-VM run + `C09` `auto_run_jobs` & `/cycles`) |
-| Local consolidated branch | `integration/d16-consolidated` (branched from `c2f4bb1`, clean import of 39 Husseini source files + CS-09 H06 styling + real CS-to-C09 H07 wiring; **not pushed**) |
+| Consolidated branch | `integration/d16-consolidated` (branched from `c2f4bb1`, clean import of 39 Husseini source files + CS-09 H06 styling + real CS-to-C09 H07 wiring; **pushed and merged into `main`**) |
 | Host profile | `MAHMOUDAHMED` (Dell G15 5520, Intel Core i7-12700H, `15.69 GB` RAM, Windows 11 Pro Build 22631, VirtualBox `7.2.6r172322` under HVCI/NEM) |
 | Python / PostgreSQL | `Python 3.13.2` (`.venv/`), `PostgreSQL 17.12` (portable binaries extracted outside repo to `D:\GP0067_Lab\Tools\scard-h02-pg\bin`) |
 | Consolidated `requirements.txt` | `fastapi==0.168.3`, `uvicorn==0.58.0`, `pydantic==2.14.4`, `pydantic-settings==2.16.4`, `psycopg[binary]==3.3.10`, `httpx==0.29.0`, `httpx2==2.18.1`, `cryptography==51.0.1`, `rfc8785==0.1.4`, `PyYAML==6.0.5`, `pytest==9.2.0` |
@@ -89,7 +89,7 @@ $env:SCARD_TEST_POSTGRES_BIN = "D:\GP0067_Lab\Tools\scard-h02-pg\bin"
 | `M07` `F2` live 4-VM `A2_block_flow` + `VER-01` run | `DONE` | Mahmoud | Pushed on `origin/mahmoud/c08-c09@c2f4bb1`; not formal `D09`. |
 | `M05`/`H07` CS-to-C09 integration & `F1` rehearsal (`143/143`) | `DONE` | Mahmoud / Husseini / Kareem | Verified locally on PG 17.12 + C07 + C08 + C09 + H06. |
 | CS-09 `Screen 04` visual styling on `/operator/trace` | `DONE` | Mahmoud / Husseini | Strict `sha256` CSP, zero JS, `4/4` H06 tests pass. |
-| GitHub push of `integration/d16-consolidated` (`scard_cs/`) | `OPEN` | Husseini | Kept **local only** until Husseini explicitly approves push. |
+| GitHub push of `integration/d16-consolidated` & merge to `main` (`scard_cs/`) | `DONE` | Mahmoud | Pushed and merged into `main` per Mahmoud's explicit request on 2026-12-20. |
 | Human-session issuer / login flow for H06 + mTLS replacing `X-GP0067-Caller-Role` | `OPEN` | Husseini / Mahmoud | Required before live multi-VM CS deployment. |
 | Live signed `C07` policy & formal `D09` authorization | `OPEN` | Kareem / Lead | Current `M07` used ephemeral `gp0067-local-demo` keys. |
 | `EV-04` static Cowrie decoy, isolation & telemetry | `OPEN` | Ali / Mahmoud | Tracked independently on `DEC-01`. |
