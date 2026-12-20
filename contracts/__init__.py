@@ -16,13 +16,18 @@ from contracts.canonical import (
     validate_utc_ms,
     verify_ed25519_jcs_envelope,
 )
+from contracts.evidence import (
+    EvidenceRef,
+    ObservationRef,
+    resolve_evidence_scope,
+)
 from contracts.models import (
     A2Parameters,
     A3Parameters,
     A7Parameters,
     ConfigurationReadbackReference,
     ErrorResponse,
-    EvidenceRef,
+    EvidenceRef as GatewayEvidenceRef,
     ExecutionResult,
     GW_EXECUTE_TRANSPORT_FIELDS,
     GW_ROLLBACK_TRANSPORT_FIELDS,
@@ -38,8 +43,20 @@ from contracts.models import (
     SourceAttestation,
     TypedRecordRef,
 )
+from contracts.observations import IntakeReceipt, ObservationSubmission
+from contracts.proposals import ActionProposal
+from contracts.state import StateSnapshot, validate_proposal_state
 
 __all__ = [
+    "ActionProposal",
+    "EvidenceRef",
+    "GatewayEvidenceRef",
+    "IntakeReceipt",
+    "ObservationRef",
+    "ObservationSubmission",
+    "StateSnapshot",
+    "resolve_evidence_scope",
+    "validate_proposal_state",
     "CryptoVerificationError",
     "StrictJSONError",
     "b64url_decode_exact_64",
