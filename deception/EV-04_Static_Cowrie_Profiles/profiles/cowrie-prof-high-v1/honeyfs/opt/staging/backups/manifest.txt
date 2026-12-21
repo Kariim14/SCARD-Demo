@@ -1,0 +1,10 @@
+# order-staging-01 backup manifest (rev 1.0)
+Generated: 2026-12-14 02:05 UTC by nightly-backup (demo run)
+Store: /opt/staging/backups
+
+orders_2026-12-13.dump        18.4 MB   checksum recorded by job
+inventory_2026-12-13.dump      2.1 MB   checksum recorded by job
+customers_2026-12-13.dump      9.7 MB   checksum recorded by job
+
+Retention: 14 daily, 8 weekly.
+Restore procedure: see /opt/staging/ops/restore.md

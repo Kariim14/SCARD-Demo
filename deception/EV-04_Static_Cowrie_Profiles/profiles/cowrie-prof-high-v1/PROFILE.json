@@ -1,0 +1,13 @@
+{
+  "profile_id": "cowrie-prof-high-v1",
+  "profile_version": "1.0",
+  "honeypot_type": "cowrie",
+  "lure_tier": "high_lure_enticing",
+  "marker_id": "marker-high-v1-staging",
+  "honeyfs_root": "honeyfs",
+  "new_session_only": true,
+  "preserve_existing_sessions": true,
+  "variants_supported": false,
+  "design_bundle_digest": "sha256:752597fa3ffc85feba6e471f2e9a5d0f644420b98ffc296823380a24fabf005d",
+  "note": "Profile overlay for the static Cowrie honeypot on DEC-01. Copy honeyfs/ over the Cowrie honeyfs root at build time; do not edit in place on a running host."
+}
