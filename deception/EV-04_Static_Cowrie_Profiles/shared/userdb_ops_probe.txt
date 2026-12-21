@@ -1,0 +1,2 @@
+# Synthetic non-secret Cowrie userdb.txt entry for VER-01 read-only /opt/staging probe (isolated lab only)
+ops-probe:x:probe-only-not-a-credential

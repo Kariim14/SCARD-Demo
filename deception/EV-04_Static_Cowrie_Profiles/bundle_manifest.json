@@ -1,0 +1,146 @@
+{
+  "artifact_id": "EV-04",
+  "artifact_name": "Static Cowrie lure profiles (design bundle)",
+  "project": "GP-0067 - Safety-Constrained Adaptive Cyber Response & Deception System",
+  "owner": "Ali (CY - C06/C13)",
+  "status": "DESIGN ONLY - not built, not deployed, not executed. D09 authorization and the D07/D12 pilot are still required.",
+  "schema_version": "1.0",
+  "catalog_version": "decoy-catalog-v1",
+  "target_asset_id": "DEC-01",
+  "honeypot_architecture": "cowrie_medium_interaction",
+  "variants_supported": false,
+  "allowed_strategies": [
+    "select_profile"
+  ],
+  "fixed_invariants": {
+    "fixed_hostname": "order-staging-01",
+    "fixed_ssh_banner_provisional": "SSH-2.0-OpenSSH_9.9p1 Ubuntu-3ubuntu1",
+    "fixed_ssh_banner_status": "provisional - exact DEC-01 sshd -V readback pending D07/D12; the string above is the design value used across the pack, not a measured one",
+    "new_session_only": true,
+    "preserve_existing_sessions": true,
+    "zero_real_lab_ips_or_credentials": true,
+    "telemetry_sink_ip": "10.67.50.20",
+    "telemetry_sink_ports": [
+      1514,
+      1515
+    ],
+    "no_restart_verified": false
+  },
+  "profiles": [
+    {
+      "profile_id": "cowrie-prof-base-v1",
+      "profile_version": "1.0",
+      "honeypot_type": "cowrie",
+      "lure_tier": "empty_baseline",
+      "marker_id": "marker-base-v1-skel",
+      "marker_files_present": {
+        "staging_dir": false,
+        "readme": false,
+        "manifest": false
+      },
+      "marker_digests": {
+        "readme_expected_sha256": null,
+        "manifest_expected_sha256": null
+      },
+      "honeyfs_root": null,
+      "file_count": 0,
+      "files": [],
+      "design_bundle_digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bundle_digest_scope": "canonical manifest of the honeyfs overlay: sorted '<path>\\0<sha256>\\n' concatenation, SHA-256. The deployed bundle digest on DEC-01 must be recomputed after the Cowrie build."
+    },
+    {
+      "profile_id": "cowrie-prof-med-v1",
+      "profile_version": "1.0",
+      "honeypot_type": "cowrie",
+      "lure_tier": "low_key_routine",
+      "marker_id": "marker-med-v1-readme",
+      "marker_files_present": {
+        "staging_dir": true,
+        "readme": true,
+        "manifest": false
+      },
+      "marker_digests": {
+        "readme_expected_sha256": "sha256:4ad7bdcde386ae6ac11180f610767cb2d78eff5fe45a056ab2f1de9f5d83f0fe",
+        "manifest_expected_sha256": null
+      },
+      "honeyfs_root": "profiles/cowrie-prof-med-v1/honeyfs",
+      "file_count": 1,
+      "files": [
+        {
+          "path": "honeyfs/opt/staging/README.txt",
+          "bytes": 488,
+          "sha256": "4ad7bdcde386ae6ac11180f610767cb2d78eff5fe45a056ab2f1de9f5d83f0fe"
+        }
+      ],
+      "design_bundle_digest": "sha256:5e12126edfff89c3d82df5382d1348da7778c56bf9c0fb9301b931acaecb521a",
+      "bundle_digest_scope": "canonical manifest of the honeyfs overlay: sorted '<path>\\0<sha256>\\n' concatenation, SHA-256. The deployed bundle digest on DEC-01 must be recomputed after the Cowrie build."
+    },
+    {
+      "profile_id": "cowrie-prof-high-v1",
+      "profile_version": "1.0",
+      "honeypot_type": "cowrie",
+      "lure_tier": "high_lure_enticing",
+      "marker_id": "marker-high-v1-staging",
+      "marker_files_present": {
+        "staging_dir": true,
+        "readme": true,
+        "manifest": true
+      },
+      "marker_digests": {
+        "readme_expected_sha256": "sha256:091f7cb38124c2410e83cf1b5b5b9f1ef8ffc395bd55a76dc8470ba61b94483e",
+        "manifest_expected_sha256": "sha256:83222a5c09ea71b83adc1715035114145f6501d869908b0c66fb9f819a05379f"
+      },
+      "honeyfs_root": "profiles/cowrie-prof-high-v1/honeyfs",
+      "file_count": 5,
+      "files": [
+        {
+          "path": "honeyfs/opt/staging/README.txt",
+          "bytes": 536,
+          "sha256": "091f7cb38124c2410e83cf1b5b5b9f1ef8ffc395bd55a76dc8470ba61b94483e"
+        },
+        {
+          "path": "honeyfs/opt/staging/backups/README.txt",
+          "bytes": 124,
+          "sha256": "4fd1aa2e08275051f65c917e7fde0538b71d6cca245a5bec79a6527689490042"
+        },
+        {
+          "path": "honeyfs/opt/staging/backups/manifest.txt",
+          "bytes": 413,
+          "sha256": "83222a5c09ea71b83adc1715035114145f6501d869908b0c66fb9f819a05379f"
+        },
+        {
+          "path": "honeyfs/opt/staging/configs/staging.env.example",
+          "bytes": 271,
+          "sha256": "8faac8a5f1a07d0798e6a1628d9e7876c28b0e524a7c5ad250c0b9a9f724d969"
+        },
+        {
+          "path": "honeyfs/opt/staging/ops/restore.md",
+          "bytes": 341,
+          "sha256": "8da77d82e3b910d9a102e118c3993e3b668f447027d40f9ed01a15d79b848165"
+        }
+      ],
+      "design_bundle_digest": "sha256:752597fa3ffc85feba6e471f2e9a5d0f644420b98ffc296823380a24fabf005d",
+      "bundle_digest_scope": "canonical manifest of the honeyfs overlay: sorted '<path>\\0<sha256>\\n' concatenation, SHA-256. The deployed bundle digest on DEC-01 must be recomputed after the Cowrie build."
+    }
+  ],
+  "probe_account": {
+    "file": "shared/userdb_ops_probe.txt",
+    "purpose": "non-secret synthetic Cowrie userdb entry used by VER-01 (10.67.60.10) for the read-only /opt/staging marker probe over the existing VER-01 -> GW-01 -> DEC-01:22 path",
+    "notes": "Cowrie etc/userdb.txt colon-delimited entry (username:uid:password); password is deliberately non-secret and valid only inside the isolated lab"
+  },
+  "traceability": [
+    "AL-D02",
+    "AL-D03",
+    "AL-R05",
+    "MA-R04",
+    "C06 \u00a73.2 / \u00a73.2.1",
+    "C13 \u00a73.2"
+  ],
+  "open_items": [
+    "exact DEC-01 sshd -V banner string (replaces the provisional value)",
+    "deployed bundle digest per profile after the Cowrie build on DEC-01",
+    "marker observability over VER-01 -> GW-01 -> DEC-01:22 (D07/D12 pilot)",
+    "zero-restart new-session switching feasibility (no_restart_verified stays false until then)",
+    "OD-07 cross-component catalogue alignment with governor/policy.py (fixed_hostname, fixed_ssh_banner, lure_tier naming, and unified ProfileCatalogue_v1.json)"
+  ]
+}
