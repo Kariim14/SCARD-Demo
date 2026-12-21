@@ -1,0 +1,39 @@
+{
+  "action_mapping": {
+    "A0_observe": "abstracted: automatic Monitor",
+    "A1_activate_decoy": "unsupported static-profile equivalence",
+    "A2_block_flow": "unsupported exact per-flow semantics",
+    "A3_allowlist": "unsupported approved dependency profile semantics",
+    "A7_quarantine": "unsupported protected release semantics"
+  },
+  "blue_policy": "SleepAgent + automatic Monitor (A0 abstraction only)",
+  "cyborg_version": "4.0",
+  "dependencies": {
+    "PyYAML": "6.0.1",
+    "gym": "0.26.2",
+    "networkx": "3.2.1",
+    "numpy": "1.26.4",
+    "prettytable": "3.9.0",
+    "pygame": "2.5.2"
+  },
+  "episode_id": "cage4-native-seed-42-ticks-30",
+  "evaluation_labels_sha256": "d5b065ef79097a94435a04fc6e9f792832e16dfab69446d069e619fedfc3880e",
+  "evidence_class": "synthetic_simulation_only",
+  "features_sha256": "62f2ea657369cff3bb3dad5f37e7008122e0f9144fb0536100ab1a3c3a1f6b10",
+  "formal_d09_evidence": false,
+  "green_policy": "EnterpriseGreenAgent",
+  "live_lab_evidence": false,
+  "mapping_version": "cage4-native-provisional-v1",
+  "physical_effect_invoked": false,
+  "python": "3.12.16",
+  "red_policy": "FiniteStateRedAgent",
+  "same_seed_repeat_equal": true,
+  "scard_asset_mapping_status": "OPEN: native generated topology; no verified lab9 asset mapping",
+  "scenario": "EnterpriseScenarioGenerator",
+  "seed": 42,
+  "source": "CybORG/CAGE4",
+  "source_commit": "8c3c50ca54b176c2de199847944e8dcc035497e3",
+  "source_python_tree_sha256": "e9724b6b3f738f72f3714eb908974ae7b13d9b9aa740d6e5ce101fd1905f59b5",
+  "split_group": "EnterpriseScenarioGenerator:42",
+  "steps": 30
+}

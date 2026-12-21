@@ -1,0 +1,1112 @@
+[
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 15,
+        "visible_process_records": 15
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 11,
+        "visible_process_records": 11
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 8,
+        "visible_process_records": 8
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 15,
+        "visible_process_records": 15
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 31,
+        "visible_process_records": 31
+      }
+    ],
+    "cutoff_tick": 0,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 1,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 2,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 3,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 1,
+        "visible_process_records": 8
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 2,
+        "visible_process_records": 4
+      }
+    ],
+    "cutoff_tick": 4,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 5,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 6,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 7,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 8,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 9,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      }
+    ],
+    "cutoff_tick": 10,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 11,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      }
+    ],
+    "cutoff_tick": 12,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 1,
+        "visible_process_records": 10
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 13,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 14,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 15,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 16,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 17,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 18,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 1,
+        "visible_process_records": 6
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 19,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 20,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 3,
+        "visible_process_records": 27
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 21,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 22,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 23,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 1,
+        "visible_process_records": 6
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 3,
+        "visible_process_records": 25
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 24,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 25,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 26,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 3,
+        "visible_process_records": 27
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      }
+    ],
+    "cutoff_tick": 27,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 1,
+        "visible_process_records": 2
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 2,
+        "visible_process_records": 6
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 28,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  },
+  {
+    "blue_observations": [
+      {
+        "missing": false,
+        "source_id": "blue_agent_0",
+        "visible_host_records": 2,
+        "visible_process_records": 25
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_1",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_2",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_3",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      },
+      {
+        "missing": false,
+        "source_id": "blue_agent_4",
+        "visible_host_records": 0,
+        "visible_process_records": 0
+      }
+    ],
+    "cutoff_tick": 29,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "split_group": "EnterpriseScenarioGenerator:42"
+  }
+]

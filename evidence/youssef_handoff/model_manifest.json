@@ -1,0 +1,12 @@
+{
+  "calibrated": false,
+  "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+  "counts": {
+    "attempt_remote_service_access": 2,
+    "discover_service": 7
+  },
+  "evaluation_group": "EnterpriseScenarioGenerator:42",
+  "fit_group": "EnterpriseScenarioGenerator:41",
+  "model_version": "c02-frequency-baseline-v1",
+  "total": 13
+}
