@@ -150,12 +150,12 @@ comparison. Live D16 and the real C09 integration remain pending.
 
 ## C07 M07 Live-VM Pipeline Wiring (Kareem)
 
-**Status: WIRED locally (`PENDING VM RE-RUN` on `MAHMOUDAHMED`).** See `PROJECT_STATE_C07.md` for full C07 tracking.
+**Status: DONE (`LIVE 4-VM F2 VERIFIED` on `MAHMOUDAHMED`).** See `PROJECT_STATE_C07.md` for full C07 tracking.
 
 - Audited `origin/main@a3fd151`: confirmed in-process `F1` (`scard_cs/` + `tests/test_m05_h07_three_owner_integration.py`) already used real `governor/`, whereas the live 4-VM `M07` scripts omitted `governor/` and `config/` from `gp0067_prototype.iso` and `deploy/m07_gw01_driver.py` fabricated hardcoded admit/tamper-reject envelopes.
 - Added `SystemClock` (`governor/clock.py`), pure-Python RFC 8785 JCS fallback (`governor/canonical.py` for offline VM wheelhouses without `rfc8785`), `build_local_demo_catalogue()` (`governor/policy.py`, keeping `build_default_lab9_catalogue()` unchanged), and `config/local_demo_policy_bundle.json`.
 - Updated `deploy/build_prototype_iso.ps1`, `deploy/install_on_gw01.sh`, `deploy/m07_run_gw01_prep.sh` (LF normalized), and rewrote `deploy/m07_gw01_driver.py` to run real Kareem C07 Gates 1–8 (6 purpose-separated ephemeral keys wiped on `postcheck`, signed `PolicyBundle`, real `RevocationManager` seq 1–2, Gate 5 `REJECT` with Gate 8 `403` refusal and zero dispatch, defense-in-depth C08 tamper probe `403`, real L0 `ADMIT` + Gate 8 grant for `WS-01 -> APP-01:8080`, `SourceCheckpoint`, and verified audit chain).
 - Verification on Python 3.12.10: `generate_f0_evidence.py` exit 0; `pytest tests/unit -v` → **`51 passed in 1.50s`**; `pytest` C08/C09/K06/shared contracts → **`65 passed, 46 subtests passed in 5.91s`** (`0` failed, `0` skipped).
-- `evidence/m07_local_prototype_manifest.json` was **not** modified; Mahmoud must pull `main`, rebuild `gp0067_prototype.iso`, and re-run `deploy/auto_run_m07.ps1` to capture live `F2` `c07_evidence`.
+- Rebuilt `gp0067_prototype.iso` (`802,816` B, SHA-256 `73ea286e9ddd8f464fe79cf724a926ab19ee9d7e92489b1221deb4582c7293cf`), ran full `pytest` (**`146 passed, 1 warning, 58 subtests passed in 86.25s`**), and re-ran `deploy/auto_run_m07.ps1` (`2026-12-20T19:25:39.950Z` → `19:34:19.449Z`): all 8 phases `PASS`, `evidence/m07_local_prototype_manifest.json` updated with real `c07_evidence` (`policy-local-demo-v1.0`, `revocation_sequence=2`, Gate 5 `REJECT` `gd-643d3a97e3cd4002` with Gate 8 `403` refusal and `0` rows, C08 tamper probe `403` / `0` rows, real L0 `ADMIT` `gd-5a18f76c8dbf4fda` → `exec-e93475f7ac42` HTTP `201` `handle=25` `gen=1` `packets_dropped=3` `bytes_dropped=180`, `audit_chain.record_count=5` `chain_verified=true`, `ephemeral_private_keys_wiped=true`, VER-01 `5` signed cycles over `11.283434s` → `verified_effective`). Clean snapshots restored on all 4 VMs (`RUNNING_VMS=NONE`). Not formal university `D09`.
 
 

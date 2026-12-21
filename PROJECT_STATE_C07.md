@@ -2,7 +2,7 @@
 
 **Owner:** Kareem (Project Lead, C07)  
 **Latest Sync:** Merged with `origin/main@a3fd151` (Husseini CS `H00–H07` + Mahmoud C08/C09 `M00–M07`).  
-**Honesty Boundary:** `F0`/`F1` runs use synthetic inputs and ephemeral keys. Live 4-VM `M07` (`evidence/m07_local_prototype_manifest.json`) is **NOT** modified here — Mahmoud must rebuild `gp0067_prototype.iso` and re-run `deploy/auto_run_m07.ps1` to capture live `F2` `c07_evidence`. Neither constitutes formal university `D09` authorization.
+**Honesty Boundary:** `F0`/`F1` runs use synthetic inputs and ephemeral keys. Live 4-VM `M07` (`evidence/m07_local_prototype_manifest.json`) has now been re-run on `MAHMOUDAHMED` with **real Kareem C07** (`c07_evidence` captured, `local_laptop_f2_prototype_not_formal_d09`). Neither constitutes formal university `D09` authorization.
 
 ## Milestone Summary
 
@@ -15,7 +15,7 @@
 | K04 | `RevocationManager` & `RevocationCache` (monotonic seq, `403` future skew, `409` rollback) | `DONE` | Passed in `tests/unit/test_k04_revocation.py` |
 | K05 | `GovernorAuditLogger` (11-field `SourceAttestation`, contiguous hash chain, checkpoint) | `DONE` | Passed in `tests/unit/test_k05_audit_and_evidence.py` |
 | K06 | Public test vectors (`evidence/K06_test_vectors.json`), C08 alignment (`27/27`), `F1` CS integration | `DONE (F0/F1)` | Verified with Mahmoud C08 (`27/27`) & `tests/test_m05_h07_three_owner_integration.py` |
-| M07-C07 | Wire **real Kareem C07** into 4-VM `deploy/` pipeline (`gp0067_prototype.iso` + `m07_gw01_driver.py`) | `WIRED (PENDING VM RE-RUN)` | `51/51` unit/driver tests + `65/65` C08/C09/contract tests passing locally |
+| M07-C07 | Wire **real Kareem C07** into 4-VM `deploy/` pipeline (`gp0067_prototype.iso` + `m07_gw01_driver.py`) | `DONE (F2 LIVE VERIFIED)` | `146/146` pytest passing + live 4-VM `auto_run_m07.ps1` 8/8 `PASS` (`c07_evidence` + `verified_effective`) |
 
 ## M07 Real-C07 Wiring Changes
 
@@ -39,6 +39,12 @@ Applied fixes (zero new offline VM wheel dependencies required):
 - Secret scan (`config/`, `docs/`, `evidence/`, `governor/`, `tests/`): `0` real private keys (`tests/unit/test_k06_handoff_rehearsal.py` matches are negative assertions only).
 - Line-ending check: `deploy/install_on_gw01.sh CRLF_COUNT=0`, `deploy/m07_run_gw01_prep.sh CRLF_COUNT=0`.
 
-## Next Step (Mahmoud VM Host)
+## Live 4-VM `F2` Verification (Mahmoud VM Host — `2026-12-20`)
 
-Rebuild `gp0067_prototype.iso` and re-run `deploy/auto_run_m07.ps1` on `MAHMOUDAHMED` to produce live `F2` `c07_evidence` inside `evidence/m07_local_prototype_manifest.json`.
+- Rebuilt `gp0067_prototype.iso` (`802,816` B, SHA-256 `73ea286e9ddd8f464fe79cf724a926ab19ee9d7e92489b1221deb4582c7293cf`) and ran `pytest -v`: **`146 passed, 1 warning, 58 subtests passed in 86.25s`**.
+- Re-ran `deploy/auto_run_m07.ps1` (`2026-12-20T19:25:39.950Z` → `19:34:19.449Z`): **8/8 phases `PASS`**.
+- Captured `evidence/m07_local_prototype_manifest.json` (`0` secret hits):
+  - `c07_evidence`: `governor_engine="real_kareem_c07"`, `policy-local-demo-v1.0`, `revocation_sequence=2`, Gate 5 `REJECT` (`gd-643d3a97e3cd4002`, Gate 8 `403 DECISION_NOT_ADMIT`, `dispatched_to_gw01=false`, `0` ledger rows), C08 tamper probe (`403 invalid_signed_authorization`, `0` rows), real L0 `ADMIT` (`gd-5a18f76c8dbf4fda`) + Gate 8 grant (`c07-local-demo-grant-01`, `decoy_generation_key_omitted=true`), `audit_chain` (`record_count=5`, `checkpoint_seq=5`, `chain_verified=true`).
+  - `GW-01`: `exec-e93475f7ac42` HTTP `201` `accepted_applied`, `proof_of_containment=false`, `handle=25`, `gen=1`, `packets_dropped=3` (`180` B), `gw01_source_signature_verified=true`, `ephemeral_private_keys_wiped=true`.
+  - `VER-01`: `5` signed cycles (`all_cycle_signatures_verified=true`, `final_result_signature_verified=true`), `11.283434s` sustained window → `verified_effective`.
+  - Post-run: all 4 VMs powered off (`RUNNING_VMS=NONE`) and clean snapshots restored.
