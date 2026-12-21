@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "report_type": "GP0067_O02_Preliminary_Evaluation",
+  "formal_d09_established": false,
+  "prediction_comparison": {
+    "status": "NOT RUN",
+    "reason": "Awaiting Youssef C02 one-step PredictionResult and simulator next-action export (no file provided or path does not exist).",
+    "source_file": null,
+    "accuracy_claimed": false,
+    "denominator_total_cases": 0,
+    "counts": {
+      "match": 0,
+      "mismatch": 0,
+      "abstain": 0,
+      "unknown": 0
+    },
+    "coverage_ratio": null,
+    "cases": []
+  },
+  "existing_evidence_audit": {
+    "schema_version": "1.0",
+    "audit_scope": "project1_o02_preliminary_evidence_audit",
+    "formal_d09_established": false,
+    "f0_c07_audit": {
+      "status": "VERIFIED_F0_SYNTHETIC",
+      "evidence_mode": "F0_synthetic_unit_test",
+      "live_lab_evidence": false,
+      "run_id": "fixture-run-001",
+      "policy_version": "policy-test-v1.0",
+      "catalog_version": "catalog-lab9-v1.0",
+      "files": {
+        "EV-07.1_f0_decision_audit.json": "sha256:d47aed787ebcf8288328509c8f46a9aec6c714611dae352e0def378cdf432a39",
+        "EV-07.3_f0_grant_metadata.json": "sha256:3f54c9ec2e68bf5a2e9298f46dfdd5504fe9f443267e5843a74c6f771f7acc4f"
+      },
+      "checks": {
+        "evidence_mode_is_f0_synthetic": true,
+        "live_lab_evidence_false": true,
+        "run_id_correlated": true,
+        "admit_and_reject_present": true,
+        "positive_grant_offline_verified": true,
+        "rejected_branch_zero_grant": true
+      }
+    },
+    "local_f2_m07_audit": {
+      "status": "VERIFIED_LOCAL_F2_PROTOTYPE",
+      "run_classification": "local_laptop_f2_prototype_not_formal_d09",
+      "formal_d09_evidence": false,
+      "file": {
+        "m07_local_prototype_manifest.json": "sha256:678bfa87bf68822cf6c65649fcfe1aadb4f5e06399a496db6238b93b04ba254a"
+      },
+      "correlation": {
+        "run_id": "run-m07-local-001",
+        "rejected_action_id": "act-m07-reject-001",
+        "allowed_action_id": "act-m07-allow-a2",
+        "attempt_id": "att-001",
+        "authorization_id": "00000000-0000-4000-8000-000000000701",
+        "execution_id": "exec-e93475f7ac42",
+        "verification_id": "ver-act-m07-allow-a2-att-001"
+      },
+      "checks": {
+        "classification_distinguished_from_formal_d09": true,
+        "real_c07_engine_recorded": true,
+        "c07_audit_chain_verified": true,
+        "ephemeral_private_keys_wiped": true,
+        "rejected_branch_non_dispatch_zero_rows": true,
+        "tamper_probe_rejected_403_zero_rows": true,
+        "exactly_one_permitted_gateway_action": true,
+        "run_action_attempt_auth_correlated": true,
+        "ack_explicitly_not_proof_of_containment": true,
+        "independent_verification_sustained_10s_verified": true,
+        "ws01_paired_dataplane_drop_observed": true
+      },
+      "preliminary_metrics": {
+        "evidence_mode": "local_laptop_f2_prototype_not_formal_d09",
+        "formal_d09_evaluation": false,
+        "vcr": {
+          "metric": "VCR",
+          "unit": "percent",
+          "vcr_percent": 100.0,
+          "status": "computed",
+          "numerator_verified_effective": 1,
+          "denominator_valid_applicable": 1,
+          "ineffective_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "excluded_count": 0,
+          "total_trials": 1
+        },
+        "tvc": {
+          "metric": "TVC",
+          "unit": "seconds",
+          "status": "N/A",
+          "verified_with_tvc_count": 0,
+          "verified_missing_tvc_count": 1,
+          "never_verified_count": 0,
+          "median_seconds": null,
+          "min_seconds": null,
+          "max_seconds": null
+        },
+        "tvc_note": "tvc_seconds is intentionally null because m07_local_prototype_manifest.json does not record an authoritative incident_alert_timestamp_utc; apply_to_verified_seconds is reported separately as descriptive latency only.",
+        "apply_to_verified_seconds_descriptive": 35.793,
+        "fsr": {
+          "metric": "FSR",
+          "unit": "percent",
+          "fsr_percent": 0.0,
+          "status": "computed",
+          "numerator_failed_or_unverified": 0,
+          "denominator_controller_applied": 1,
+          "verified_effective_count": 1,
+          "unknown_or_missing_verification_count": 0,
+          "ack_is_not_containment": true
+        }
+      },
+      "trial_outcome": {
+        "schema_version": "1.0",
+        "run_id": "run-m07-local-001",
+        "outcome_id": "out-run-m07-local-001",
+        "objective_reference": "obj-d16-local-prototype-a2-ws01-app01",
+        "applicability": "applicable",
+        "validity": "valid",
+        "classification": "verified_effective",
+        "exclusion_reference": null,
+        "objective_rule_version": "c12-o02-prelim-v0.1",
+        "supporting_verification_references": [
+          "ver-act-m07-allow-a2-att-001"
+        ],
+        "evidence_references": [
+          {
+            "record_type": "ExecutionResult",
+            "record_id": "exec-e93475f7ac42"
+          },
+          {
+            "record_type": "VerificationResult",
+            "record_id": "ver-act-m07-allow-a2-att-001"
+          }
+        ],
+        "sustained_window_completed_at_utc": "2026-12-20T19:34:14.040Z",
+        "tvc_seconds": null,
+        "finalized_at": "2026-12-20T19:34:19.449Z",
+        "reason_code": "all_checks_passed",
+        "metric_config_reference": "c12-o02-prelim-v0.1",
+        "evidence_mode": "local_laptop_f2_prototype_not_formal_d09"
+      }
+    },
+    "evidence_slot_cross_reference": {
+      "EV-02": {
+        "owner": "Youssef",
+        "status": "NOT RUN",
+        "evidence_mode": null,
+        "note": "Awaiting Youssef simulator episode export; never fabricated."
+      },
+      "EV-03": {
+        "owner": "Youssef (C02) + Omar (C03)",
+        "status": "PARTIAL_F0_C03_ONLY",
+        "evidence_mode": "F0_synthetic_unit_test",
+        "note": "Omar C03 typed counterfactual estimator (O01) verified in F0; Youssef C02 prediction artifact still NOT RUN."
+      },
+      "EV-04": {
+        "owner": "Ali / Mahmoud",
+        "status": "NOT RUN",
+        "evidence_mode": null,
+        "note": "Static Cowrie DEC-01 artifact not yet captured in repo; never fabricated."
+      },
+      "EV-05_EV-06": {
+        "owner": "Husseini",
+        "status": "REFERENCED_IN_H07_F0_F1",
+        "evidence_mode": "F1_software_rehearsal",
+        "note": "Reported in docs/H07_Integration_Handoff_Return_Report.md (PostgreSQL 17.12 F0/F1)."
+      },
+      "EV-07.1_EV-07.3": {
+        "owner": "Kareem",
+        "status": "VERIFIED_F0_SYNTHETIC",
+        "evidence_mode": "F0_synthetic_unit_test",
+        "note": "Audited directly from evidence/EV-07.1_f0_decision_audit.json and EV-07.3_f0_grant_metadata.json."
+      },
+      "EV-08.2_EV-09.2_EV-10.1_EV-10.2": {
+        "owner": "Mahmoud + Kareem",
+        "status": "VERIFIED_LOCAL_F2_PROTOTYPE",
+        "evidence_mode": "local_laptop_f2_prototype_not_formal_d09",
+        "note": "Audited directly from evidence/m07_local_prototype_manifest.json (local laptop F2 4-VM prototype; NOT formal university D09)."
+      }
+    }
+  }
+}
