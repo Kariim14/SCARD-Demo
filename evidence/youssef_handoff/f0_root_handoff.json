@@ -22,52 +22,12 @@
     "candidate_action_id": "youssef-f0-candidate-001",
     "candidate_fingerprint": "sha256:54b95b6accf1ed564bdf33dd8f2672d38e5deab8484786f3de3af244e0580a6d",
     "config_reference": "c03-cfg-project1-v0.1",
-    "created_at": "2026-12-21T14:10:51.869Z",
+    "created_at": "2026-12-21T15:20:18.085Z",
     "dimension_details": {
       "expected_approval_delay_seconds": {
         "status": "unknown",
         "unit": "seconds",
         "value": null
-      },
-      "impacted_optional_dependencies_count": {
-        "status": "estimated",
-        "unit": "dependencies",
-        "value": 0
-      },
-      "impacted_required_dependencies_count": {
-        "status": "estimated",
-        "unit": "dependencies",
-        "value": 0
-      },
-      "impacted_unknown_dependencies_count": {
-        "status": "estimated",
-        "unit": "dependencies",
-        "value": 0
-      },
-      "modeled_edges_removed": {
-        "status": "estimated",
-        "unit": "modeled_edges",
-        "value": 0
-      },
-      "modeled_paths_after": {
-        "status": "estimated",
-        "unit": "modeled_connectivity_paths",
-        "value": 2
-      },
-      "modeled_paths_before": {
-        "status": "estimated",
-        "unit": "modeled_connectivity_paths",
-        "value": 2
-      },
-      "retained_business_steps": {
-        "status": "estimated",
-        "unit": "workflow_steps",
-        "value": 5
-      },
-      "retained_business_steps_delta": {
-        "status": "estimated",
-        "unit": "workflow_steps",
-        "value": 0
       },
       "waiting_reachability_change": {
         "status": "unknown",
@@ -149,24 +109,43 @@
     "planner_version": "c04-root-preliminary-v1",
     "prediction_id": "youssef-f0-pred-001",
     "ranked_plans": [],
+    "raw_dimensions": {
+      "estimated_containment_effect": {
+        "status": "not_applicable",
+        "unit": "probability_0_to_1",
+        "value": null
+      },
+      "information_gain": {
+        "status": "unknown",
+        "unit": "bits",
+        "value": null
+      },
+      "reachability_change": {
+        "status": "estimated",
+        "unit": "fewer_feasible_paths",
+        "value": 0
+      },
+      "resource_cost": {
+        "status": "unknown",
+        "unit": "action_cost_seconds",
+        "value": null
+      },
+      "service_impact": {
+        "status": "unknown",
+        "unit": "weighted_downtime_seconds",
+        "value": null
+      }
+    },
     "reasons": [
-      "C03 dimension_details outside selected CS-03 vocabulary"
+      "service_impact_unknown",
+      "resource_cost_unknown",
+      "information_gain_unknown"
     ],
     "run_id": "youssef-f0-root-001",
     "schema_version": "1.0",
     "score": null,
     "state_id": "youssef-f0-state-001",
-    "status": "blocked",
-    "unselected_detail_keys": [
-      "impacted_optional_dependencies_count",
-      "impacted_required_dependencies_count",
-      "impacted_unknown_dependencies_count",
-      "modeled_edges_removed",
-      "modeled_paths_after",
-      "modeled_paths_before",
-      "retained_business_steps",
-      "retained_business_steps_delta"
-    ]
+    "status": "incomplete"
   },
   "prediction": {
     "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",

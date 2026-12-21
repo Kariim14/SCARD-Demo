@@ -9,7 +9,8 @@ from ai.predictor.baseline import FrequencyModel, validate_prediction
 from ai.predictor.service import create_predictor_app
 from ai.planner.root import evaluate_root, root_candidate, plan_record, build_observation_proposal
 from ai.planner.service import create_planner_app
-from contracts.ai_contracts import CandidateActionRequest, OutcomeEstimate, PredictionResult
+from contracts.ai_contracts import (CandidateActionRequest, OutcomeEstimate, PredictionResult,
+                                    CS03_ALLOWED_DIMENSION_DETAIL_KEYS)
 from contracts.state import StateSnapshot
 from governor.policy import build_local_demo_catalogue
 from scripts.generate_youssef_handoff import read_episode, generate
@@ -123,15 +124,27 @@ def test_a1_direct_c04_blocked():
                         "parameters":{"profile_reference":"base","profile_version":"v1","permitted_variant":None}})
 
 
-def test_actual_omar_echo_and_schema_drift_blocks():
+def test_actual_omar_echo_schema_aligned_but_incomplete():
     state,pred,req,est=objects()
+    assert set(est.dimension_details) <= CS03_ALLOWED_DIMENSION_DETAIL_KEYS
     p=plan_record(state,pred,req,est,"plan")
-    assert p["status"]=="blocked" and p["automatic_proposal"] is None
-    assert p["unselected_detail_keys"]
+    assert p["status"]=="incomplete" and p["automatic_proposal"] is None
+    assert not p.get("unselected_detail_keys")
+    assert set(p["reasons"]) == {"service_impact_unknown", "resource_cost_unknown", "information_gain_unknown"}
     assert not p["ranked_plans"] and p["score"] is None
     with pytest.raises(ValueError,match="context"):
         build_observation_proposal(state,pred,req,est,plan_id="p",action_id="a",policy_reference="policy",
                                    created_at=FIXED,evidence_objective_confirmed=True)
+
+
+def test_unselected_dimension_rejected_after_schema_alignment():
+    _,_,req,est=objects()
+    raw=est.model_dump(mode="json")
+    raw["dimension_details"]["modeled_paths_after"] = {
+        "status":"estimated","value":0,"unit":"count"}
+    # The frozen shared model now rejects obsolete diagnostic fields before ranking.
+    with pytest.raises(ValueError,match="unselected keys"):
+        evaluate_root(req,raw)
 
 
 def test_echo_mismatch_and_missing_estimate():
@@ -184,7 +197,7 @@ def test_c04_route_auth_replay_and_conflict():
     assert client.post(url,json=body).status_code==403
     headers={"Authorization":"Bearer fixture"}
     first=client.post(url,json=body,headers=headers)
-    assert first.status_code==201 and first.json()["status"]=="blocked"
+    assert first.status_code==201 and first.json()["status"]=="incomplete"
     assert client.post(url,json=body,headers=headers).status_code==200
     assert client.post(url,json={**body,"prediction_id":"other"},headers=headers).status_code==409
     assert client.get(url+"/p",headers=headers).json()==first.json()
@@ -195,4 +208,7 @@ def test_handoff_regeneration_and_comparison(tmp_path):
     report=json.loads((tmp_path/"comparison_report.json").read_text())
     assert report["accuracy_claimed"] is False and report["counts"]["abstain"]==13
     assert report["denominator_total_cases"]==13
-    assert bundle["proposal"] is None and bundle["plan"]["status"]=="blocked"
+    assert bundle["proposal"] is None and bundle["plan"]["status"]=="incomplete"
+    assert set(bundle["estimate"]["dimension_details"]) <= CS03_ALLOWED_DIMENSION_DETAIL_KEYS
+    assert not bundle["plan"].get("unselected_detail_keys")
+    assert bundle["plan"]["score"] is None
