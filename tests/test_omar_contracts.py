@@ -213,6 +213,49 @@ def test_outcome_estimate_null_status_unit_range_and_int_reachability() -> None:
     with pytest.raises(ValidationError):
         OutcomeEstimate.model_validate(bad_prob)
 
+    # CS-03 v0.8 closed dimension_details vocabulary: unselected keys MUST fail
+    bad_detail_key = _sample_outcome_estimate()
+    bad_detail_key["dimension_details"] = {
+        "modeled_paths_before": {
+            "status": "estimated",
+            "value": 2,
+            "unit": "modeled_connectivity_paths",
+        }
+    }
+    with pytest.raises(ValidationError, match="CS-03 v0.8 vocabulary"):
+        OutcomeEstimate.model_validate(bad_detail_key)
+
+    # Valid CS-03 v0.8 dimension_details pass, while wrong unit fails
+    ok_details = _sample_outcome_estimate()
+    ok_details["dimension_details"] = {
+        "expected_approval_delay_seconds": {"status": "unknown", "value": None, "unit": "seconds"},
+        "waiting_weighted_downtime_seconds": {
+            "status": "unknown",
+            "value": None,
+            "unit": "weighted_downtime_seconds",
+        },
+        "waiting_reachability_change": {
+            "status": "unknown",
+            "value": None,
+            "unit": "fewer_feasible_paths",
+        },
+        "downtime_seconds": {"status": "estimated", "value": 0.0, "unit": "seconds"},
+        "service_success_probability": {
+            "status": "estimated",
+            "value": 0.99,
+            "unit": "probability_0_to_1",
+        },
+    }
+    validated_details = OutcomeEstimate.model_validate(ok_details)
+    assert validated_details.dimension_details["service_success_probability"].value == 0.99
+
+    bad_detail_unit = _sample_outcome_estimate()
+    bad_detail_unit["dimension_details"] = {
+        "expected_approval_delay_seconds": {"status": "unknown", "value": None, "unit": "minutes"},
+    }
+    with pytest.raises(ValidationError, match="must be 'seconds'"):
+        OutcomeEstimate.model_validate(bad_detail_unit)
+
 
 def test_deception_and_evaluation_contract_invariants() -> None:
     abstain = DeceptionDecisionRecord.model_validate(

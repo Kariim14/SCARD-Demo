@@ -17,6 +17,7 @@ from typing import Any, Literal, Sequence
 from pydantic import Field
 
 from contracts.ai_contracts import PredictionResult
+from contracts.canonical import sha256_prefixed
 from contracts.common import NonBlank, WireModel
 
 
@@ -104,7 +105,31 @@ def evaluate_one_step_predictions(
     }
 
 
-def load_and_evaluate_predictions(path: Path | None) -> dict[str, Any]:
+def load_and_evaluate_predictions_from_bytes(
+    raw_bytes: bytes,
+    *,
+    source_label: str,
+    source_commit: str | None = None,
+) -> dict[str, Any]:
+    """Evaluate Youssef's exported comparison JSON bytes with SHA-256 provenance."""
+    raw = json.loads(raw_bytes.decode("utf-8-sig"))
+    if not isinstance(raw, list):
+        raise ValueError("Prediction comparison input JSON must be a list of case objects.")
+    cases = [PredictionComparisonCase.model_validate(item) for item in raw]
+    result = evaluate_one_step_predictions(cases)
+    result["source_file"] = source_label
+    result["source_sha256"] = sha256_prefixed(raw_bytes)
+    if source_commit is not None:
+        result["source_commit"] = source_commit
+    return result
+
+
+def load_and_evaluate_predictions(
+    path: Path | None,
+    *,
+    source_label: str | None = None,
+    source_commit: str | None = None,
+) -> dict[str, Any]:
     """Load Youssef's exported comparison JSON if present; otherwise return honest NOT RUN."""
     if path is None or not path.exists():
         return {
@@ -113,7 +138,7 @@ def load_and_evaluate_predictions(path: Path | None) -> dict[str, Any]:
                 "Awaiting Youssef C02 one-step PredictionResult and simulator next-action export "
                 "(no file provided or path does not exist)."
             ),
-            "source_file": str(path) if path is not None else None,
+            "source_file": source_label or (str(path) if path is not None else None),
             "accuracy_claimed": False,
             "denominator_total_cases": 0,
             "counts": {"match": 0, "mismatch": 0, "abstain": 0, "unknown": 0},
@@ -121,10 +146,8 @@ def load_and_evaluate_predictions(path: Path | None) -> dict[str, Any]:
             "cases": [],
         }
 
-    raw = json.loads(path.read_text(encoding="utf-8-sig"))
-    if not isinstance(raw, list):
-        raise ValueError("Prediction comparison input JSON must be a list of case objects.")
-    cases = [PredictionComparisonCase.model_validate(item) for item in raw]
-    result = evaluate_one_step_predictions(cases)
-    result["source_file"] = str(path)
-    return result
+    return load_and_evaluate_predictions_from_bytes(
+        path.read_bytes(),
+        source_label=source_label or str(path),
+        source_commit=source_commit,
+    )

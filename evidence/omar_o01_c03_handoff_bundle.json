@@ -7,12 +7,13 @@
     "live_lab_evidence": false,
     "physical_effect_invoked": false,
     "formal_d09_evidence": false,
-    "source_git_head": "5ccf48ae2f165e1a7e3f6aba800865995d4c7ab4",
+    "source_git_head": "8266c7b88eb76b21a9612f19907614ddbdf547c6",
     "catalog_version": "catalog-local-demo-v1.0",
     "inventory_reference": "inventory-local-demo-v1.0",
     "dependency_reference": "deps-local-demo-v1.0",
     "model_version": "c03-graph-baseline-v0.1",
     "config_reference": "c03-cfg-project1-v0.1",
+    "cs03_dimension_details_alignment": "Wire OutcomeEstimate.dimension_details strictly restricted to the 5-key CS-03 v0.8 vocabulary (aligned with Youssef C04 ai/planner/root.py::evaluate_root).",
     "h08_cs_binding_note": "Validated F0 request/estimate handoff for Youssef (C04) and Husseini (CS H08). Only CS registers real scard_proposal_input bindings in H08; never insert fixture rows into live DB.",
     "limitations": [
       "Generated from isolated F0 deterministic dual-graph counterfactuals only.",
@@ -21,6 +22,123 @@
     ]
   },
   "cases": {
+    "safe_a0_root_observation": {
+      "candidate_action_request": {
+        "schema_version": "1.0",
+        "candidate_action_id": "cand-o03-allow-a0-ws01-mon01",
+        "run_id": "run-o03-f0-handoff-001",
+        "state_id": "state-o03-f0-001",
+        "prediction_id": "pred-o03-fixture-001",
+        "catalog_version": "catalog-local-demo-v1.0",
+        "candidate": {
+          "target_id": "WS-01",
+          "ttl_seconds": 300,
+          "action_type": "A0_observe",
+          "parameters": {
+            "evidence_objective": "collect additional bounded evidence",
+            "approved_source_reference": "MON-01"
+          }
+        },
+        "hypothetical_context": null
+      },
+      "outcome_estimate": {
+        "schema_version": "1.0",
+        "run_id": "run-o03-f0-handoff-001",
+        "state_id": "state-o03-f0-001",
+        "candidate_action_id": "cand-o03-allow-a0-ws01-mon01",
+        "estimate_id": "est-cand-o03-allow-a0-ws01-mon01-7b7f2cde",
+        "model_version": "c03-graph-baseline-v0.1",
+        "hypothetical_context": null,
+        "estimated_containment_effect": {
+          "status": "not_applicable",
+          "value": null,
+          "unit": "probability_0_to_1"
+        },
+        "reachability_change": {
+          "status": "estimated",
+          "value": 0,
+          "unit": "fewer_feasible_paths"
+        },
+        "service_impact": {
+          "status": "unknown",
+          "value": null,
+          "unit": "weighted_downtime_seconds"
+        },
+        "resource_cost": {
+          "status": "unknown",
+          "value": null,
+          "unit": "action_cost_seconds"
+        },
+        "information_gain": {
+          "status": "unknown",
+          "value": null,
+          "unit": "bits"
+        },
+        "uncertainty": {
+          "status": "degraded",
+          "limitations": [
+            "Hypothetical graph counterfactual only; no operational action was executed or independently verified.",
+            "Modeled reachability is bounded by the pinned catalogue and does not rule out unmodeled paths.",
+            "A0_observe performs passive evidence gathering and removes zero network paths.",
+            "No calibrated Random Forest regressor is active in Project I; unsupported continuous dimensions remain explicitly unknown (value=None)."
+          ],
+          "evidence_references": [
+            {
+              "record_type": "StateSnapshot",
+              "record_id": "state-o03-f0-001"
+            },
+            {
+              "record_type": "PredictionResult",
+              "record_id": "pred-o03-fixture-001"
+            }
+          ],
+          "evidence_quality": "illustrative",
+          "intervals": null
+        },
+        "created_at": "2026-12-21T13:30:00.000Z",
+        "config_reference": "c03-cfg-project1-v0.1",
+        "candidate_fingerprint": "sha256:7b7f2cde434c37125333d18b9122c0e4f1173f9aa1bf658d613e05b8a60ff310",
+        "dimension_details": {
+          "expected_approval_delay_seconds": {
+            "status": "unknown",
+            "value": null,
+            "unit": "seconds"
+          },
+          "waiting_weighted_downtime_seconds": {
+            "status": "unknown",
+            "value": null,
+            "unit": "weighted_downtime_seconds"
+          },
+          "waiting_reachability_change": {
+            "status": "unknown",
+            "value": null,
+            "unit": "fewer_feasible_paths"
+          }
+        }
+      },
+      "counterfactual_diagnostics": {
+        "baseline_path_count": 2,
+        "after_path_count": 2,
+        "edges_removed": 0,
+        "baseline_workflow_steps": 5,
+        "after_workflow_steps": 5,
+        "workflow_steps_delta": 0,
+        "impacted_required_dependencies": [],
+        "impacted_optional_dependencies": [],
+        "impacted_unknown_dependencies": [],
+        "blocks_protected_management": false,
+        "graph_coverage_complete": true
+      },
+      "digests": {
+        "request_jcs_sha256": "sha256:422c33c72b1031111be179342114271499f3f902988c0fae06e1ecc65088045f",
+        "estimate_jcs_sha256": "sha256:ebb8a3582eb61c1fd5ead860cf177af6a640aa6dc4f923059fd6d0b60e725018",
+        "candidate_fingerprint": "sha256:7b7f2cde434c37125333d18b9122c0e4f1173f9aa1bf658d613e05b8a60ff310"
+      },
+      "critical_unknown_gate": {
+        "blocks_unsafe_automated_selection": false,
+        "reasons": []
+      }
+    },
     "safe_a2_local_demo": {
       "candidate_action_request": {
         "schema_version": "1.0",
@@ -113,52 +231,27 @@
             "status": "unknown",
             "value": null,
             "unit": "fewer_feasible_paths"
-          },
-          "impacted_unknown_dependencies_count": {
-            "status": "estimated",
-            "value": 0,
-            "unit": "dependencies"
-          },
-          "modeled_paths_before": {
-            "status": "estimated",
-            "value": 2,
-            "unit": "modeled_connectivity_paths"
-          },
-          "modeled_paths_after": {
-            "status": "estimated",
-            "value": 2,
-            "unit": "modeled_connectivity_paths"
-          },
-          "modeled_edges_removed": {
-            "status": "estimated",
-            "value": 1,
-            "unit": "modeled_edges"
-          },
-          "retained_business_steps": {
-            "status": "estimated",
-            "value": 5,
-            "unit": "workflow_steps"
-          },
-          "retained_business_steps_delta": {
-            "status": "estimated",
-            "value": 0,
-            "unit": "workflow_steps"
-          },
-          "impacted_required_dependencies_count": {
-            "status": "estimated",
-            "value": 0,
-            "unit": "dependencies"
-          },
-          "impacted_optional_dependencies_count": {
-            "status": "estimated",
-            "value": 1,
-            "unit": "dependencies"
           }
         }
       },
+      "counterfactual_diagnostics": {
+        "baseline_path_count": 2,
+        "after_path_count": 2,
+        "edges_removed": 1,
+        "baseline_workflow_steps": 5,
+        "after_workflow_steps": 5,
+        "workflow_steps_delta": 0,
+        "impacted_required_dependencies": [],
+        "impacted_optional_dependencies": [
+          "ws01_app01_local_demo_http"
+        ],
+        "impacted_unknown_dependencies": [],
+        "blocks_protected_management": false,
+        "graph_coverage_complete": true
+      },
       "digests": {
         "request_jcs_sha256": "sha256:d6cc994c2eab7ea78e909de0408f8560bb6b093a987aea5a09f0247b275268d4",
-        "estimate_jcs_sha256": "sha256:113fb7f7e4c56f960f6e3bacd51297cdfee8cd4a8115a5b63f1d585064ef3b9d",
+        "estimate_jcs_sha256": "sha256:78f8edd45371916bd160518a45010d7d0ff85d6c4d3988df9606924a4d40f49e",
         "candidate_fingerprint": "sha256:7df28b9b4627ea9def532117600b39f6c0d3ef5c259c8e918e2fa026ab7376c6"
       },
       "critical_unknown_gate": {
@@ -259,52 +352,27 @@
             "status": "unknown",
             "value": null,
             "unit": "fewer_feasible_paths"
-          },
-          "impacted_unknown_dependencies_count": {
-            "status": "estimated",
-            "value": 0,
-            "unit": "dependencies"
-          },
-          "modeled_paths_before": {
-            "status": "estimated",
-            "value": 2,
-            "unit": "modeled_connectivity_paths"
-          },
-          "modeled_paths_after": {
-            "status": "estimated",
-            "value": 2,
-            "unit": "modeled_connectivity_paths"
-          },
-          "modeled_edges_removed": {
-            "status": "estimated",
-            "value": 1,
-            "unit": "modeled_edges"
-          },
-          "retained_business_steps": {
-            "status": "estimated",
-            "value": 2,
-            "unit": "workflow_steps"
-          },
-          "retained_business_steps_delta": {
-            "status": "estimated",
-            "value": -3,
-            "unit": "workflow_steps"
-          },
-          "impacted_required_dependencies_count": {
-            "status": "estimated",
-            "value": 1,
-            "unit": "dependencies"
-          },
-          "impacted_optional_dependencies_count": {
-            "status": "estimated",
-            "value": 0,
-            "unit": "dependencies"
           }
         }
       },
+      "counterfactual_diagnostics": {
+        "baseline_path_count": 2,
+        "after_path_count": 2,
+        "edges_removed": 1,
+        "baseline_workflow_steps": 5,
+        "after_workflow_steps": 2,
+        "workflow_steps_delta": -3,
+        "impacted_required_dependencies": [
+          "dep-biz-order-api"
+        ],
+        "impacted_optional_dependencies": [],
+        "impacted_unknown_dependencies": [],
+        "blocks_protected_management": false,
+        "graph_coverage_complete": true
+      },
       "digests": {
         "request_jcs_sha256": "sha256:bd2a9f61d875507afd4a36eff10cca899cd76fff626bb7673d94d698c955ddd6",
-        "estimate_jcs_sha256": "sha256:217d73f30ccc68b809360f3046abfe23a1a32d83778ff31bf64cb9081a18bae1",
+        "estimate_jcs_sha256": "sha256:d47cc4437a937250adbe1c8cddf1037c2d14cf1b3f7be03784fb43d9267fc79c",
         "candidate_fingerprint": "sha256:be8446c199ae3394cad70fd82bf4409e279d31783eb3ecf4f641f2a0419fe8eb"
       },
       "critical_unknown_gate": {
@@ -373,6 +441,7 @@
           "limitations": [
             "Committed StateSnapshot lacks reachability_reference or dependency_reference; graph counterfactual cannot be safely asserted and remains explicitly unknown.",
             "No calibrated Random Forest regressor is active in Project I; unsupported continuous dimensions remain explicitly unknown (value=None).",
+            "WARNING: Candidate impacts unclassified dependencies: missing_state_graph_context:WS-01",
             "StateSnapshot reports missing context: asset_context.reachability_reference, attack_graph_reference, dependency_reference, risk_context.attacker_estimate_reference, risk_context.defensive_context_reference, risk_context.deception_context_reference, uncertainty.sensor_health_reference.",
             "No C02 PredictionResult record supplied; estimation uses pinned topology baseline only."
           ],
@@ -403,17 +472,27 @@
             "status": "unknown",
             "value": null,
             "unit": "fewer_feasible_paths"
-          },
-          "impacted_unknown_dependencies_count": {
-            "status": "estimated",
-            "value": 1,
-            "unit": "dependencies"
           }
         }
       },
+      "counterfactual_diagnostics": {
+        "baseline_path_count": 0,
+        "after_path_count": 0,
+        "edges_removed": 0,
+        "baseline_workflow_steps": 0,
+        "after_workflow_steps": 0,
+        "workflow_steps_delta": 0,
+        "impacted_required_dependencies": [],
+        "impacted_optional_dependencies": [],
+        "impacted_unknown_dependencies": [
+          "missing_state_graph_context:WS-01"
+        ],
+        "blocks_protected_management": false,
+        "graph_coverage_complete": false
+      },
       "digests": {
         "request_jcs_sha256": "sha256:96864b99a2cfa95ede25e128d27836304f633ac85f2b1f22f5270ec867a103f7",
-        "estimate_jcs_sha256": "sha256:0d099ea9c20655ae5523aa36e1a5ced207a284877624b3d872033919f2e78f18",
+        "estimate_jcs_sha256": "sha256:10d4eb17b4a5d66d3f1ed1ff8ff8b353ebb955c7054d828667bec1e2303ce53f",
         "candidate_fingerprint": "sha256:a5fff2c6dec2dad90ec445edcdf12895d792b93ca5475a3234792741912b9722"
       },
       "critical_unknown_gate": {

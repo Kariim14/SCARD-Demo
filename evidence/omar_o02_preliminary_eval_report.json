@@ -3,19 +3,166 @@
   "report_type": "GP0067_O02_Preliminary_Evaluation",
   "formal_d09_established": false,
   "prediction_comparison": {
-    "status": "NOT RUN",
-    "reason": "Awaiting Youssef C02 one-step PredictionResult and simulator next-action export (no file provided or path does not exist).",
-    "source_file": null,
+    "status": "EXECUTED_PRELIMINARY",
     "accuracy_claimed": false,
-    "denominator_total_cases": 0,
+    "note": "Preliminary one-step comparison recording match/mismatch/abstain/unknown only. Not a formal Project II accuracy claim.",
+    "denominator_total_cases": 13,
+    "decided_evaluable_cases": 0,
     "counts": {
       "match": 0,
       "mismatch": 0,
-      "abstain": 0,
+      "abstain": 13,
       "unknown": 0
     },
-    "coverage_ratio": null,
-    "cases": []
+    "coverage_ratio": 0.0,
+    "cases": [
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-0",
+        "prediction_id": "pred-0",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": null,
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-2",
+        "prediction_id": "pred-2",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": null,
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-4",
+        "prediction_id": "pred-4",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": null,
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-5",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-5",
+        "prediction_id": "pred-5",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": null,
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-6",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-6",
+        "prediction_id": "pred-6",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": "discover_service",
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-7",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-7",
+        "prediction_id": "pred-7",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": "discover_service",
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-10",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-10",
+        "prediction_id": "pred-10",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": "discover_service",
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-13",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-13",
+        "prediction_id": "pred-13",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": "attempt_remote_service_access",
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-17",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-17",
+        "prediction_id": "pred-17",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": null,
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-19",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-19",
+        "prediction_id": "pred-19",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": "discover_service",
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-22",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-22",
+        "prediction_id": "pred-22",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": "discover_service",
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-25",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-25",
+        "prediction_id": "pred-25",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": "attempt_remote_service_access",
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      },
+      {
+        "case_id": "cage4-native-seed-42-ticks-30-29",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "state_id": "offline-cutoff-29",
+        "prediction_id": "pred-29",
+        "prediction_status": "abstain",
+        "predicted_top1_action": null,
+        "actual_next_action": "discover_service",
+        "outcome": "abstain",
+        "top3_contained_actual": null
+      }
+    ],
+    "source_file": "origin/youssef/c02-c04:evidence/youssef_handoff/predictions_for_omar.json",
+    "source_sha256": "sha256:7b27b8e013b9d41e952456c9ee91837e41f0f986494cb3eee1105b34e44994d8",
+    "source_commit": "fd528bd5a867a1f219d47cf9cc215f155e5f6a34"
   },
   "existing_evidence_audit": {
     "schema_version": "1.0",

@@ -16,15 +16,32 @@ from pathlib import Path
 from typing import Any
 
 from evaluation.evidence_audit import audit_repo_evidence
-from evaluation.prediction_eval import load_and_evaluate_predictions
+from evaluation.prediction_eval import (
+    load_and_evaluate_predictions,
+    load_and_evaluate_predictions_from_bytes,
+)
 
 
 def run_preliminary_evaluation(
     repo_root: Path,
     *,
     predictions_json: Path | None = None,
+    predictions_bytes: bytes | None = None,
+    predictions_source_label: str | None = None,
+    predictions_source_commit: str | None = None,
 ) -> dict[str, Any]:
-    pred_report = load_and_evaluate_predictions(predictions_json)
+    if predictions_bytes is not None:
+        pred_report = load_and_evaluate_predictions_from_bytes(
+            predictions_bytes,
+            source_label=predictions_source_label or "in_memory_predictions.json",
+            source_commit=predictions_source_commit,
+        )
+    else:
+        pred_report = load_and_evaluate_predictions(
+            predictions_json,
+            source_label=predictions_source_label,
+            source_commit=predictions_source_commit,
+        )
     evidence_report = audit_repo_evidence(repo_root)
     return {
         "schema_version": "1.0",
@@ -53,6 +70,13 @@ def render_markdown_summary(report: dict[str, Any]) -> str:
         f"- **Denominator (total cases):** `{pred['denominator_total_cases']}`",
         f"- **Counts:** `{pred['counts']}` | **Coverage:** `{pred['coverage_ratio']}`",
     ]
+    if pred.get("source_file"):
+        src_line = f"- **Source:** `{pred['source_file']}`"
+        if pred.get("source_commit"):
+            src_line += f" (commit `{pred['source_commit'][:12]}`)"
+        if pred.get("source_sha256"):
+            src_line += f", digest `{pred['source_sha256']}`"
+        lines.append(src_line)
     if pred.get("reason"):
         lines.append(f"- **Note:** {pred['reason']}")
 

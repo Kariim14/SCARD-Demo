@@ -269,6 +269,16 @@ class EstimateUncertainty(WireModel):
     intervals: dict[str, UncertaintyInterval] | None = None
 
 
+CS03_DIMENSION_DETAIL_UNITS: dict[str, str] = {
+    "expected_approval_delay_seconds": "seconds",
+    "waiting_weighted_downtime_seconds": "weighted_downtime_seconds",
+    "waiting_reachability_change": "fewer_feasible_paths",
+    "downtime_seconds": "seconds",
+    "service_success_probability": "probability_0_to_1",
+}
+CS03_ALLOWED_DIMENSION_DETAIL_KEYS: frozenset[str] = frozenset(CS03_DIMENSION_DETAIL_UNITS)
+
+
 class OutcomeEstimate(VersionedRecord):
     """Hypothetical pre-execution estimate from C03; NEVER independent verification."""
 
@@ -317,6 +327,30 @@ class OutcomeEstimate(VersionedRecord):
             raise ValueError("resource_cost value must be >= 0")
         if self.information_gain.status == "estimated" and float(self.information_gain.value) < 0.0:  # type: ignore[arg-type]
             raise ValueError("information_gain value must be >= 0")
+
+        unselected_details = sorted(set(self.dimension_details) - CS03_ALLOWED_DIMENSION_DETAIL_KEYS)
+        if unselected_details:
+            raise ValueError(
+                "dimension_details contains unselected keys outside CS-03 v0.8 vocabulary: "
+                f"{unselected_details}"
+            )
+        for detail_key, detail_dim in self.dimension_details.items():
+            expected_detail_unit = CS03_DIMENSION_DETAIL_UNITS[detail_key]
+            if detail_dim.unit != expected_detail_unit:
+                raise ValueError(
+                    f"dimension_details[{detail_key!r}].unit must be {expected_detail_unit!r}, "
+                    f"got {detail_dim.unit!r}"
+                )
+            if detail_dim.status == "estimated":
+                if detail_key == "waiting_reachability_change":
+                    if not isinstance(detail_dim.value, int) or isinstance(detail_dim.value, bool):
+                        raise ValueError("waiting_reachability_change value must be a signed integer")
+                elif detail_key == "service_success_probability":
+                    prob = float(detail_dim.value)  # type: ignore[arg-type]
+                    if not (0.0 <= prob <= 1.0):
+                        raise ValueError("service_success_probability value must be within [0, 1]")
+                elif float(detail_dim.value) < 0.0:  # type: ignore[arg-type]
+                    raise ValueError(f"dimension_details[{detail_key!r}] value must be >= 0")
 
         for ref in self.uncertainty.evidence_references:
             if isinstance(ref, ObservationEvidenceRef) and ref.run_id != self.run_id:

@@ -178,18 +178,21 @@ def test_o01_husseini_shared_contracts_fixture_missing_graph_yields_critical_unk
 
 
 def test_o01_safe_vs_dangerous_a2_and_continuity_details_without_mutation() -> None:
+    from contracts.ai_contracts import CS03_ALLOWED_DIMENSION_DETAIL_KEYS
+
     svc = OutcomeEstimatorService(build_local_demo_catalogue(), clock=FIXED_CLOCK)
     state = _make_state()
     pred = _make_prediction()
     edges_before = svc.bundle.reachability.number_of_edges()
 
     # Safe optional flow WS-01 -> APP-01:8080
-    safe_est = svc.estimate(_a2_request(), state, pred)
+    safe_est, safe_cf = svc.estimate_with_diagnostics(_a2_request(), state, pred)
     assert safe_est.reachability_change.status == "estimated"
     assert isinstance(safe_est.reachability_change.value, int)
-    assert safe_est.dimension_details["impacted_required_dependencies_count"].value == 0
-    assert safe_est.dimension_details["retained_business_steps"].value == 5
-    # Approved optional continuity details present as explicit unknown (value=None)
+    assert len(safe_cf.impacted_required_dependencies) == 0
+    assert safe_cf.after_workflow_steps == 5
+    # Wire dimension_details strictly obeys the closed 5-key CS-03 v0.8 vocabulary
+    assert set(safe_est.dimension_details).issubset(CS03_ALLOWED_DIMENSION_DETAIL_KEYS)
     assert safe_est.dimension_details["expected_approval_delay_seconds"].status == "unknown"
     assert safe_est.dimension_details["expected_approval_delay_seconds"].value is None
     assert safe_est.dimension_details["waiting_weighted_downtime_seconds"].status == "unknown"
@@ -204,13 +207,50 @@ def test_o01_safe_vs_dangerous_a2_and_continuity_details_without_mutation() -> N
         dst="APP-01",
         port=443,
     )
-    danger_est = svc.estimate(danger_req, state, pred)
-    assert danger_est.dimension_details["impacted_required_dependencies_count"].value == 1
-    assert danger_est.dimension_details["retained_business_steps_delta"].value == -3
+    danger_est, danger_cf = svc.estimate_with_diagnostics(danger_req, state, pred)
+    assert set(danger_est.dimension_details).issubset(CS03_ALLOWED_DIMENSION_DETAIL_KEYS)
+    assert len(danger_cf.impacted_required_dependencies) == 1
+    assert danger_cf.workflow_steps_delta == -3
     blocked_danger, danger_reasons = has_critical_unknown(danger_est)
     assert blocked_danger is True
     assert "required_dependency_impacted" in danger_reasons
     assert svc.bundle.reachability.number_of_edges() == edges_before
+
+
+def test_o01_c03_output_compatible_with_c04_cs03_vocabulary_gate() -> None:
+    """Verify both A0_observe and A2_block_flow pass Youssef C04's closed CS-03 vocabulary check."""
+    from contracts.ai_contracts import CS03_ALLOWED_DIMENSION_DETAIL_KEYS
+
+    svc = OutcomeEstimatorService(build_local_demo_catalogue(), clock=FIXED_CLOCK)
+    state = _make_state()
+    pred = _make_prediction()
+
+    a0_req = CandidateActionRequest.model_validate(
+        {
+            "schema_version": "1.0",
+            "candidate_action_id": "cand-a0-root-compat",
+            "run_id": state.run_id,
+            "state_id": state.state_id,
+            "prediction_id": pred.prediction_id,
+            "catalog_version": "catalog-local-demo-v1.0",
+            "candidate": {
+                "target_id": "WS-01",
+                "action_type": "A0_observe",
+                "parameters": {
+                    "approved_source_reference": "MON-01",
+                    "evidence_objective": "collect additional bounded evidence",
+                },
+                "ttl_seconds": 300,
+            },
+            "hypothetical_context": None,
+        }
+    )
+    a0_est = svc.estimate(a0_req, state, pred)
+    assert set(a0_est.dimension_details) - CS03_ALLOWED_DIMENSION_DETAIL_KEYS == set()
+    assert a0_est.estimated_containment_effect.status == "not_applicable"
+    assert a0_est.reachability_change.status == "estimated"
+    assert a0_est.reachability_change.value == 0
+    assert has_critical_unknown(a0_est) == (False, [])
 
 
 def test_o01_stale_context_and_unclassified_dependency_degrade_honestly() -> None:

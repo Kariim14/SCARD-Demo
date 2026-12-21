@@ -532,11 +532,14 @@ def test_o03_end_to_end_f0_c03_to_c07_to_c08_to_c09_to_c12(tmp_path: Path) -> No
 
 
 def test_o03_handoff_bundle_schema_valid_and_deterministic() -> None:
+    from contracts.ai_contracts import CS03_ALLOWED_DIMENSION_DETAIL_KEYS
+
     b1 = build_o01_handoff_bundle(REPO_ROOT)
     b2 = build_o01_handoff_bundle(REPO_ROOT)
     assert b1 == b2
     assert b1["provenance"]["evidence_mode"] == "F0_synthetic_unit_test"
     assert b1["provenance"]["formal_d09_evidence"] is False
+    assert "safe_a0_root_observation" in b1["cases"]
 
     for case_name, case_data in b1["cases"].items():
         req = CandidateActionRequest.model_validate(case_data["candidate_action_request"])
@@ -544,5 +547,7 @@ def test_o03_handoff_bundle_schema_valid_and_deterministic() -> None:
         assert est.run_id == req.run_id
         assert est.state_id == req.state_id
         assert est.candidate_action_id == req.candidate_action_id
+        assert set(est.dimension_details).issubset(CS03_ALLOWED_DIMENSION_DETAIL_KEYS)
+        assert "counterfactual_diagnostics" in case_data
         assert case_data["digests"]["request_jcs_sha256"].startswith("sha256:")
         assert case_data["digests"]["estimate_jcs_sha256"].startswith("sha256:")

@@ -121,13 +121,26 @@ def _pack_case(
     state: StateSnapshot,
     prediction: PredictionResult | None,
 ) -> dict[str, Any]:
-    estimate = service.estimate(request, state, prediction)
+    estimate, cf = service.estimate_with_diagnostics(request, state, prediction)
     blocked, reasons = has_critical_unknown(estimate)
     req_dict = request.model_dump(mode="json")
     est_dict = estimate.model_dump(mode="json")
     return {
         "candidate_action_request": req_dict,
         "outcome_estimate": est_dict,
+        "counterfactual_diagnostics": {
+            "baseline_path_count": cf.baseline_path_count,
+            "after_path_count": cf.after_path_count,
+            "edges_removed": cf.edges_removed,
+            "baseline_workflow_steps": cf.baseline_workflow_steps,
+            "after_workflow_steps": cf.after_workflow_steps,
+            "workflow_steps_delta": cf.workflow_steps_delta,
+            "impacted_required_dependencies": list(cf.impacted_required_dependencies),
+            "impacted_optional_dependencies": list(cf.impacted_optional_dependencies),
+            "impacted_unknown_dependencies": list(cf.impacted_unknown_dependencies),
+            "blocks_protected_management": cf.blocks_protected_management,
+            "graph_coverage_complete": cf.graph_coverage_complete,
+        },
         "digests": {
             "request_jcs_sha256": sha256_prefixed(jcs_bytes(req_dict)),
             "estimate_jcs_sha256": sha256_prefixed(jcs_bytes(est_dict)),
@@ -140,6 +153,41 @@ def _pack_case(
     }
 
 
+def _resolve_youssef_predictions(
+    repo_root: Path,
+    *,
+    predictions_json: Path | None = None,
+    predictions_git_ref: str | None = "origin/youssef/c02-c04",
+) -> tuple[bytes | None, str | None, str | None]:
+    """Resolve Youssef's predictions_for_omar.json from explicit path, working tree, or git ref."""
+    if predictions_json is not None:
+        if predictions_json.exists():
+            return predictions_json.read_bytes(), str(predictions_json), None
+        return None, str(predictions_json), None
+
+    local_rel = Path("evidence/youssef_handoff/predictions_for_omar.json")
+    local_path = repo_root / local_rel
+    if local_path.exists():
+        return local_path.read_bytes(), local_rel.as_posix(), _git_head_sha(repo_root)
+
+    if predictions_git_ref:
+        spec = f"{predictions_git_ref}:{local_rel.as_posix()}"
+        try:
+            commit_sha = subprocess.check_output(
+                ["git", "-C", str(repo_root), "rev-parse", predictions_git_ref],
+                stderr=subprocess.DEVNULL,
+                text=True,
+            ).strip()
+            raw_bytes = subprocess.check_output(
+                ["git", "-C", str(repo_root), "show", spec],
+                stderr=subprocess.DEVNULL,
+            )
+            return raw_bytes, spec, commit_sha
+        except Exception:
+            pass
+    return None, None, None
+
+
 def build_o01_handoff_bundle(repo_root: Path) -> dict[str, Any]:
     cat = build_local_demo_catalogue()
     svc = OutcomeEstimatorService(cat, clock=FIXED_CLOCK)
@@ -148,6 +196,27 @@ def build_o01_handoff_bundle(repo_root: Path) -> dict[str, Any]:
     state_id = "state-o03-f0-001"
     state = _local_demo_state(run_id, state_id)
     pred = _local_demo_prediction(run_id, state_id)
+
+    safe_a0_req = CandidateActionRequest.model_validate(
+        {
+            "schema_version": "1.0",
+            "candidate_action_id": "cand-o03-allow-a0-ws01-mon01",
+            "run_id": run_id,
+            "state_id": state_id,
+            "prediction_id": pred.prediction_id,
+            "catalog_version": cat.catalog_version,
+            "candidate": {
+                "target_id": "WS-01",
+                "action_type": "A0_observe",
+                "parameters": {
+                    "approved_source_reference": "MON-01",
+                    "evidence_objective": "collect additional bounded evidence",
+                },
+                "ttl_seconds": 300,
+            },
+            "hypothetical_context": None,
+        }
+    )
 
     safe_req = CandidateActionRequest.model_validate(
         {
@@ -234,6 +303,10 @@ def build_o01_handoff_bundle(repo_root: Path) -> dict[str, Any]:
             "dependency_reference": cat.dependency_reference,
             "model_version": svc.model_version,
             "config_reference": svc.config_reference,
+            "cs03_dimension_details_alignment": (
+                "Wire OutcomeEstimate.dimension_details strictly restricted to the 5-key CS-03 v0.8 vocabulary "
+                "(aligned with Youssef C04 ai/planner/root.py::evaluate_root)."
+            ),
             "h08_cs_binding_note": (
                 "Validated F0 request/estimate handoff for Youssef (C04) and Husseini (CS H08). "
                 "Only CS registers real scard_proposal_input bindings in H08; never insert fixture rows into live DB."
@@ -245,6 +318,7 @@ def build_o01_handoff_bundle(repo_root: Path) -> dict[str, Any]:
             ],
         },
         "cases": {
+            "safe_a0_root_observation": _pack_case(svc, safe_a0_req, state, pred),
             "safe_a2_local_demo": _pack_case(svc, safe_req, state, pred),
             "dangerous_a2_local_demo": _pack_case(svc, danger_req, state, pred),
             "husseini_fixture_missing_graph": _pack_case(svc, husseini_req, husseini_snap, None),
@@ -252,7 +326,12 @@ def build_o01_handoff_bundle(repo_root: Path) -> dict[str, Any]:
     }
 
 
-def generate_all_handoff_artifacts(repo_root: Path = REPO_ROOT) -> tuple[Path, Path]:
+def generate_all_handoff_artifacts(
+    repo_root: Path = REPO_ROOT,
+    *,
+    predictions_json: Path | None = None,
+    predictions_git_ref: str | None = "origin/youssef/c02-c04",
+) -> tuple[Path, Path]:
     evidence_dir = repo_root / "evidence"
     evidence_dir.mkdir(parents=True, exist_ok=True)
 
@@ -260,7 +339,17 @@ def generate_all_handoff_artifacts(repo_root: Path = REPO_ROOT) -> tuple[Path, P
     o02_path = evidence_dir / "omar_o02_preliminary_eval_report.json"
 
     o01_bundle = build_o01_handoff_bundle(repo_root)
-    o02_report = run_preliminary_evaluation(repo_root, predictions_json=None)
+    pred_bytes, pred_label, pred_commit = _resolve_youssef_predictions(
+        repo_root,
+        predictions_json=predictions_json,
+        predictions_git_ref=predictions_git_ref,
+    )
+    o02_report = run_preliminary_evaluation(
+        repo_root,
+        predictions_bytes=pred_bytes,
+        predictions_source_label=pred_label,
+        predictions_source_commit=pred_commit,
+    )
 
     o01_path.write_text(json.dumps(o01_bundle, indent=2) + "\n", encoding="utf-8")
     o02_path.write_text(json.dumps(o02_report, indent=2) + "\n", encoding="utf-8")

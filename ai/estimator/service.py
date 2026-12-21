@@ -130,23 +130,41 @@ def compute_candidate_fingerprint(request: CandidateActionRequest) -> str:
     return sha256_prefixed(jcs_bytes(semantic))
 
 
+WARNING_REQUIRED_DEPENDENCY_PREFIX = "WARNING: Candidate impacts required dependencies:"
+WARNING_UNCLASSIFIED_DEPENDENCY_PREFIX = "WARNING: Candidate impacts unclassified dependencies:"
+WARNING_PROTECTED_MANAGEMENT_PREFIX = (
+    "WARNING: Candidate targets or touches a protected management/verification asset."
+)
+
+
 def has_critical_unknown(estimate: OutcomeEstimate) -> tuple[bool, list[str]]:
     """Determine whether critical unknowns block unsafe dependent automated selection (O01/O03).
 
-    Returns `(blocked, reasons)`. No ad-hoc ranking weights or arbitrary risk scores
-    are invented; checks are strictly qualitative safety gates on explicit statuses.
+    Returns `(blocked, reasons)`. Uses only canonical CS-03 v0.8 wire fields
+    (`uncertainty.status`, `reachability_change.status`, and structured `WARNING:`
+    entries in `uncertainty.limitations`). No ad-hoc ranking weights or arbitrary
+    risk scores are invented.
     """
     reasons: list[str] = []
     if estimate.uncertainty.status == "unknown":
         reasons.append("uncertainty_status_unknown")
     if estimate.reachability_change.status == "unknown":
         reasons.append("reachability_change_unknown")
-    unk_dep_dim = estimate.dimension_details.get("impacted_unknown_dependencies_count")
-    if unk_dep_dim is not None and unk_dep_dim.status == "estimated" and float(unk_dep_dim.value or 0) > 0:
+    if any(
+        lim.startswith(WARNING_UNCLASSIFIED_DEPENDENCY_PREFIX)
+        for lim in estimate.uncertainty.limitations
+    ):
         reasons.append("unclassified_dependency_impacted")
-    req_dep_dim = estimate.dimension_details.get("impacted_required_dependencies_count")
-    if req_dep_dim is not None and req_dep_dim.status == "estimated" and float(req_dep_dim.value or 0) > 0:
+    if any(
+        lim.startswith(WARNING_REQUIRED_DEPENDENCY_PREFIX)
+        for lim in estimate.uncertainty.limitations
+    ):
         reasons.append("required_dependency_impacted")
+    if any(
+        lim.startswith(WARNING_PROTECTED_MANAGEMENT_PREFIX)
+        for lim in estimate.uncertainty.limitations
+    ):
+        reasons.append("protected_management_impacted")
     return (len(reasons) > 0, reasons)
 
 
@@ -199,6 +217,23 @@ class OutcomeEstimatorService:
         *,
         estimate_id: str | None = None,
     ) -> OutcomeEstimate:
+        estimate, _ = self.estimate_with_diagnostics(
+            request,
+            state,
+            prediction,
+            estimate_id=estimate_id,
+        )
+        return estimate
+
+    def estimate_with_diagnostics(
+        self,
+        request: CandidateActionRequest,
+        state: StateSnapshot,
+        prediction: PredictionResult | None = None,
+        *,
+        estimate_id: str | None = None,
+    ) -> tuple[OutcomeEstimate, CounterfactualResult]:
+        """Return the strict CS-03 v0.8 `OutcomeEstimate` alongside internal graph diagnostics."""
         corr = {
             "run_id": request.run_id,
             "state_id": request.state_id,
@@ -317,45 +352,30 @@ class OutcomeEstimatorService:
         resource_dim = ml_out.resource_cost or _dim_unknown("action_cost_seconds")
         info_gain_dim = ml_out.information_gain or _dim_unknown("bits")
 
-        # 5. Structured graph details + approved optional continuity details (O01)
+        # 5. Approved CS-03 v0.8 optional continuity details only (closed 5-key vocabulary).
+        # Full graph diagnostics remain available via `estimate_with_diagnostics() -> CounterfactualResult`.
         details: dict[str, EstimateDimension] = {
             "expected_approval_delay_seconds": _dim_unknown("seconds"),
             "waiting_weighted_downtime_seconds": _dim_unknown("weighted_downtime_seconds"),
             "waiting_reachability_change": _dim_unknown("fewer_feasible_paths"),
-            "impacted_unknown_dependencies_count": _dim_est(
-                "dependencies", len(cf.impacted_unknown_dependencies)
-            ),
         }
-        if not state_missing_graph_context:
-            details.update(
-                {
-                    "modeled_paths_before": _dim_est("modeled_connectivity_paths", cf.baseline_path_count),
-                    "modeled_paths_after": _dim_est("modeled_connectivity_paths", cf.after_path_count),
-                    "modeled_edges_removed": _dim_est("modeled_edges", cf.edges_removed),
-                    "retained_business_steps": _dim_est("workflow_steps", cf.after_workflow_steps),
-                    "retained_business_steps_delta": _dim_est("workflow_steps", cf.workflow_steps_delta),
-                    "impacted_required_dependencies_count": _dim_est(
-                        "dependencies", len(cf.impacted_required_dependencies)
-                    ),
-                    "impacted_optional_dependencies_count": _dim_est(
-                        "dependencies", len(cf.impacted_optional_dependencies)
-                    ),
-                }
-            )
 
         # 6. Collect explicit uncertainty, limitations, and evidence provenance
         limitations.extend(cf.limitations)
         limitations.extend(ml_out.limitations)
 
+        if cf.impacted_unknown_dependencies:
+            limitations.append(
+                f"{WARNING_UNCLASSIFIED_DEPENDENCY_PREFIX} "
+                + ", ".join(cf.impacted_unknown_dependencies)
+            )
         if cf.impacted_required_dependencies:
             limitations.append(
-                "WARNING: Candidate impacts required dependencies: "
+                f"{WARNING_REQUIRED_DEPENDENCY_PREFIX} "
                 + ", ".join(cf.impacted_required_dependencies)
             )
         if cf.blocks_protected_management:
-            limitations.append(
-                "WARNING: Candidate targets or touches a protected management/verification asset."
-            )
+            limitations.append(WARNING_PROTECTED_MANAGEMENT_PREFIX)
         if state.uncertainty.missing:
             limitations.append(
                 f"StateSnapshot reports missing context: {', '.join(state.uncertainty.missing)}."
@@ -409,7 +429,7 @@ class OutcomeEstimatorService:
         resolved_estimate_id = estimate_id or f"est-{request.candidate_action_id}-{fingerprint[7:15]}"
         created_at = format_utc_ms(self._clock())
 
-        return OutcomeEstimate(
+        estimate = OutcomeEstimate(
             schema_version="1.0",
             run_id=request.run_id,
             state_id=request.state_id,
@@ -434,3 +454,4 @@ class OutcomeEstimatorService:
             candidate_fingerprint=fingerprint,
             dimension_details=details,
         )
+        return estimate, cf
