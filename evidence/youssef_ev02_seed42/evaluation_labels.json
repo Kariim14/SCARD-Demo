@@ -1,0 +1,841 @@
+[
+  {
+    "cutoff_tick": 0,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 17,
+      "GreenLocalWork": 22,
+      "Sleep": 15
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": null,
+        "native_action_label": "PrivilegeEscalate"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 1,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 14,
+      "GreenLocalWork": 19,
+      "Sleep": 21
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": null,
+        "native_action_label": "PrivilegeEscalate"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": null,
+        "native_action_label": "DiscoverRemoteSystems"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 2,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 16,
+      "GreenLocalWork": 23,
+      "Sleep": 15
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": null,
+        "native_action_label": "Impact"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": null,
+        "native_action_label": "DiscoverRemoteSystems"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 3,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 22,
+      "GreenLocalWork": 19,
+      "Sleep": 13
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": null,
+        "native_action_label": "DiscoverRemoteSystems"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 4,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 16,
+      "GreenLocalWork": 17,
+      "Sleep": 21
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": null,
+        "native_action_label": "DiscoverRemoteSystems"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": null,
+        "native_action_label": "DiscoverRemoteSystems"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 5,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 11,
+      "GreenLocalWork": 24,
+      "Sleep": 19
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": null,
+        "native_action_label": "DiscoverRemoteSystems"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 6,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 20,
+      "GreenLocalWork": 16,
+      "Sleep": 18
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 7,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 12,
+      "GreenLocalWork": 25,
+      "Sleep": 17
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 8,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 23,
+      "GreenLocalWork": 16,
+      "Sleep": 15
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 9,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 14,
+      "GreenLocalWork": 21,
+      "Sleep": 19
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": []
+  },
+  {
+    "cutoff_tick": 10,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 24,
+      "GreenLocalWork": 16,
+      "Sleep": 14
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 11,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 15,
+      "GreenLocalWork": 17,
+      "Sleep": 22
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 12,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 17,
+      "GreenLocalWork": 17,
+      "Sleep": 20
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 13,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 16,
+      "GreenLocalWork": 19,
+      "Sleep": 19
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": "attempt_remote_service_access",
+        "native_action_label": "ExploitRemoteService"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": null,
+        "native_action_label": "PrivilegeEscalate"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 14,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 23,
+      "GreenLocalWork": 14,
+      "Sleep": 17
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 15,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 22,
+      "GreenLocalWork": 14,
+      "Sleep": 18
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": null,
+        "native_action_label": "DiscoverRemoteSystems"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 16,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 24,
+      "GreenLocalWork": 18,
+      "Sleep": 12
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": null,
+        "native_action_label": "DegradeServices"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 17,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 25,
+      "GreenLocalWork": 11,
+      "Sleep": 18
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": null,
+        "native_action_label": "DegradeServices"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "attempt_remote_service_access",
+        "native_action_label": "ExploitRemoteService"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 18,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 24,
+      "GreenLocalWork": 16,
+      "Sleep": 14
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 19,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 18,
+      "GreenLocalWork": 20,
+      "Sleep": 16
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": null,
+        "native_action_label": "DiscoverRemoteSystems"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 20,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 21,
+      "GreenLocalWork": 17,
+      "Sleep": 16
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": "attempt_remote_service_access",
+        "native_action_label": "ExploitRemoteService"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 21,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 18,
+      "GreenLocalWork": 20,
+      "Sleep": 16
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 22,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 15,
+      "GreenLocalWork": 17,
+      "Sleep": 22
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 23,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 17,
+      "GreenLocalWork": 21,
+      "Sleep": 16
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "attempt_remote_service_access",
+        "native_action_label": "ExploitRemoteService"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 24,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 15,
+      "GreenLocalWork": 13,
+      "Sleep": 26
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": null,
+        "native_action_label": "PrivilegeEscalate"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 25,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 18,
+      "GreenLocalWork": 22,
+      "Sleep": 14
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": "attempt_remote_service_access",
+        "native_action_label": "ExploitRemoteService"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": "attempt_remote_service_access",
+        "native_action_label": "ExploitRemoteService"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 26,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 17,
+      "GreenLocalWork": 14,
+      "Sleep": 23
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 27,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 17,
+      "GreenLocalWork": 23,
+      "Sleep": 14
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 28,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 22,
+      "GreenLocalWork": 18,
+      "Sleep": 14
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_3",
+        "mapped_label": "discover_service",
+        "native_action_label": "StealthServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_4",
+        "mapped_label": null,
+        "native_action_label": "DiscoverDeception"
+      }
+    ]
+  },
+  {
+    "cutoff_tick": 29,
+    "episode_id": "cage4-native-seed-42-ticks-30",
+    "green_action_counts": {
+      "GreenAccessService": 19,
+      "GreenLocalWork": 15,
+      "Sleep": 20
+    },
+    "outcome_metrics": {
+      "action_cost_seconds": null,
+      "information_gain_bits": null,
+      "reachability_change": null,
+      "weighted_downtime_seconds": null
+    },
+    "outcome_reason": "No paired SCARD mapped intervention/metric definition; unknown.",
+    "red_new_decisions": [
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_0",
+        "mapped_label": "discover_service",
+        "native_action_label": "AggressiveServiceDiscovery"
+      },
+      {
+        "actual_next_asset": null,
+        "agent_id": "red_agent_1",
+        "mapped_label": null,
+        "native_action_label": "PrivilegeEscalate"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1232 @@
+[
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-0",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-0",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-0-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-0-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-0-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-0-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-0-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-1",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-1",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-1-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-1-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-1-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-1-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-1-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-2",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-2",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-2-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-2-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-2-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-2-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-2-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-3",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-3",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-3-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-3-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-3-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-3-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-3-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-4",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-4",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-4-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-4-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-4-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-4-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-4-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-5",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-5",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-5-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-5-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-5-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-5-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-5-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-6",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-6",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-6-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-6-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-6-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-6-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-6-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-7",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-7",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-7-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-7-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-7-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-7-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-7-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-8",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-8",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-8-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-8-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-8-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-8-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-8-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-9",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-9",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-9-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-9-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-9-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-9-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-9-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-10",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-10",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-10-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-10-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-10-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-10-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-10-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-11",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-11",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-11-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-11-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-11-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-11-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-11-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-12",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-12",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-12-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-12-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-12-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-12-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-12-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-13",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-13",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-13-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-13-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-13-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-13-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-13-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-14",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-14",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-14-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-14-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-14-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-14-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-14-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-15",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-15",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-15-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-15-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-15-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-15-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-15-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-16",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-16",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-16-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-16-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-16-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-16-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-16-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-17",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-17",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-17-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-17-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-17-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-17-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-17-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-18",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-18",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-18-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-18-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-18-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-18-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-18-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-19",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-19",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-19-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-19-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-19-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-19-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-19-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-20",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-20",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-20-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-20-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-20-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-20-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-20-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-21",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-21",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-21-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-21-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-21-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-21-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-21-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-22",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-22",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-22-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-22-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-22-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-22-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-22-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-23",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-23",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-23-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-23-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-23-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-23-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-23-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-24",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-24",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-24-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-24-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-24-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-24-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-24-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-25",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-25",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-25-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-25-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-25-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-25-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-25-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-26",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-26",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-26-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-26-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-26-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-26-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-26-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-27",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-27",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-27-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-27-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-27-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-27-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-27-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-28",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-28",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-28-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-28-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-28-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-28-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-28-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  },
+  {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "pred-29",
+    "ranked_hypotheses": [],
+    "rationale": "Abstain: insufficient trustworthy evidence, unresolved graph/asset mapping, or no supported prior observations. No probabilities invented.",
+    "residual_probability": null,
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-29",
+    "status": "abstain",
+    "supporting_observation_references": [
+      {
+        "event_id": "blue-cutoff-29-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-29-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-29-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-29-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-29-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ]
+  }
+]

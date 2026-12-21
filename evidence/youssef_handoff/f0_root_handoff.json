@@ -1,0 +1,233 @@
+{
+  "candidate": {
+    "candidate": {
+      "action_type": "A0_observe",
+      "parameters": {
+        "approved_source_reference": "MON-01",
+        "evidence_objective": "collect additional bounded evidence"
+      },
+      "target_id": "WS-01",
+      "ttl_seconds": 300
+    },
+    "candidate_action_id": "youssef-f0-candidate-001",
+    "catalog_version": "catalog-local-demo-v1.0",
+    "hypothetical_context": null,
+    "prediction_id": "youssef-f0-pred-001",
+    "run_id": "youssef-f0-root-001",
+    "schema_version": "1.0",
+    "state_id": "youssef-f0-state-001"
+  },
+  "classification": "F0_synthetic_unit_test",
+  "estimate": {
+    "candidate_action_id": "youssef-f0-candidate-001",
+    "candidate_fingerprint": "sha256:54b95b6accf1ed564bdf33dd8f2672d38e5deab8484786f3de3af244e0580a6d",
+    "config_reference": "c03-cfg-project1-v0.1",
+    "created_at": "2026-12-21T15:20:18.085Z",
+    "dimension_details": {
+      "expected_approval_delay_seconds": {
+        "status": "unknown",
+        "unit": "seconds",
+        "value": null
+      },
+      "waiting_reachability_change": {
+        "status": "unknown",
+        "unit": "fewer_feasible_paths",
+        "value": null
+      },
+      "waiting_weighted_downtime_seconds": {
+        "status": "unknown",
+        "unit": "weighted_downtime_seconds",
+        "value": null
+      }
+    },
+    "estimate_id": "youssef-f0-estimate-001",
+    "estimated_containment_effect": {
+      "status": "not_applicable",
+      "unit": "probability_0_to_1",
+      "value": null
+    },
+    "hypothetical_context": null,
+    "information_gain": {
+      "status": "unknown",
+      "unit": "bits",
+      "value": null
+    },
+    "model_version": "c03-graph-baseline-v0.1",
+    "reachability_change": {
+      "status": "estimated",
+      "unit": "fewer_feasible_paths",
+      "value": 0
+    },
+    "resource_cost": {
+      "status": "unknown",
+      "unit": "action_cost_seconds",
+      "value": null
+    },
+    "run_id": "youssef-f0-root-001",
+    "schema_version": "1.0",
+    "service_impact": {
+      "status": "unknown",
+      "unit": "weighted_downtime_seconds",
+      "value": null
+    },
+    "state_id": "youssef-f0-state-001",
+    "uncertainty": {
+      "evidence_quality": "illustrative",
+      "evidence_references": [
+        {
+          "record_id": "youssef-f0-state-001",
+          "record_type": "StateSnapshot"
+        },
+        {
+          "record_id": "youssef-f0-pred-001",
+          "record_type": "PredictionResult"
+        }
+      ],
+      "intervals": null,
+      "limitations": [
+        "Hypothetical graph counterfactual only; no operational action was executed or independently verified.",
+        "Modeled reachability is bounded by the pinned catalogue and does not rule out unmodeled paths.",
+        "A0_observe performs passive evidence gathering and removes zero network paths.",
+        "No calibrated Random Forest regressor is active in Project I; unsupported continuous dimensions remain explicitly unknown (value=None).",
+        "StateSnapshot reports missing context: risk_context.attacker_estimate_reference, risk_context.defensive_context_reference, risk_context.deception_context_reference.",
+        "Upstream C02 PredictionResult status is 'degraded'; path prioritization degraded."
+      ],
+      "status": "degraded"
+    }
+  },
+  "formal_d09_evidence": false,
+  "live_lab_evidence": false,
+  "physical_effect_invoked": false,
+  "plan": {
+    "automatic_proposal": null,
+    "candidate_action_ids": [
+      "youssef-f0-candidate-001"
+    ],
+    "estimate_id": "youssef-f0-estimate-001",
+    "horizon": 1,
+    "plan_id": "youssef-f0-plan-001",
+    "planner_version": "c04-root-preliminary-v1",
+    "prediction_id": "youssef-f0-pred-001",
+    "ranked_plans": [],
+    "raw_dimensions": {
+      "estimated_containment_effect": {
+        "status": "not_applicable",
+        "unit": "probability_0_to_1",
+        "value": null
+      },
+      "information_gain": {
+        "status": "unknown",
+        "unit": "bits",
+        "value": null
+      },
+      "reachability_change": {
+        "status": "estimated",
+        "unit": "fewer_feasible_paths",
+        "value": 0
+      },
+      "resource_cost": {
+        "status": "unknown",
+        "unit": "action_cost_seconds",
+        "value": null
+      },
+      "service_impact": {
+        "status": "unknown",
+        "unit": "weighted_downtime_seconds",
+        "value": null
+      }
+    },
+    "reasons": [
+      "service_impact_unknown",
+      "resource_cost_unknown",
+      "information_gain_unknown"
+    ],
+    "run_id": "youssef-f0-root-001",
+    "schema_version": "1.0",
+    "score": null,
+    "state_id": "youssef-f0-state-001",
+    "status": "incomplete"
+  },
+  "prediction": {
+    "config_reference": "sha256:b623b3547c2d02663a3440313b12b47d2257ee9a8dae4451ee35a6974eb8b4ab",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "horizon_steps": 1,
+    "model_version": "c02-frequency-baseline-v1",
+    "prediction_id": "youssef-f0-pred-001",
+    "ranked_hypotheses": [
+      {
+        "action_label": "discover_service",
+        "confidence": 0.5384615384615384,
+        "path_asset_ids": [
+          "WS-01",
+          "APP-01"
+        ],
+        "rank": 1
+      },
+      {
+        "action_label": "attempt_remote_service_access",
+        "confidence": 0.15384615384615385,
+        "path_asset_ids": [
+          "WS-01",
+          "APP-01"
+        ],
+        "rank": 2
+      }
+    ],
+    "rationale": "Uncalibrated empirical frequency baseline from disjoint seed; paths resolved from defender-visible snapshot. Not an authorization or calibrated forecast.",
+    "residual_probability": null,
+    "run_id": "youssef-f0-root-001",
+    "schema_version": "1.0",
+    "state_id": "youssef-f0-state-001",
+    "status": "degraded",
+    "supporting_observation_references": [
+      {
+        "event_id": "fixture-evidence-001",
+        "run_id": "youssef-f0-root-001",
+        "source_id": "MON-01"
+      }
+    ]
+  },
+  "proposal": null,
+  "reason": "No supported full ranking/automation; C03 unknowns are preserved; H08 pending.",
+  "state": {
+    "asset_context": {
+      "inventory_reference": "inventory-local-demo-v1.0",
+      "reachability_reference": "fixture-reachability",
+      "trust_boundary_reference": "fixture-boundaries"
+    },
+    "attack_graph_reference": "fixture-attack-graph",
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": "deps-local-demo-v1.0",
+    "observation_references": [
+      {
+        "event_id": "fixture-evidence-001",
+        "run_id": "youssef-f0-root-001",
+        "source_id": "MON-01"
+      }
+    ],
+    "revision": 1,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "youssef-f0-root-001",
+    "schema_version": "1.0",
+    "state_id": "youssef-f0-state-001",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": "fixture-sensor-health",
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "accuracy_claimed": false,
+  "cases": [
+    {
+      "actual_next_action": null,
+      "case_id": "cage4-native-seed-42-ticks-30-0",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-0",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-0",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": null,
+      "case_id": "cage4-native-seed-42-ticks-30-2",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-2",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-2",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": null,
+      "case_id": "cage4-native-seed-42-ticks-30-4",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-4",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-4",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": null,
+      "case_id": "cage4-native-seed-42-ticks-30-5",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-5",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-5",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": "discover_service",
+      "case_id": "cage4-native-seed-42-ticks-30-6",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-6",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-6",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": "discover_service",
+      "case_id": "cage4-native-seed-42-ticks-30-7",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-7",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-7",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": "discover_service",
+      "case_id": "cage4-native-seed-42-ticks-30-10",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-10",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-10",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": "attempt_remote_service_access",
+      "case_id": "cage4-native-seed-42-ticks-30-13",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-13",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-13",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": null,
+      "case_id": "cage4-native-seed-42-ticks-30-17",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-17",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-17",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": "discover_service",
+      "case_id": "cage4-native-seed-42-ticks-30-19",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-19",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-19",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": "discover_service",
+      "case_id": "cage4-native-seed-42-ticks-30-22",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-22",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-22",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": "attempt_remote_service_access",
+      "case_id": "cage4-native-seed-42-ticks-30-25",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-25",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-25",
+      "top3_contained_actual": null
+    },
+    {
+      "actual_next_action": "discover_service",
+      "case_id": "cage4-native-seed-42-ticks-30-29",
+      "outcome": "abstain",
+      "predicted_top1_action": null,
+      "prediction_id": "pred-29",
+      "prediction_status": "abstain",
+      "run_id": "cage4-native-seed-42-ticks-30",
+      "state_id": "offline-cutoff-29",
+      "top3_contained_actual": null
+    }
+  ],
+  "counts": {
+    "abstain": 13,
+    "match": 0,
+    "mismatch": 0,
+    "unknown": 0
+  },
+  "coverage_ratio": 0.0,
+  "decided_evaluable_cases": 0,
+  "denominator_total_cases": 13,
+  "note": "Preliminary one-step comparison recording match/mismatch/abstain/unknown only. Not a formal Project II accuracy claim.",
+  "status": "EXECUTED_PRELIMINARY"
+}

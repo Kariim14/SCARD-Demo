@@ -1,0 +1,2012 @@
+[
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-0-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-0-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-0-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-0-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-0-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 1,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-0",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-1-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-1-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-1-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-1-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-1-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 2,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-1",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-2-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-2-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-2-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-2-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-2-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 3,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-2",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-3-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-3-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-3-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-3-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-3-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 4,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-3",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-4-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-4-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-4-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-4-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-4-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 5,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-4",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-5-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-5-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-5-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-5-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-5-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 6,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-5",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-6-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-6-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-6-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-6-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-6-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 7,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-6",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-7-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-7-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-7-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-7-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-7-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 8,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-7",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-8-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-8-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-8-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-8-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-8-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 9,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-8",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-9-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-9-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-9-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-9-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-9-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 10,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-9",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-10-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-10-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-10-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-10-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-10-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 11,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-10",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-11-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-11-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-11-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-11-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-11-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 12,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-11",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-12-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-12-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-12-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-12-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-12-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 13,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-12",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-13-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-13-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-13-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-13-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-13-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 14,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-13",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-14-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-14-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-14-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-14-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-14-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 15,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-14",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-15-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-15-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-15-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-15-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-15-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 16,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-15",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-16-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-16-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-16-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-16-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-16-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 17,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-16",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-17-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-17-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-17-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-17-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-17-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 18,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-17",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-18-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-18-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-18-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-18-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-18-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 19,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-18",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-19-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-19-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-19-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-19-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-19-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 20,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-19",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-20-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-20-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-20-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-20-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-20-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 21,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-20",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-21-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-21-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-21-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-21-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-21-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 22,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-21",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-22-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-22-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-22-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-22-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-22-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 23,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-22",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-23-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-23-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-23-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-23-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-23-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 24,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-23",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-24-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-24-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-24-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-24-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-24-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 25,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-24",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-25-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-25-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-25-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-25-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-25-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 26,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-25",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-26-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-26-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-26-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-26-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-26-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 27,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-26",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-27-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-27-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-27-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-27-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-27-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 28,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-27",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-28-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-28-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-28-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-28-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-28-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 29,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-28",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  },
+  {
+    "asset_context": {
+      "inventory_reference": null,
+      "reachability_reference": null,
+      "trust_boundary_reference": null
+    },
+    "attack_graph_reference": null,
+    "created_at": "2026-12-21T14:10:51.864705Z",
+    "dependency_reference": null,
+    "observation_references": [
+      {
+        "event_id": "blue-cutoff-29-blue_agent_0",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_0"
+      },
+      {
+        "event_id": "blue-cutoff-29-blue_agent_1",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_1"
+      },
+      {
+        "event_id": "blue-cutoff-29-blue_agent_2",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_2"
+      },
+      {
+        "event_id": "blue-cutoff-29-blue_agent_3",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_3"
+      },
+      {
+        "event_id": "blue-cutoff-29-blue_agent_4",
+        "run_id": "cage4-native-seed-42-ticks-30",
+        "source_id": "blue_agent_4"
+      }
+    ],
+    "revision": 30,
+    "risk_context": {
+      "attacker_estimate_reference": null,
+      "deception_context_reference": null,
+      "defensive_context_reference": null
+    },
+    "run_id": "cage4-native-seed-42-ticks-30",
+    "schema_version": "1.0",
+    "state_id": "offline-cutoff-29",
+    "uncertainty": {
+      "conflicts": [],
+      "delayed_observations": [],
+      "missing": [
+        "attack_graph_reference",
+        "dependency_reference",
+        "asset_context.inventory_reference",
+        "asset_context.reachability_reference",
+        "asset_context.trust_boundary_reference",
+        "risk_context.attacker_estimate_reference",
+        "risk_context.defensive_context_reference",
+        "risk_context.deception_context_reference",
+        "uncertainty.sensor_health_reference"
+      ],
+      "noisy_observations": [],
+      "pending_observations": [],
+      "sensor_health_reference": null,
+      "stale_observations": [],
+      "unknown_freshness_observations": []
+    },
+    "verification_references": []
+  }
+]
