@@ -1,0 +1,2 @@
+# Enforce Unix LF line endings on shell scripts so Linux VM deployment ISOs never receive CRLF
+*.sh text eol=lf
