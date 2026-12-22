@@ -279,6 +279,132 @@ class DemoHarness:
     gw_client_headers: dict[str, str]
     pg_version: str
     last_forged_test: dict[str, Any] | None = None
+    last_ai_advisory: dict[str, Any] | None = None
+
+    def _load_c12_summary(self) -> dict[str, Any]:
+        report_path = REPO_ROOT / "evidence" / "omar_o02_preliminary_eval_report.json"
+        if not report_path.is_file():
+            return {"available": False, "error": "Report file not found."}
+        try:
+            raw = json.loads(report_path.read_text(encoding="utf-8"))
+            pc = raw.get("prediction_comparison") or {}
+            counts = pc.get("counts") or {}
+            return {
+                "available": True,
+                "report_type": raw.get("report_type"),
+                "formal_d09_established": bool(raw.get("formal_d09_established", False)),
+                "status": pc.get("status"),
+                "accuracy_claimed": bool(pc.get("accuracy_claimed", False)),
+                "denominator_total_cases": pc.get("denominator_total_cases", 0),
+                "decided_evaluable_cases": pc.get("decided_evaluable_cases", 0),
+                "counts": counts,
+                "coverage_ratio": pc.get("coverage_ratio", 0.0),
+                "note": pc.get("note", ""),
+            }
+        except Exception as exc:
+            return {"available": False, "error": str(exc)}
+
+    def run_ai_advisory(self) -> dict[str, Any]:
+        """Run non-blocking Project I F0 AI advisory chain (C02 -> C03 -> C04) on live review_state.
+
+        Never submits proposals to C07 or touches C08/C09 enforcement state.
+        """
+        from ai.estimator.service import OutcomeEstimatorService, compute_candidate_fingerprint, has_critical_unknown
+        from ai.planner.root import plan_record, root_candidate
+        from ai.predictor.baseline import FrequencyModel
+
+        with self.lock:
+            now_str = format_utc_ms(self.clock.now_utc())
+            fit_dir = REPO_ROOT / "evidence" / "youssef_baseline_fit_seed41"
+            fit_manifest = json.loads((fit_dir / "manifest.json").read_text(encoding="utf-8"))
+            fit_labels = json.loads((fit_dir / "evaluation_labels.json").read_text(encoding="utf-8"))
+            model = FrequencyModel.fit(fit_manifest, fit_labels, held_out_group="seed-42")
+
+            catalogue = make_catalogue()
+            state = self.review_state
+            suffix = uuid4().hex[:6]
+            pred_id = f"pred-demo-{suffix}"
+            cand_id = f"cand-demo-a0-{suffix}"
+            est_id = f"est-demo-a0-{suffix}"
+            plan_id = f"plan-demo-a0-{suffix}"
+
+            # Stage 1: C02 Empirical Baseline Predictor
+            prediction = model.predict(
+                state,
+                run_id=state.run_id,
+                state_id=state.state_id,
+                prediction_id=pred_id,
+            )
+
+            # Stage 2: C03 Typed Outcome Estimator (deterministic dual-graph counterfactual + NullMLRefiner)
+            a0_candidate = {
+                "action_type": "A0_observe",
+                "target_id": "WS-01",
+                "ttl_seconds": 300,
+                "parameters": {
+                    "approved_source_reference": "MON-01",
+                    "evidence_objective": "Verify SSH lateral attempt telemetry before enforcement",
+                },
+            }
+            req = root_candidate(state, prediction, catalogue, cand_id, a0_candidate)
+            est_service = OutcomeEstimatorService(catalogue)
+            estimate, _diag = est_service.estimate_with_diagnostics(
+                req,
+                state,
+                prediction,
+                estimate_id=est_id,
+            )
+            blocked, block_reasons = has_critical_unknown(estimate)
+
+            # Stage 3: C04 Root Planner Gate (validates C03 echo & fingerprint; fail-closed)
+            plan = plan_record(state, prediction, req, estimate, plan_id)
+
+            payload = {
+                "ok": True,
+                "executed_at_utc": now_str,
+                "stage_label": "F0 Preliminary Advisory (Non-Blocking)",
+                "state_id": state.state_id,
+                "run_id": state.run_id,
+                "candidate_action_id": cand_id,
+                "candidate_action_type": "A0_observe",
+                "candidate_target": "WS-01",
+                "c02_predictor": {
+                    "prediction_id": prediction.prediction_id,
+                    "model_version": prediction.model_version,
+                    "fit_group": model.fit_group,
+                    "fit_total_decisions": model.total,
+                    "status": prediction.status,
+                    "ranked_hypotheses_count": len(prediction.ranked_hypotheses),
+                    "rationale": prediction.rationale,
+                },
+                "c03_estimator": {
+                    "estimate_id": estimate.estimate_id,
+                    "model_version": est_service.model_version,
+                    "ml_refiner": est_service.ml_refiner.model_version,
+                    "candidate_fingerprint": compute_candidate_fingerprint(req),
+                    "uncertainty_status": estimate.uncertainty.status,
+                    "reachability_change_status": estimate.reachability_change.status,
+                    "service_impact_status": estimate.service_impact.status,
+                    "critical_unknown_blocked": blocked,
+                    "block_reasons": block_reasons,
+                    "limitations": list(estimate.uncertainty.limitations),
+                },
+                "c04_planner": {
+                    "plan_id": plan["plan_id"],
+                    "planner_version": plan["planner_version"],
+                    "status": plan["status"],
+                    "reasons": plan["reasons"],
+                    "score": plan["score"],
+                    "automatic_proposal": plan["automatic_proposal"],
+                },
+                "c12_summary": self._load_c12_summary(),
+                "enforcement_note": (
+                    "Fail-closed advisory pass complete. Zero proposals were auto-submitted to C07 "
+                    "and zero firewall rules were changed. Explicit operator containment remains independent."
+                ),
+            }
+            self.last_ai_advisory = payload
+            return payload
 
     def _register_and_submit_proposal(self, typed_proposal: Any) -> str:
         payload = {
@@ -1038,6 +1164,8 @@ class DemoHarness:
             "rules": rules,
             "audit": audit_out,
             "last_forged_test": self.last_forged_test,
+            "last_ai_advisory": self.last_ai_advisory,
+            "c12_summary": self._load_c12_summary(),
         }
 
 
@@ -1320,6 +1448,7 @@ tbody tr:hover td{background:#f8fbff}
       <div>
         <div class="nav-group-label">Operations</div>
         <div class="nav-list">
+          <button type="button" class="nav-item" data-view="ai" onclick="switchView('ai')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="m4.9 4.9 2.1 2.1"/><path d="m17 17 2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.9 19.1 2.1-2.1"/><path d="m17 7 2.1-2.1"/></svg><span>AI Advisory</span><span class="nav-badge">F0</span></button>
           <button type="button" class="nav-item" data-view="diagnostics" onclick="switchView('diagnostics')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Diagnostics</span></button>
         </div>
       </div>
@@ -1544,6 +1673,36 @@ tbody tr:hover td{background:#f8fbff}
         </div>
       </section>
 
+      <!-- AI ADVISORY VIEW (F0 NON-BLOCKING) -->
+      <section class="view-panel" id="view-ai">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>AI Advisory Pipeline Check (C02 → C03 → C04)</h2>
+              <p>Runs the real Project I preliminary AI modules read-only on the active StateSnapshot without auto-dispatching to the firewall.</p>
+            </div>
+            <button type="button" class="primary sm" onclick="runAiAdvisory(this)">Run AI Advisory Check</button>
+          </div>
+          <div class="card-body">
+            <p class="pb-desc" style="margin-top:0">Honest scope: No trained ML regressor is active in Project I. The pipeline executes real <strong>C02</strong> (empirical baseline predictor), <strong>C03</strong> (dual-graph counterfactual estimator), and <strong>C04</strong> (root gate), demonstrating <strong>fail-closed abstention</strong> (<code>automatic_proposal: null</code>).</p>
+            <div id="aiAdvisoryBox" class="diag-result">
+              <span class="mono-dim">Click <strong>Run AI Advisory Check</strong> to execute C02 → C03 → C04 live against the current snapshot.</span>
+            </div>
+          </div>
+        </div>
+        <div class="card section-spacer">
+          <div class="card-head">
+            <div>
+              <h2>C12 Preliminary Evaluation Summary (Offline F0)</h2>
+              <p>Committed CybORG/CAGE 4 one-step prediction audit from <code>evidence/omar_o02_preliminary_eval_report.json</code>.</p>
+            </div>
+          </div>
+          <div class="card-body" id="c12SummaryBox">
+            <span class="mono-dim">Loading preliminary evaluation summary…</span>
+          </div>
+        </div>
+      </section>
+
       <!-- DIAGNOSTICS VIEW -->
       <section class="view-panel" id="view-diagnostics">
         <div class="diag-grid">
@@ -1610,6 +1769,7 @@ const VIEW_META = {
   containment: ['Containment Requests', 'Track policy approvals, firewall enforcement, and independent verification outcomes.'],
   rules: ['Active Firewall Rules (Simulated Gateway)', 'In-memory/ledger containment rules recorded by the local Gateway service (NoEffectFakeExecutor).'],
   audit: ['Security Audit Trail', 'Immutable, searchable PostgreSQL event log across the full enforcement lifecycle.'],
+  ai: ['AI Advisory Pipeline (F0)', 'Non-blocking read-only check of C02 Predictor, C03 Estimator, C04 Planner Gate, and C12 Evaluation.'],
   diagnostics: ['Security Diagnostics', 'Administrative integrity checks and connectivity verification utilities.'],
 };
 
@@ -1630,7 +1790,7 @@ let auditFilter = 'all';
 let actionFilter = 'all';
 let noticeTimer = null;
 let pendingModalAction = null;
-const domCache = { kpi: '', health: '', actions: '', ovActions: '', rules: '', rulesMeta: '', receipts: '', audit: '', probe: '', forged: '' };
+const domCache = { kpi: '', health: '', actions: '', ovActions: '', rules: '', rulesMeta: '', receipts: '', audit: '', probe: '', forged: '', ai: '', c12: '' };
 
 function switchView(name) {
   currentView = name;
@@ -1980,6 +2140,79 @@ function render(state) {
   }
 
   renderAudit(state);
+  renderAiAdvisory(state);
+}
+
+function renderAiAdvisory(state) {
+  const aiEl = document.getElementById('aiAdvisoryBox');
+  const c12El = document.getElementById('c12SummaryBox');
+  if (aiEl) {
+    const a = state.last_ai_advisory;
+    const key = JSON.stringify(a);
+    if (key !== domCache.ai) {
+      domCache.ai = key;
+      if (!a) {
+        aiEl.innerHTML = `<span class="mono-dim">No AI advisory pass has been run yet in this session. Click <strong>Run AI Advisory Check</strong> to execute C02 → C03 → C04 live.</span>`;
+      } else {
+        const c2 = a.c02_predictor || {};
+        const c3 = a.c03_estimator || {};
+        const c4 = a.c04_planner || {};
+        const lims = (c3.limitations || []).map(l => `<li>${esc(l)}</li>`).join('');
+        aiEl.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <div>${badge(a.stage_label || 'F0 Advisory', 'wait')} ${badge(`C04 Gate: ${(c4.status || '—').toUpperCase()}`, c4.status === 'blocked' ? 'fail' : 'wait')}</div>
+            <span class="mono-dim">Snapshot: <code>${esc(a.state_id)}</code> · Run: <code>${esc(a.executed_at_utc)}</code></span>
+          </div>
+          <div class="kv-grid" style="margin-bottom:12px">
+            <div><span>C02 Predictor (${esc(c2.model_version || '—')})</span><strong>${badge(c2.status || '—', c2.status === 'abstain' ? 'wait' : 'recorded')}</strong><div class="mono-dim" style="margin-top:4px">${esc(c2.rationale || '')}</div></div>
+            <div><span>C03 Estimator (${esc(c3.ml_refiner || '—')})</span><strong>${badge(`uncertainty: ${c3.uncertainty_status || '—'}`, 'wait')}</strong><div class="mono-dim" style="margin-top:4px">Fingerprint: <code>${esc((c3.candidate_fingerprint || '').slice(0, 28))}…</code></div></div>
+            <div><span>C04 Planner Gate (${esc(c4.planner_version || '—')})</span><strong>${badge(c4.status || '—', 'fail')}</strong><div class="mono-dim" style="margin-top:4px">Reasons: <code>${esc((c4.reasons || []).join(', ') || 'none')}</code> · automatic_proposal: <code>${esc(String(c4.automatic_proposal))}</code></div></div>
+          </div>
+          <div style="margin-top:8px"><strong>C03 Limitations &amp; Safety Disclosures</strong><ul style="margin:6px 0 0 18px;font-size:.82rem;color:#334155;line-height:1.45">${lims}</ul></div>
+          <div class="mono-dim" style="margin-top:10px">${esc(a.enforcement_note || '')}</div>`;
+      }
+    }
+  }
+  if (c12El) {
+    const s = state.c12_summary;
+    const key = JSON.stringify(s);
+    if (key !== domCache.c12) {
+      domCache.c12 = key;
+      if (!s || !s.available) {
+        c12El.innerHTML = `<span class="mono-dim">${esc(s?.error || 'C12 evaluation summary unavailable.')}</span>`;
+      } else {
+        const cnt = s.counts || {};
+        c12El.innerHTML = `
+          <div class="kv-grid">
+            <div><span>Report Status</span><strong>${badge(s.status || '—', 'recorded')}</strong></div>
+            <div><span>Formal D09 Established</span><strong>${badge(String(s.formal_d09_established), 'wait')}</strong></div>
+            <div><span>Accuracy Claimed</span><strong>${badge(String(s.accuracy_claimed), 'neutral')}</strong></div>
+            <div><span>Total Cases / Abstain</span><code>${esc(s.denominator_total_cases)} total · ${esc(cnt.abstain ?? 0)} abstain · coverage ${esc(s.coverage_ratio)}</code></div>
+          </div>
+          <div class="mono-dim" style="margin-top:8px">${esc(s.note || '')}</div>`;
+      }
+    }
+  }
+}
+
+async function runAiAdvisory(btn) {
+  const prev = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Running…'; }
+  try {
+    const resp = await fetch('/demo/api/run-ai-advisory', { method: 'POST', credentials: 'same-origin' });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
+    if (lastState) {
+      lastState.last_ai_advisory = data;
+      renderAiAdvisory(lastState);
+    }
+    showNotice('AI Advisory Pass Complete (F0): ', `C02=${data.c02_predictor?.status}, C03 uncertainty=${data.c03_estimator?.uncertainty_status}, C04=${data.c04_planner?.status} (automatic_proposal=null).`, 'ok');
+    await refreshState();
+  } catch (err) {
+    showNotice('AI Advisory Error: ', String(err), 'err');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = prev || 'Run AI Advisory Check'; }
+  }
 }
 
 async function openEvidenceModal(actionId) {
@@ -2284,6 +2517,13 @@ def _attach_demo_routes(app: FastAPI, harness: DemoHarness) -> None:
     def demo_test_forged() -> JSONResponse:
         try:
             return JSONResponse(harness.test_forged_c09_signature())
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+    @app.post("/demo/api/run-ai-advisory", include_in_schema=False)
+    def demo_run_ai_advisory() -> JSONResponse:
+        try:
+            return JSONResponse(harness.run_ai_advisory(), headers={"Cache-Control": "no-store"})
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc)) from exc
 
