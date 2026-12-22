@@ -824,6 +824,8 @@ class DemoHarness:
                        a.attempt_id::text AS attempt_id,
                        g.authorization_id AS grant_auth_id,
                        e.execution_id,
+                       e.recorded_at AS receipt_recorded_at,
+                       convert_from(e.receipt_bytes, 'UTF8')::jsonb AS receipt_json,
                        convert_from(e.receipt_bytes, 'UTF8')::jsonb->>'actuator_status' AS actuator_status,
                        vj.job_id AS ver_job_id,
                        (SELECT count(*) FROM scard_verification_cycle vc
@@ -878,6 +880,7 @@ class DemoHarness:
             total_audit_records = db.execute("SELECT count(*) AS n FROM scard_audit").fetchone()["n"]
 
         actions: list[dict[str, Any]] = []
+        execution_receipts: list[dict[str, Any]] = []
         c07_admitted = 0
         c07_rejected = 0
         for row in rows:
@@ -885,6 +888,25 @@ class DemoHarness:
                 c07_admitted += 1
             elif row["verdict"] == "REJECT":
                 c07_rejected += 1
+            receipt_doc = row["receipt_json"] if isinstance(row["receipt_json"], dict) else None
+            receipt_pub: dict[str, Any] | None = None
+            if receipt_doc is not None:
+                rb_ref = receipt_doc.get("configuration_readback_reference") or {}
+                receipt_pub = {
+                    "execution_id": row["execution_id"] or receipt_doc.get("execution_id"),
+                    "action_id": row["action_id"],
+                    "actuator_status": receipt_doc.get("actuator_status"),
+                    "proof_of_containment": bool(receipt_doc.get("proof_of_containment", False)),
+                    "adapter_id": receipt_doc.get("adapter_id"),
+                    "execution_timestamp_utc": receipt_doc.get("execution_timestamp_utc")
+                    or (format_utc_ms(row["receipt_recorded_at"]) if row["receipt_recorded_at"] else None),
+                    "nft_rule_handle": rb_ref.get("nft_rule_handle"),
+                    "nft_table_and_chain": rb_ref.get("nft_table_and_chain"),
+                    "nft_interface": rb_ref.get("nft_interface"),
+                    "readback_timestamp_utc": rb_ref.get("readback_timestamp_utc"),
+                    "source_attestation": self._public_attestation_meta(receipt_doc.get("source_attestation")),
+                }
+                execution_receipts.append(receipt_pub)
             ver_live_cycles = 0
             ver_job_status = None
             if row["attempt_id"] and row["ver_job_id"]:
@@ -1012,6 +1034,7 @@ class DemoHarness:
                 "total_audit_records": int(total_audit_records),
             },
             "actions": actions,
+            "execution_receipts": execution_receipts,
             "rules": rules,
             "audit": audit_out,
             "last_forged_test": self.last_forged_test,
@@ -1060,7 +1083,9 @@ _DASHBOARD_HTML = """<!doctype html>
 html,body{height:100%}
 body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p{margin:0}
-code{font:.74rem var(--mono);background:var(--inset);border:1px solid var(--border);border-radius:5px;padding:1px 6px;word-break:break-word;color:var(--ink-2)}
+code{font:.73rem var(--mono);background:var(--inset);border:1px solid var(--border);border-radius:5px;padding:1px 6px;overflow-wrap:break-word;word-break:normal;color:var(--ink-2)}
+.nw{white-space:nowrap !important;overflow-wrap:normal !important}
+.hash-code{white-space:normal !important;word-break:break-all;font-size:.7rem}
 
 /* App Shell */
 .app-shell{display:flex;min-height:100vh}
@@ -1211,9 +1236,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .table-wrap{overflow-x:auto}
 .scroll-rules{max-height:520px;overflow-y:auto}
 .scroll-audit{max-height:540px;overflow-y:auto}
-table{width:100%;border-collapse:collapse;font-size:.81rem}
-th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
-th{font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#f6f8fb;white-space:nowrap;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border-strong)}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#f6f8fb;white-space:nowrap;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border-strong)}
+td code{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:.71rem}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:#f8fbff}
 .empty-cell{padding:26px 18px !important;text-align:center;color:var(--muted);font-size:.84rem}
@@ -1226,13 +1252,15 @@ tbody tr:hover td{background:#f8fbff}
 /* Diagnostics */
 .diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
 .diag-result{margin-top:12px;padding:12px 14px;border-radius:9px;border:1px solid var(--border);background:var(--subtle);font-size:.81rem}
-.kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px 14px}
+.kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px 16px}
+.kv-grid>div{min-width:0}
+.kv-grid code{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
 .kv-grid div span{display:block;font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
 
 /* Evidence Modal */
 .modal-backdrop{position:fixed;inset:0;background:rgba(11,21,33,.6);backdrop-filter:blur(2px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.open{display:flex}
-.modal-panel{width:100%;max-width:1000px;max-height:92vh;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 64px rgba(11,21,33,.36);display:flex;flex-direction:column;overflow:hidden}
+.modal-panel{width:100%;max-width:1080px;max-height:92vh;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 64px rgba(11,21,33,.36);display:flex;flex-direction:column;overflow:hidden}
 .modal-head{background:var(--sidebar);color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .modal-title{font-size:1rem;font-weight:720}
 .modal-sub{font:.74rem var(--mono);color:var(--sidebar-muted);margin-top:2px}
@@ -1475,6 +1503,19 @@ tbody tr:hover td{background:#f8fbff}
             </table>
           </div>
         </div>
+
+        <div class="card section-spacer">
+          <div class="card-head">
+            <div><h2>Gateway Execution Receipts (Ed25519 Signed, Simulated)</h2><p>Cryptographic actuator acknowledgments recorded by the local Gateway ledger (<code>proof_of_containment: false</code>).</p></div>
+            <span class="chip" id="receiptsCountChip">Receipts: <b>0</b></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Execution ID</th><th>Request ID</th><th>Actuator Status</th><th>Claims Proof?</th><th>Rule Handle &amp; Chain</th><th>Applied At (UTC)</th><th>Ed25519 Signer</th></tr></thead>
+              <tbody id="receiptsBody"><tr><td colspan="7" class="empty-cell">No execution receipts recorded yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- AUDIT TRAIL VIEW -->
@@ -1587,10 +1628,13 @@ let currentView = 'overview';
 let lastState = null;
 let auditFilter = 'all';
 let actionFilter = 'all';
-const domCache = { kpi: '', health: '', actions: '', ovActions: '', rules: '', rulesMeta: '', audit: '', probe: '', forged: '' };
+let noticeTimer = null;
+let pendingModalAction = null;
+const domCache = { kpi: '', health: '', actions: '', ovActions: '', rules: '', rulesMeta: '', receipts: '', audit: '', probe: '', forged: '' };
 
 function switchView(name) {
   currentView = name;
+  hideNotice();
   document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === name));
   document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `view-${name}`));
   const meta = VIEW_META[name] || VIEW_META.overview;
@@ -1600,12 +1644,17 @@ function switchView(name) {
 }
 
 function showNotice(title, detail, tone = 'ok') {
+  if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
   const el = document.getElementById('actionNotice');
   document.getElementById('actionNoticeMsg').innerHTML = `<strong>${esc(title)}</strong>${esc(detail)}`;
   el.className = `notice show ${tone}`;
+  if (tone === 'ok' || tone === 'ver') {
+    noticeTimer = setTimeout(() => { hideNotice(); }, 12000);
+  }
 }
 
 function hideNotice() {
+  if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
   document.getElementById('actionNotice').className = 'notice';
 }
 
@@ -1781,6 +1830,31 @@ function renderProbes(p) {
   document.querySelectorAll('[data-probe-slot]').forEach(el => { el.innerHTML = html; });
 }
 
+function renderReceipts(state) {
+  const body = document.getElementById('receiptsBody');
+  if (!body) return;
+  const list = state.execution_receipts || [];
+  const key = JSON.stringify(list);
+  if (key === domCache.receipts) return;
+  domCache.receipts = key;
+  document.getElementById('receiptsCountChip').innerHTML = `Receipts: <b>${list.length}</b>`;
+  body.innerHTML = list.length
+    ? list.map(rc => {
+        const signer = rc.source_attestation ? `${rc.source_attestation.issuer || 'GW-01'} · ${rc.source_attestation.key_id || '?'}` : '—';
+        const chainHandle = `#${rc.nft_rule_handle ?? '—'} · ${rc.nft_table_and_chain || '—'}`;
+        return `<tr>
+          <td><code class="nw">${esc(rc.execution_id || '—')}</code></td>
+          <td><code class="nw">${esc(rc.action_id || '—')}</code></td>
+          <td>${badge(rc.actuator_status === 'accepted_applied' ? 'accepted_applied' : (rc.actuator_status || '—'), rc.actuator_status === 'accepted_applied' ? 'recorded' : 'bad')}</td>
+          <td>${badge(rc.proof_of_containment ? 'true' : 'false · Receipt ≠ Proof', rc.proof_of_containment ? 'wait' : 'neutral')}</td>
+          <td><code>${esc(chainHandle)}</code></td>
+          <td><code class="nw">${esc((rc.execution_timestamp_utc || '—').replace('T', ' ').slice(0, 23))}</code></td>
+          <td><code class="nw">${esc(signer)}</code></td>
+        </tr>`;
+      }).join('')
+    : '<tr><td colspan="7" class="empty-cell">No execution receipts recorded yet.</td></tr>';
+}
+
 function renderForged(f) {
   if (!f) return;
   const fKey = JSON.stringify(f);
@@ -1872,6 +1946,7 @@ function render(state) {
   }
 
   renderProbes(p);
+  renderReceipts(state);
   renderForged(state.last_forged_test);
   renderActions(state);
 
@@ -1935,7 +2010,11 @@ async function openEvidenceModal(actionId) {
     const ver = d.verification || {};
     const cycles = ver.cycles || [];
     const vr = ver.result;
-    const kv = (pairs) => '<div class="kv-grid">' + pairs.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => `<div><span>${esc(k)}</span><code>${esc(v)}</code></div>`).join('') + '</div>';
+    const kv = (pairs) => '<div class="kv-grid">' + pairs.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => {
+      const s = String(v);
+      const isLong = s.length > 34 || s.startsWith('sha256:');
+      return `<div><span>${esc(k)}</span><code${isLong ? ' class="hash-code"' : ''}>${esc(s)}</code></div>`;
+    }).join('') + '</div>';
 
     let sumTone = 'wait';
     let sumText = 'This containment request is still in progress.';
@@ -1965,7 +2044,13 @@ async function openEvidenceModal(actionId) {
     }).join('') : '<tr><td colspan="6" class="empty-cell">No verification probes recorded yet.</td></tr>';
 
     const c07Tone = !g ? 'wait' : g.decision === 'ADMIT' ? 'recorded' : g.decision === 'REJECT' ? 'bad' : 'wait';
-    const authTone = !auth ? (g?.decision === 'REJECT' ? 'bad' : 'neutral') : auth.grant_recorded ? (auth.grant_expired ? 'wait' : 'recorded') : 'wait';
+    const grantConsumed = Boolean(auth?.grant_recorded && auth?.grant_expired && ex?.actuator_status === 'accepted_applied');
+    const authBadgeLabel = !auth
+      ? (g?.decision === 'REJECT' ? 'Blocked by Policy' : 'None')
+      : auth.grant_recorded
+        ? (grantConsumed ? 'Consumed (Start Window Closed)' : (auth.grant_expired ? 'Grant Expired' : 'Signed & Stored'))
+        : 'Reserved Only';
+    const authTone = !auth ? (g?.decision === 'REJECT' ? 'bad' : 'neutral') : auth.grant_recorded ? (grantConsumed ? 'recorded' : (auth.grant_expired ? 'wait' : 'recorded')) : 'wait';
     const exTone = !ex ? 'neutral' : ex.actuator_status === 'accepted_applied' ? 'recorded' : ex.actuator_status ? 'bad' : 'wait';
     const verTone = vr?.final_classification === 'verified_effective' ? 'verified' : vr ? 'bad' : 'wait';
 
@@ -2001,7 +2086,7 @@ async function openEvidenceModal(actionId) {
       </div>
 
       <div class="ev-card">
-        <div class="ev-card-head"><h3>3. Signed Authorization Grant (Ed25519)</h3>${badge(auth ? (auth.grant_recorded ? (auth.grant_expired ? 'Grant Expired' : 'Signed & Stored') : 'Reserved Only') : (g?.decision === 'REJECT' ? 'Blocked by Policy' : 'None'), authTone)}</div>
+        <div class="ev-card-head"><h3>3. Signed Authorization Grant (Ed25519)</h3>${badge(authBadgeLabel, authTone)}</div>
         <div class="ev-card-body">${auth ? kv([
           ['Attempt ID', auth.attempt_id],
           ['Authorization ID', auth.authorization_id],
@@ -2014,6 +2099,7 @@ async function openEvidenceModal(actionId) {
           ['Trust Domain', auth.grant_attestation?.trust_domain],
           ['Signature Present', auth.grant_attestation ? String(auth.grant_attestation.signature_present) : 'false'],
         ]) : '<span class="mono-dim">No authorization grant was issued for this request.</span>'}</div>
+        ${grantConsumed ? `<div class="ev-warn" style="background:var(--rec-bg);border-color:var(--rec-bd);color:#1e3a8a">The single-use grant was consumed before its 30s start deadline. The simulated rule remains active for its ${esc(auth.restriction_ttl_seconds ?? 300)}s TTL.</div>` : ''}
       </div>
 
       <div class="ev-card">
@@ -2113,6 +2199,11 @@ async function refreshState() {
     const r = await fetch('/demo/api/state', { credentials: 'same-origin', cache: 'no-store' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     render(await r.json());
+    if (pendingModalAction) {
+      const mid = pendingModalAction;
+      pendingModalAction = null;
+      openEvidenceModal(mid);
+    }
   } catch (err) {
     document.getElementById('liveDot').className = 'dot err';
     document.getElementById('sbDot').className = 'dot err';
@@ -2121,6 +2212,15 @@ async function refreshState() {
   }
 }
 
+(() => {
+  const qs = new URLSearchParams(window.location.search);
+  const v = qs.get('view');
+  if (v && Object.prototype.hasOwnProperty.call(VIEW_META, v)) {
+    switchView(v);
+  }
+  const m = qs.get('modal');
+  if (m) pendingModalAction = m;
+})();
 refreshState();
 setInterval(refreshState, 1500);
 </script>

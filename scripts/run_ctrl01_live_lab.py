@@ -19,7 +19,7 @@ SG-D02 Key Separation:
 from __future__ import annotations
 
 import base64
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import hashlib
 import ipaddress
@@ -342,6 +342,8 @@ class Live5VmHarness:
     pg_version: str
     last_ws01_probe: dict[str, Any] | None = None
     last_forged_test: dict[str, Any] | None = None
+    baseline_ws01_probe: dict[str, Any] | None = None
+    probe_history: list[dict[str, Any]] = field(default_factory=list)
 
     def fetch_gw_readback(self) -> dict[str, Any]:
         try:
@@ -368,17 +370,33 @@ class Live5VmHarness:
             return {"_ok": False, "error": str(exc)}
 
     def probe_ws01(self) -> dict[str, Any]:
+        rb = self.fetch_gw_readback()
+        active_rules_count = len(rb.get("active_rules") or [])
+        phase = "baseline" if active_rules_count == 0 else "post_containment"
         try:
             with httpx.Client(timeout=8.0) as client:
                 r = client.get(f"{WS_PROBE_URL}/probe")
                 r.raise_for_status()
                 data = r.json()
                 data["probed_at_utc"] = format_utc_ms(self.clock.now_utc())
+                data["active_rules_count"] = active_rules_count
+                data["phase"] = phase
                 data["_ok"] = True
+                if self.baseline_ws01_probe is None and active_rules_count == 0:
+                    self.baseline_ws01_probe = dict(data)
+                self.probe_history.append(dict(data))
+                if len(self.probe_history) > 10:
+                    self.probe_history = self.probe_history[-10:]
                 self.last_ws01_probe = data
                 return data
         except httpx.HTTPError as exc:
-            err = {"_ok": False, "error": str(exc), "probed_at_utc": format_utc_ms(self.clock.now_utc())}
+            err = {
+                "_ok": False,
+                "error": str(exc),
+                "active_rules_count": active_rules_count,
+                "phase": phase,
+                "probed_at_utc": format_utc_ms(self.clock.now_utc()),
+            }
             self.last_ws01_probe = err
             return err
 
@@ -900,19 +918,27 @@ class Live5VmHarness:
                           p.proposal->'parameters'->>'source_asset_id' AS src_asset,
                           p.proposal->'parameters'->>'dest_asset_id' AS dst_asset,
                           p.proposal->'parameters'->>'dest_port' AS dst_port,
+                          d.decision_id,
                           d.decision->>'decision' AS verdict,
                           d.decision->>'reason' AS decision_reason,
+                          d.decision->>'approval_required' AS approval_required,
                           a.attempt_id::text AS attempt_id,
                           g.authorization_id AS grant_auth_id,
                           e.execution_id,
+                          e.recorded_at AS receipt_recorded_at,
+                          convert_from(e.receipt_bytes, 'UTF8')::jsonb AS receipt_json,
                           convert_from(e.receipt_bytes, 'UTF8')::jsonb->>'actuator_status' AS actuator_status,
                           vj.job_id AS ver_job_id,
+                          convert_from(vj.request_bytes, 'UTF8')::jsonb->>'sustained_window_seconds' AS ver_window_required_s,
                           (SELECT count(*) FROM scard_verification_cycle vc
                            WHERE vc.run_id = p.run_id AND vc.action_id = p.action_id) AS ver_cycles_ingested,
-                          vr.final_classification AS ver_final
+                          lc.cycle_json AS latest_cycle_json,
+                          vr.verification_id,
+                          vr.final_classification AS ver_final,
+                          convert_from(vr.result_bytes, 'UTF8')::jsonb AS ver_result_json
                    FROM scard_proposal p
                    LEFT JOIN LATERAL (
-                       SELECT decision FROM scard_governor_decision
+                       SELECT decision_id, decision FROM scard_governor_decision
                        WHERE run_id = p.run_id AND action_id = p.action_id
                        ORDER BY evaluated_at DESC, evaluation_sequence DESC LIMIT 1
                    ) d ON true
@@ -920,6 +946,12 @@ class Live5VmHarness:
                    LEFT JOIN scard_signed_grant g ON g.authorization_id = a.authorization_id
                    LEFT JOIN scard_execution_receipt e ON e.authorization_id = a.authorization_id
                    LEFT JOIN scard_verification_job vj ON (vj.run_id, vj.action_id) = (p.run_id, p.action_id)
+                   LEFT JOIN LATERAL (
+                       SELECT probe_cycle_number, convert_from(cycle_bytes, 'UTF8')::jsonb AS cycle_json
+                       FROM scard_verification_cycle vc
+                       WHERE vc.run_id = p.run_id AND vc.action_id = p.action_id
+                       ORDER BY probe_cycle_number DESC LIMIT 1
+                   ) lc ON true
                    LEFT JOIN scard_verification_result vr ON (vr.run_id, vr.action_id) = (p.run_id, p.action_id)
                    WHERE p.run_id = %s
                    ORDER BY p.received_at DESC""",
@@ -951,6 +983,7 @@ class Live5VmHarness:
             total_audit_records = int(db.execute("SELECT count(*) AS n FROM scard_audit").fetchone()["n"])
 
         actions: list[dict[str, Any]] = []
+        execution_receipts: list[dict[str, Any]] = []
         c07_admitted = 0
         c07_rejected = 0
         for r in rows:
@@ -958,20 +991,101 @@ class Live5VmHarness:
                 c07_admitted += 1
             elif r["verdict"] == "REJECT":
                 c07_rejected += 1
+            req_win = int(r["ver_window_required_s"]) if r["ver_window_required_s"] else 10
+            lcj = r["latest_cycle_json"] if isinstance(r["latest_cycle_json"], dict) else {}
+            vrj = r["ver_result_json"] if isinstance(r["ver_result_json"], dict) else {}
+            elapsed_raw = lcj.get("current_streak_elapsed_seconds")
+            if r["ver_final"] == "verified_effective":
+                elapsed_s = max(float(elapsed_raw or 0.0), float(req_win))
+            elif elapsed_raw is not None:
+                elapsed_s = float(elapsed_raw)
+            else:
+                elapsed_s = 0.0
+
+            cp = lcj.get("control_plane_readback") or {}
+            dp_list = lcj.get("data_plane_negative_probes") or []
+            app_chk = lcj.get("application_positive_check") or {}
+            vh = lcj.get("verifier_health") or {}
+            ps = vrj.get("postcondition_status") or {}
+            ver_checks = {
+                "control_plane": ps.get("control_plane_readback")
+                or (
+                    "passed"
+                    if (cp.get("applicable") and cp.get("nft_rule_present") and cp.get("nft_rule_scope_matches"))
+                    else ("n/a" if not cp.get("applicable") else "pending")
+                ),
+                "data_plane": ps.get("data_plane_negative_probe")
+                or (
+                    "passed"
+                    if (
+                        dp_list
+                        and all(
+                            dp.get("path_probe_outcome") in ("blocked_timeout", "blocked_refused", "blocked_drop")
+                            for dp in dp_list
+                            if dp.get("applicable")
+                        )
+                    )
+                    else ("n/a" if not dp_list else "pending")
+                ),
+                "application": ps.get("application_positive_check")
+                or (
+                    "passed"
+                    if (app_chk.get("applicable") and app_chk.get("business_tx_succeeded"))
+                    else ("n/a" if not app_chk.get("applicable") else "pending")
+                ),
+                "verifier_health": (
+                    "healthy"
+                    if (vh.get("sensor_health_status") == "healthy" and vh.get("clock_sync_ok"))
+                    else (vh.get("sensor_health_status") or ps.get("verifier_sensor_health") or "unknown")
+                ),
+            }
+
+            receipt_doc = r["receipt_json"] if isinstance(r["receipt_json"], dict) else None
+            receipt_pub: dict[str, Any] | None = None
+            if receipt_doc is not None:
+                rb_ref = receipt_doc.get("configuration_readback_reference") or {}
+                receipt_pub = {
+                    "execution_id": r["execution_id"] or receipt_doc.get("execution_id"),
+                    "action_id": r["action_id"],
+                    "actuator_status": receipt_doc.get("actuator_status"),
+                    "proof_of_containment": bool(receipt_doc.get("proof_of_containment", False)),
+                    "adapter_id": receipt_doc.get("adapter_id"),
+                    "execution_timestamp_utc": receipt_doc.get("execution_timestamp_utc")
+                    or (format_utc_ms(r["receipt_recorded_at"]) if r["receipt_recorded_at"] else None),
+                    "nft_rule_handle": rb_ref.get("nft_rule_handle"),
+                    "nft_table_and_chain": rb_ref.get("nft_table_and_chain"),
+                    "nft_interface": rb_ref.get("nft_interface"),
+                    "readback_timestamp_utc": rb_ref.get("readback_timestamp_utc"),
+                    "source_attestation": self._public_attestation_meta(receipt_doc.get("source_attestation")),
+                }
+                execution_receipts.append(receipt_pub)
+
             actions.append(
                 {
                     "run_id": r["run_id"],
                     "action_id": r["action_id"],
                     "flow": f"{r['src_asset']} -> {r['dst_asset']}:{r['dst_port']}",
+                    "decision_id": r["decision_id"],
                     "verdict": r["verdict"],
                     "decision_reason": r["decision_reason"],
+                    "approval_required": (
+                        r["approval_required"] == "true" if r["approval_required"] is not None else None
+                    ),
                     "attempt_id": r["attempt_id"],
                     "grant_recorded": r["grant_auth_id"] is not None,
                     "execution_id": r["execution_id"],
                     "actuator_status": r["actuator_status"],
                     "ver_job_id": r["ver_job_id"],
+                    "ver_window_required_s": req_win,
+                    "ver_streak_elapsed_s": round(elapsed_s, 1),
                     "ver_cycles_ingested": int(r["ver_cycles_ingested"]),
+                    "ver_checks": ver_checks,
+                    "verification_id": r["verification_id"],
                     "ver_final": r["ver_final"],
+                    "ver_verified_at_utc": vrj.get("verified_at"),
+                    "ver_reason_code": vrj.get("verdict_reason_code"),
+                    "ver_signer": self._public_attestation_meta(vrj.get("source_attestation")),
+                    "receipt": receipt_pub,
                     "can_trigger_c09": r["actuator_status"] == "accepted_applied" and r["ver_job_id"] is None,
                     "trace_url": f"/operator/trace?run_id={quote(r['run_id'], safe='')}&action_id={quote(r['action_id'], safe='')}",
                 }
@@ -1020,6 +1134,17 @@ class Live5VmHarness:
             )
 
         active_rules = gw.get("active_rules") or []
+        ver_health_pub = {
+            "ok": bool(ver.get("_ok")),
+            "verifier_id": ver.get("verifier_id") or "VER-01",
+            "sensor_health_status": ver.get("sensor_health_status"),
+            "clock_sync_ok": ver.get("clock_sync_ok"),
+            "gateway_ro_reachable": ver.get("gateway_ro_reachable"),
+            "benign_probe_partner_reachable": ver.get("benign_probe_partner_reachable"),
+            "active_jobs": ver.get("active_jobs", 0),
+            "pending_spool_count": ver.get("pending_spool_count", 0),
+            "checked_at_utc": ver.get("checked_at_utc"),
+        }
         return {
             "timestamp_utc": format_utc_ms(self.clock.now_utc()),
             "vms": {
@@ -1039,10 +1164,89 @@ class Live5VmHarness:
                 "total_audit_records": total_audit_records,
             },
             "actions": actions,
+            "execution_receipts": execution_receipts,
             "rules": active_rules,
             "audit": audit_out,
+            "ver_health": ver_health_pub,
+            "baseline_ws01_probe": self.baseline_ws01_probe,
             "last_ws01_probe": self.last_ws01_probe,
+            "probe_history": self.probe_history[-5:],
             "last_forged_test": self.last_forged_test,
+        }
+
+    def build_evidence_manifest(self) -> dict[str, Any]:
+        """Export a complete, secret-free 5-VM live lab execution manifest."""
+        state = self.build_state_payload()
+        authorized_traces: list[dict[str, Any]] = []
+        rejected_traces: list[dict[str, Any]] = []
+        for a in state["actions"]:
+            try:
+                tr = self.build_trace_payload(a["action_id"])
+            except StoreError:
+                continue
+            if a.get("verdict") == "ADMIT":
+                authorized_traces.append(tr)
+            elif a.get("verdict") == "REJECT":
+                rejected_traces.append(tr)
+
+        base = self.baseline_ws01_probe
+        latest = self.last_ws01_probe
+        base_ssh_open = bool(base and base.get("_ok") and (base.get("ssh_22") or {}).get("reachable"))
+        post_ssh_blocked = bool(
+            latest
+            and latest.get("_ok")
+            and latest.get("phase") == "post_containment"
+            and not (latest.get("ssh_22") or {}).get("reachable")
+        )
+        web_200_preserved = bool(
+            base
+            and latest
+            and base.get("_ok")
+            and latest.get("_ok")
+            and (base.get("http_8080") or {}).get("http_status") == 200
+            and (latest.get("http_8080") or {}).get("http_status") == 200
+        )
+
+        return {
+            "schema_version": "1.0",
+            "run_classification": "local_laptop_f2_5vm_live_prototype_not_formal_d09",
+            "exported_at_utc": format_utc_ms(self.clock.now_utc()),
+            "run_id": RUN_ID,
+            "vms_used": ["CTRL-01", "GW-01", "VER-01", "APP-01", "WS-01"],
+            "topology": {
+                "CTRL-01": {"ip": "10.67.50.10", "hostonly_ui": f"https://{HOSTONLY_IP}:{HTTPS_PORT}/", "role": f"Control Server + C07 Safety Governor + PostgreSQL {self.pg_version}"},
+                "GW-01": {"ip": "10.67.50.1:8443", "role": "C08 Containment Gateway (LinuxNftablesExecutor, kernel nftables)"},
+                "VER-01": {"ip": "10.67.60.10:8444", "role": "C09 Independent Verifier (LiveProbeProvider, Ed25519 signed cycles)"},
+                "APP-01": {"ip": "10.67.30.10", "role": "Target Server (sshd :22, web app :8080, health :8081)"},
+                "WS-01": {"ip": "10.67.20.20:8090", "role": "Client Workstation live probe agent"},
+            },
+            "limitations_disclosed": [
+                "Local laptop F2 5-VM isolated prototype run; NOT a formal university D09 experimental evaluation.",
+                "Uses deterministic fixture proposals to exercise the real C07-C08-C09 cryptographic pipeline; NOT live AI/ML model inference (C02-C05).",
+                "Exercises L0 automatic authorization only; a complete authenticated multi-operator human approval UI remains GP1 limitation / GP2 future work.",
+                "VER-01 data-plane negative probe originates from 10.67.60.10 (if-verification), while source-scoped WS-01 (10.67.20.20) -> APP-01:22 & :8080 reachability is verified separately via WS-01 live probe agent.",
+            ],
+            "connectivity_probes": {
+                "baseline": base,
+                "latest": latest,
+                "before_after_summary": {
+                    "baseline_ssh_open": base_ssh_open,
+                    "post_block_ssh_blocked": post_ssh_blocked,
+                    "web_app_8080_http_200_preserved": web_200_preserved,
+                    "app01_health_8081_ok": bool(state["ver_health"].get("benign_probe_partner_reachable")),
+                },
+            },
+            "gw01_readback": {
+                "enforcement_generation": state["counters"].get("enforcement_generation"),
+                "active_rules_count": state["counters"].get("active_nft_rules"),
+                "active_rules": state["rules"],
+            },
+            "ver01_health": state["ver_health"],
+            "authorized_actions": authorized_traces,
+            "rejected_actions": rejected_traces,
+            "tamper_resistance_check": self.last_forged_test,
+            "counters": state["counters"],
+            "private_keys_exposed": False,
         }
 
 
@@ -1088,7 +1292,9 @@ _DASHBOARD_HTML = """<!doctype html>
 html,body{height:100%}
 body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p{margin:0}
-code{font:.74rem var(--mono);background:var(--inset);border:1px solid var(--border);border-radius:5px;padding:1px 6px;word-break:break-word;color:var(--ink-2)}
+code{font:.73rem var(--mono);background:var(--inset);border:1px solid var(--border);border-radius:5px;padding:1px 6px;overflow-wrap:break-word;word-break:normal;color:var(--ink-2)}
+.nw{white-space:nowrap !important;overflow-wrap:normal !important}
+.hash-code{white-space:normal !important;word-break:break-all;font-size:.7rem}
 
 /* App Shell */
 .app-shell{display:flex;min-height:100vh}
@@ -1207,7 +1413,7 @@ button.danger{background:#fff;color:var(--bad-tx);border-color:var(--bad-bd)}
 button.danger:hover:not(:disabled){background:var(--bad-bg)}
 button.subtle-link{background:transparent;border-color:transparent;color:var(--brand);padding:6px 8px}
 button.subtle-link:hover:not(:disabled){background:var(--brand-soft);border-color:var(--brand-border);color:var(--brand-hover)}
-button.sm,.btn-link.sm{padding:5px 10px;font-size:.75rem;border-radius:7px}
+button.sm,.btn-link.sm{padding:4px 8px;font-size:.72rem;border-radius:7px}
 .btn-link.icon-only{padding:5px 7px;font-size:.75rem;color:var(--muted)}
 button:disabled{opacity:.55;cursor:not-allowed}
 
@@ -1239,28 +1445,50 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .table-wrap{overflow-x:auto}
 .scroll-rules{max-height:520px;overflow-y:auto}
 .scroll-audit{max-height:540px;overflow-y:auto}
-table{width:100%;border-collapse:collapse;font-size:.81rem}
-th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
-th{font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#f6f8fb;white-space:nowrap;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border-strong)}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#f6f8fb;white-space:nowrap;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border-strong)}
+td code{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:.71rem}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:#f8fbff}
 .empty-cell{padding:26px 18px !important;text-align:center;color:var(--muted);font-size:.84rem}
-.row-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row-actions{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .cell-stack{display:flex;flex-direction:column;gap:2px}
 .cell-primary{font-weight:620;color:var(--ink)}
 .cell-sub{font:.71rem var(--mono);color:var(--muted)}
 .mono-dim{font:.75rem var(--mono);color:var(--ink-2)}
 
+/* Guided Walkthrough & Progress */
+.walkthrough-card{margin-top:14px}
+.wt-steps{display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:10px}
+.wt-step{background:var(--subtle);border:1px solid var(--border);border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.wt-step.done{background:#f2fcf7;border-color:#9fe3c5}
+.wt-step-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.8rem;font-weight:700;color:var(--ink)}
+.wt-step-sub{font-size:.72rem;color:var(--muted);line-height:1.35}
+.ver-progress-wrap{display:flex;flex-direction:column;gap:4px;min-width:130px}
+.ver-progress{height:6px;border-radius:9999px;background:var(--inset);overflow:hidden;border:1px solid var(--border)}
+.ver-bar{height:100%;background:linear-gradient(90deg,#2563eb,#059669);transition:width .35s ease}
+.ver-progress-meta{font:.68rem var(--mono);color:var(--muted);white-space:nowrap}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}
+.compare-arrow{font-weight:700;color:var(--muted);margin:0 4px}
+.check-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.check-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--subtle);font-size:.76rem;font-weight:600;color:var(--ink-2)}
+.check-chip.pass{background:var(--ver-bg);border-color:var(--ver-bd);color:var(--ver-tx)}
+.check-chip.fail{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-tx)}
+.check-chip.wait{background:var(--wait-bg);border-color:var(--wait-bd);color:var(--wait-tx)}
+
 /* Diagnostics */
 .diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
 .diag-result{margin-top:12px;padding:12px 14px;border-radius:9px;border:1px solid var(--border);background:var(--subtle);font-size:.81rem}
-.kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px 14px}
+.kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px 16px}
+.kv-grid>div{min-width:0}
+.kv-grid code{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
 .kv-grid div span{display:block;font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
 
 /* Evidence Modal */
 .modal-backdrop{position:fixed;inset:0;background:rgba(11,21,33,.6);backdrop-filter:blur(2px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.open{display:flex}
-.modal-panel{width:100%;max-width:1000px;max-height:92vh;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 64px rgba(11,21,33,.36);display:flex;flex-direction:column;overflow:hidden}
+.modal-panel{width:100%;max-width:1080px;max-height:92vh;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 24px 64px rgba(11,21,33,.36);display:flex;flex-direction:column;overflow:hidden}
 .modal-head{background:var(--sidebar);color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .modal-title{font-size:1rem;font-weight:720}
 .modal-sub{font:.74rem var(--mono);color:var(--sidebar-muted);margin-top:2px}
@@ -1396,9 +1624,27 @@ tbody tr:hover td{background:#f8fbff}
           </div>
         </div>
 
+        <div class="card walkthrough-card">
+          <div class="card-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <strong style="font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)">Guided Demo Walkthrough</strong>
+              <span class="chip" id="walkthroughProgressChip">0 / 4 steps complete</span>
+            </div>
+            <div class="wt-steps" id="walkthroughSteps">
+              <div class="wt-step"><div class="wt-step-head"><span>1. Baseline Probe</span><span class="label neutral">Pending</span></div><div class="wt-step-sub">Confirm SSH :22 open &amp; Web :8080 HTTP 200</div></div>
+              <div class="wt-step"><div class="wt-step-head"><span>2. Block &amp; Verify</span><span class="label neutral">Pending</span></div><div class="wt-step-sub">Apply A2 drop rule &amp; pass 10s VER-01 check</div></div>
+              <div class="wt-step"><div class="wt-step-head"><span>3. Post-Block Probe</span><span class="label neutral">Pending</span></div><div class="wt-step-sub">Confirm SSH blocked &amp; Web :8080 preserved</div></div>
+              <div class="wt-step"><div class="wt-step-head"><span>4. Guardrail &amp; Tamper</span><span class="label neutral">Pending</span></div><div class="wt-step-sub">Confirm policy reject &amp; forged HTTP 403</div></div>
+            </div>
+          </div>
+        </div>
+
         <div class="section-head">
           <h2>Response Actions</h2>
-          <div class="section-head-actions"><button type="button" class="sm subtle-link" onclick="switchView('diagnostics')">Open Security Diagnostics →</button></div>
+          <div class="section-head-actions">
+            <a class="btn-link sm" href="/demo/api/evidence-manifest?download=1">Export 5-VM Manifest (JSON)</a>
+            <button type="button" class="sm subtle-link" onclick="switchView('diagnostics')">Open Security Diagnostics →</button>
+          </div>
         </div>
         <div class="playbooks-grid">
           <div class="playbook">
@@ -1520,6 +1766,19 @@ tbody tr:hover td{background:#f8fbff}
             </table>
           </div>
         </div>
+
+        <div class="card section-spacer">
+          <div class="card-head">
+            <div><h2>Gateway Execution Receipts (Ed25519 Signed by GW-01)</h2><p>Cryptographic actuator acknowledgments linked to the applied nftables rules above. Note: a receipt records rule application only (<code>proof_of_containment: false</code>); independent containment proof comes exclusively from VER-01.</p></div>
+            <span class="chip" id="receiptsCountChip">Receipts: <b>0</b></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Execution ID</th><th>Request ID</th><th>Actuator Status</th><th>Claims Proof?</th><th>Rule Handle &amp; Chain</th><th>Applied At (UTC)</th><th>Ed25519 Signer</th></tr></thead>
+              <tbody id="receiptsBody"><tr><td colspan="7" class="empty-cell">No execution receipts recorded yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- AUDIT TRAIL VIEW -->
@@ -1550,6 +1809,16 @@ tbody tr:hover td{background:#f8fbff}
 
       <!-- DIAGNOSTICS VIEW -->
       <section class="view-panel" id="view-diagnostics">
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-head">
+            <div><h2>Independent Verification &amp; Protected Service Continuity (VER-01 + WS-01)</h2><p>Combines VER-01's signed post-action verification verdict with protected application health (<code>APP-01:8081/health</code>) and live <code>WS-01</code> endpoint reachability.</p></div>
+            <div class="section-head-actions" id="verSummaryBadge"><span class="label neutral">Awaiting Verification</span></div>
+          </div>
+          <div class="card-body" id="verSummaryBody">
+            <span class="mono-dim">Run Block &amp; Verify SSH Flow to populate independent verification checks and protected service continuity evidence.</span>
+          </div>
+        </div>
+
         <div class="diag-grid">
           <div class="card">
             <div class="card-head">
@@ -1563,31 +1832,34 @@ tbody tr:hover td{background:#f8fbff}
               </div>
             </div>
           </div>
-          
-        <div class="card">
-          <div class="card-head">
-            <div><h2>Live Endpoint Connectivity Diagnostics</h2><p>Direct real-time network probe from Client Workstation WS-01 through Gateway GW-01 to APP-01.</p></div>
-            <button type="button" class="primary sm" onclick="runAction('/demo/api/probe-ws01', this)">Run Live Probe</button>
-          </div>
-          <div class="card-body">
-            <p class="pb-desc" style="margin-top:0">Use this check before applying a firewall rule (to confirm SSH port 22 and Web App port 8080 are reachable) and after applying it (to confirm SSH port 22 is blocked while Web App port 8080 continues returning HTTP 200).</p>
-            <div class="probe-pair" data-probe-slot style="margin-top:14px">
-              <div class="probe-tile"><div class="probe-tile-head"><span>SSH (Port 22)</span><span class="label neutral">Not checked</span></div><div class="probe-tile-meta">No probe executed yet.</div></div>
-              <div class="probe-tile"><div class="probe-tile-head"><span>Web App (Port 8080)</span><span class="label neutral">Not checked</span></div><div class="probe-tile-meta">No probe executed yet.</div></div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Live Endpoint Connectivity Diagnostics</h2><p>Before vs. After comparison from Client Workstation WS-01 through Gateway GW-01 to APP-01.</p></div>
+              <button type="button" class="primary sm" onclick="runAction('/demo/api/probe-ws01', this)">Run Live Probe</button>
+            </div>
+            <div class="card-body">
+              <p class="pb-desc" style="margin-top:0">Run once before blocking to record baseline reachability (SSH :22 open, Web App :8080 HTTP 200), then again after rule enforcement to verify targeted blocking with protected service continuity.</p>
+              <div class="probe-pair" data-probe-slot style="margin-top:14px">
+                <div class="probe-tile"><div class="probe-tile-head"><span>SSH (Port 22)</span><span class="label neutral">Not checked</span></div><div class="probe-tile-meta">No probe executed yet.</div></div>
+                <div class="probe-tile"><div class="probe-tile-head"><span>Web App (Port 8080)</span><span class="label neutral">Not checked</span></div><div class="probe-tile-meta">No probe executed yet.</div></div>
+              </div>
             </div>
           </div>
-        </div>
         </div>
         <div class="card section-spacer">
-          <div class="card-head"><div><h2>Architecture &amp; Trust Boundary Notes</h2><p>Operational guarantees and current prototype scope disclosures.</p></div></div>
+          <div class="card-head">
+            <div><h2>Architecture, Trust Boundaries &amp; Evidence Export</h2><p>Operational guarantees, prototype disclosures, and downloadable 5-VM execution manifest.</p></div>
+            <a class="btn-link primary sm" href="/demo/api/evidence-manifest?download=1">Export 5-VM Evidence Manifest (JSON)</a>
+          </div>
           <div class="card-body">
             <div class="kv-grid">
-              <div><span>Stage Classification</span><code>F2 Local 5-VM Prototype · Not Formal D09</code></div>
-              <div><span>Key Separation</span><code>Ed25519 purpose-separated keys</code></div>
-              <div><span>Audit Storage</span><code>PostgreSQL 17.12 append-only</code></div>
-              <div><span>Framing Protection</span><code>Official audit page: frame-ancestors 'none'</code></div>
+              <div><span>Stage Classification</span><code class="nw">F2 Local 5-VM Prototype</code></div>
+              <div><span>Key Separation</span><code class="nw">Ed25519 purpose-separated keys</code></div>
+              <div><span>Audit Storage</span><code class="nw">PostgreSQL 17.12 append-only</code></div>
+              <div><span>Framing Protection</span><code class="nw">frame-ancestors 'none'</code></div>
             </div>
-            <p class="footer-note">Note: Independent verifier probes from <code>VER-01 (10.67.60.10)</code> also confirm GW-01 readback and <code>APP-01:8081/health</code> continuity. Source-scoped <code>WS-01 → APP-01:22</code> reachability before and after isolation is checked directly via <strong>Check Connectivity</strong>. Official audit records enforce <code>frame-ancestors 'none'</code>, so <strong>View Evidence</strong> renders a read-only summary modal and <strong>Audit Report</strong> opens the unmodified record in the same tab.</p>
+            <p class="footer-note">Note: Independent verifier probes from <code>VER-01 (10.67.60.10)</code> confirm GW-01 readback and <code>APP-01:8081/health</code> continuity. Source-scoped <code>WS-01 → APP-01:22</code> reachability before and after isolation is checked directly via <strong>Check Connectivity</strong>. Exported manifests strictly exclude private keys and session secrets.</p>
           </div>
         </div>
       </section>
@@ -1645,10 +1917,13 @@ let currentView = 'overview';
 let lastState = null;
 let auditFilter = 'all';
 let actionFilter = 'all';
-const domCache = { kpi: '', health: '', actions: '', ovActions: '', rules: '', rulesMeta: '', audit: '', probe: '', forged: '' };
+let noticeTimer = null;
+let pendingModalAction = null;
+const domCache = { kpi: '', health: '', actions: '', ovActions: '', rules: '', rulesMeta: '', receipts: '', audit: '', probe: '', forged: '', walkthrough: '', verSummary: '' };
 
 function switchView(name) {
   currentView = name;
+  hideNotice();
   document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === name));
   document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `view-${name}`));
   const meta = VIEW_META[name] || VIEW_META.overview;
@@ -1658,12 +1933,17 @@ function switchView(name) {
 }
 
 function showNotice(title, detail, tone = 'ok') {
+  if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
   const el = document.getElementById('actionNotice');
   document.getElementById('actionNoticeMsg').innerHTML = `<strong>${esc(title)}</strong>${esc(detail)}`;
   el.className = `notice show ${tone}`;
+  if (tone === 'ok' || tone === 'ver') {
+    noticeTimer = setTimeout(() => { hideNotice(); }, 12000);
+  }
 }
 
 function hideNotice() {
+  if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
   document.getElementById('actionNotice').className = 'notice';
 }
 
@@ -1702,9 +1982,16 @@ function actionRowHtml(a) {
   let verCell = badge('Not Started', 'wait');
   if (a.ver_job_id) {
     const count = a.ver_cycles_ingested ?? 0;
-    const tone = a.ver_final === 'verified_effective' ? 'verified' : 'recorded';
-    const label = a.ver_final === 'verified_effective' ? `${count} Verified` : `${count} Probes…`;
-    verCell = badge(label, tone);
+    const req = a.ver_window_required_s ?? 10;
+    const elapsed = Number(a.ver_streak_elapsed_s ?? 0);
+    if (a.ver_final === 'verified_effective') {
+      verCell = badge(`${count} Cycles · ≥${req}s Verified`, 'verified');
+    } else if (a.ver_final) {
+      verCell = badge(`${a.ver_final} (${count})`, 'bad');
+    } else {
+      const pct = Math.min(100, Math.round((elapsed / req) * 100));
+      verCell = `<div class="ver-progress-wrap"><div class="ver-progress"><div class="ver-bar" style="width:${pct}%"></div></div><div class="ver-progress-meta">${elapsed.toFixed(1)}s / ${req}s (${count} cycles)</div></div>`;
+    }
   }
   const outcomeBadge = a.ver_final === 'verified_effective' ? badge('Containment Verified', 'verified')
     : a.ver_final ? badge(a.ver_final, 'bad')
@@ -1820,23 +2107,136 @@ function renderAudit(state) {
     : '<tr><td colspan="7" class="empty-cell">No audit events match the current filter.</td></tr>';
 }
 
-function renderProbes(p) {
+function renderWalkthrough(state) {
+  const el = document.getElementById('walkthroughSteps');
+  if (!el) return;
+  const base = state.baseline_ws01_probe;
+  const latest = state.last_ws01_probe;
+  const c = state.counters || {};
+  const step1 = Boolean(base && base._ok && base.ssh_22?.reachable && base.http_8080?.http_status === 200);
+  const step2 = Boolean((state.actions || []).some(a => a.ver_final === 'verified_effective'));
+  const step3 = Boolean(latest && latest._ok && latest.phase === 'post_containment' && !latest.ssh_22?.reachable && latest.http_8080?.http_status === 200);
+  const step4 = Boolean((c.c07_rejected ?? 0) >= 1 && state.last_forged_test?.forged_http_status === 403 && state.last_forged_test?.zero_db_writes);
+  const doneCount = [step1, step2, step3, step4].filter(Boolean).length;
+  const key = JSON.stringify([step1, step2, step3, step4]);
+  if (key === domCache.walkthrough) return;
+  domCache.walkthrough = key;
+  document.getElementById('walkthroughProgressChip').textContent = `${doneCount} / 4 steps complete`;
+  const steps = [
+    ['1. Baseline Probe', step1, 'Confirm SSH :22 open & Web :8080 HTTP 200'],
+    ['2. Block & Verify', step2, 'Apply A2 drop rule & pass 10s VER-01 check'],
+    ['3. Post-Block Probe', step3, 'Confirm SSH blocked & Web :8080 preserved'],
+    ['4. Guardrail & Tamper', step4, 'Confirm policy reject & forged HTTP 403'],
+  ];
+  el.innerHTML = steps.map(([title, done, desc]) => `
+    <div class="wt-step ${done ? 'done' : ''}">
+      <div class="wt-step-head"><span>${esc(title)}</span>${badge(done ? 'Done' : 'Pending', done ? 'verified' : 'neutral')}</div>
+      <div class="wt-step-sub">${esc(desc)}</div>
+    </div>`).join('');
+}
+
+function renderProbes(state) {
+  const base = state.baseline_ws01_probe;
+  const p = state.last_ws01_probe;
   if (!p || !p._ok) return;
-  const pKey = JSON.stringify(p);
+  const pKey = JSON.stringify([base, p]);
   if (pKey === domCache.probe) return;
   domCache.probe = pKey;
-  const ssh = p.ssh_22 || {};
-  const h = p.http_8080 || {};
-  const html = `
-    <div class="probe-tile">
-      <div class="probe-tile-head"><span>SSH (Port 22)</span>${badge(ssh.reachable ? 'Open (Reachable)' : 'Blocked', ssh.reachable ? 'wait' : 'verified')}</div>
-      <div class="probe-tile-meta">Latency: ${esc(ssh.latency_ms ?? '?')} ms${ssh.banner ? ` · ${esc(ssh.banner)}` : ` · ${esc(ssh.outcome || 'dropped')}`}</div>
-    </div>
-    <div class="probe-tile">
-      <div class="probe-tile-head"><span>Web App (Port 8080)</span>${badge(h.http_status === 200 ? 'Online (HTTP 200)' : (h.reachable ? `HTTP ${h.http_status}` : 'Unreachable'), h.http_status === 200 ? 'verified' : 'bad')}</div>
-      <div class="probe-tile-meta">Latency: ${esc(h.latency_ms ?? '?')} ms · Checked ${esc((p.probed_at_utc || '').slice(11, 19))} UTC</div>
-    </div>`;
+
+  let html = '';
+  if (base && base._ok && p.phase === 'post_containment') {
+    const bSsh = base.ssh_22 || {};
+    const aSsh = p.ssh_22 || {};
+    const bH = base.http_8080 || {};
+    const aH = p.http_8080 || {};
+    html = `
+      <div class="probe-tile">
+        <div class="probe-tile-head"><span>SSH (:22)</span>${badge(aSsh.reachable ? 'Still Open' : 'Blocked', aSsh.reachable ? 'bad' : 'verified')}</div>
+        <div class="probe-tile-meta">${bSsh.reachable ? 'Open' : 'Closed'}<span class="compare-arrow">→</span>${aSsh.reachable ? 'Open' : 'Blocked'} · ${esc(bSsh.latency_ms ?? '?')}ms → ${esc(aSsh.latency_ms ?? '?')}ms (${esc(aSsh.outcome || 'dropped')})</div>
+      </div>
+      <div class="probe-tile">
+        <div class="probe-tile-head"><span>Web App (:8080)</span>${badge(aH.http_status === 200 ? 'Preserved (200)' : `HTTP ${aH.http_status ?? 'ERR'}`, aH.http_status === 200 ? 'verified' : 'bad')}</div>
+        <div class="probe-tile-meta">HTTP ${esc(bH.http_status ?? '?')}<span class="compare-arrow">→</span>HTTP ${esc(aH.http_status ?? '?')} · ${esc(bH.latency_ms ?? '?')}ms → ${esc(aH.latency_ms ?? '?')}ms · ${esc((p.probed_at_utc || '').slice(11, 19))} UTC</div>
+      </div>`;
+  } else {
+    const ssh = p.ssh_22 || {};
+    const h = p.http_8080 || {};
+    html = `
+      <div class="probe-tile">
+        <div class="probe-tile-head"><span>SSH (Port 22) · ${p.phase === 'baseline' ? 'Baseline' : 'Latest'}</span>${badge(ssh.reachable ? 'Open (Reachable)' : 'Blocked', ssh.reachable ? 'wait' : 'verified')}</div>
+        <div class="probe-tile-meta">Latency: ${esc(ssh.latency_ms ?? '?')} ms${ssh.banner ? ` · ${esc(ssh.banner)}` : ` · ${esc(ssh.outcome || 'dropped')}`}</div>
+      </div>
+      <div class="probe-tile">
+        <div class="probe-tile-head"><span>Web App (Port 8080) · ${p.phase === 'baseline' ? 'Baseline' : 'Latest'}</span>${badge(h.http_status === 200 ? 'Online (HTTP 200)' : (h.reachable ? `HTTP ${h.http_status}` : 'Unreachable'), h.http_status === 200 ? 'verified' : 'bad')}</div>
+        <div class="probe-tile-meta">Latency: ${esc(h.latency_ms ?? '?')} ms · Checked ${esc((p.probed_at_utc || '').slice(11, 19))} UTC</div>
+      </div>`;
+  }
   document.querySelectorAll('[data-probe-slot]').forEach(el => { el.innerHTML = html; });
+}
+
+function renderReceipts(state) {
+  const body = document.getElementById('receiptsBody');
+  if (!body) return;
+  const list = state.execution_receipts || [];
+  const key = JSON.stringify(list);
+  if (key === domCache.receipts) return;
+  domCache.receipts = key;
+  document.getElementById('receiptsCountChip').innerHTML = `Receipts: <b>${list.length}</b>`;
+  body.innerHTML = list.length
+    ? list.map(rc => {
+        const signer = rc.source_attestation ? `${rc.source_attestation.issuer || 'GW-01'} · ${rc.source_attestation.key_id || '?'}` : '—';
+        const chainHandle = `#${rc.nft_rule_handle ?? '—'} · ${rc.nft_table_and_chain || '—'}`;
+        return `<tr>
+          <td><code class="nw">${esc(rc.execution_id || '—')}</code></td>
+          <td><code class="nw">${esc(rc.action_id || '—')}</code></td>
+          <td>${badge(rc.actuator_status === 'accepted_applied' ? 'accepted_applied' : (rc.actuator_status || '—'), rc.actuator_status === 'accepted_applied' ? 'recorded' : 'bad')}</td>
+          <td>${badge(rc.proof_of_containment ? 'true' : 'false (≠ Proof)', rc.proof_of_containment ? 'wait' : 'neutral')}</td>
+          <td><code>${esc(chainHandle)}</code></td>
+          <td><code>${esc((rc.execution_timestamp_utc || '—').replace('T', ' ').slice(0, 19))}</code></td>
+          <td><code>${esc(signer)}</code></td>
+        </tr>`;
+      }).join('')
+    : '<tr><td colspan="7" class="empty-cell">No execution receipts recorded yet.</td></tr>';
+}
+
+function renderVerificationSummary(state) {
+  const body = document.getElementById('verSummaryBody');
+  const badgeSlot = document.getElementById('verSummaryBadge');
+  if (!body || !badgeSlot) return;
+  const vh = state.ver_health || {};
+  const verifiedAction = (state.actions || []).find(a => a.ver_final === 'verified_effective') || (state.actions || []).find(a => a.ver_job_id);
+  const key = JSON.stringify([verifiedAction?.action_id, verifiedAction?.ver_final, verifiedAction?.ver_cycles_ingested, verifiedAction?.ver_streak_elapsed_s, verifiedAction?.ver_checks, vh, state.last_ws01_probe?.phase, state.last_ws01_probe?.ssh_22?.reachable, state.last_ws01_probe?.http_8080?.http_status]);
+  if (key === domCache.verSummary) return;
+  domCache.verSummary = key;
+
+  if (!verifiedAction) {
+    badgeSlot.innerHTML = badge('Awaiting Verification', 'neutral');
+    body.innerHTML = '<span class="mono-dim">Run Block &amp; Verify SSH Flow to populate independent verification checks and protected service continuity evidence.</span>';
+    return;
+  }
+  const ch = verifiedAction.ver_checks || {};
+  const isOk = verifiedAction.ver_final === 'verified_effective';
+  badgeSlot.innerHTML = badge(isOk ? 'Verified Effective' : 'Verification Running', isOk ? 'verified' : 'recorded');
+  const chip = (label, val) => {
+    const ok = val === 'passed' || val === 'healthy' || val === true;
+    const tone = ok ? 'pass' : (val === 'pending' || val === 'unknown' ? 'wait' : 'fail');
+    return `<span class="check-chip ${tone}">${esc(label)}: <b>${esc(String(val))}</b></span>`;
+  };
+  body.innerHTML = `
+    <div class="kv-grid">
+      <div><span>Request ID</span><code class="nw">${esc(verifiedAction.action_id)}</code></div>
+      <div><span>Verification ID</span><code class="hash-code">${esc(verifiedAction.verification_id || verifiedAction.ver_job_id || '—')}</code></div>
+      <div><span>Final Verdict</span><code class="nw">${esc(verifiedAction.ver_final || 'in_progress')}</code></div>
+      <div><span>Sustained Window</span><code class="nw">${esc(Number(verifiedAction.ver_streak_elapsed_s ?? 0).toFixed(1))}s / ${esc(verifiedAction.ver_window_required_s ?? 10)}s (${esc(verifiedAction.ver_cycles_ingested ?? 0)} cycles)</code></div>
+      <div><span>Verified At (UTC)</span><code class="nw">${esc((verifiedAction.ver_verified_at_utc || '—').replace('T', ' ').slice(0, 23))}</code></div>
+      <div><span>Verifier Signer</span><code class="nw">${esc(verifiedAction.ver_signer ? `${verifiedAction.ver_signer.issuer} · ${verifiedAction.ver_signer.key_id}` : '—')}</code></div>
+    </div>
+    <div class="check-chips">
+      ${chip('Control-Plane Readback (GW-01)', ch.control_plane || 'pending')}
+      ${chip('Data-Plane Negative Probe', ch.data_plane || 'pending')}
+      ${chip('Protected Service (APP-01:8081)', ch.application || (vh.benign_probe_partner_reachable ? 'passed' : 'unknown'))}
+      ${chip('Verifier Sensor & Clock', vh.sensor_health_status === 'healthy' && vh.clock_sync_ok ? 'healthy' : (ch.verifier_health || 'unknown'))}
+    </div>`;
 }
 
 function renderForged(f) {
@@ -1851,11 +2251,11 @@ function renderForged(f) {
       ${badge(passed ? 'Passed · Tamper Rejected' : 'Unexpected Result', passed ? 'verified' : 'bad')}
     </div>
     <div class="kv-grid">
-      <div><span>HTTP Response</span><code>HTTP ${esc(f.forged_http_status)}</code></div>
-      <div><span>Rejection Code</span><code>${esc(f.error_code || '—')}</code></div>
-      <div><span>DB Cycles Before → After</span><code>${esc(f.cycles_before)} → ${esc(f.cycles_after)}</code></div>
-      <div><span>Zero Database Writes</span><code>${esc(String(f.zero_db_writes))}</code></div>
-      <div><span>Checked At (UTC)</span><code>${esc((f.tested_at_utc || '').replace('T', ' ').slice(0, 23))}</code></div>
+      <div><span>HTTP Response</span><code class="nw">HTTP ${esc(f.forged_http_status)}</code></div>
+      <div><span>Rejection Code</span><code class="nw">${esc(f.error_code || '—')}</code></div>
+      <div><span>DB Cycles Before → After</span><code class="nw">${esc(f.cycles_before)} → ${esc(f.cycles_after)}</code></div>
+      <div><span>Zero Database Writes</span><code class="nw">${esc(String(f.zero_db_writes))}</code></div>
+      <div><span>Checked At (UTC)</span><code class="nw">${esc((f.tested_at_utc || '').replace('T', ' ').slice(0, 23))}</code></div>
     </div>`;
 }
 
@@ -1929,7 +2329,10 @@ function render(state) {
       </div>`).join('');
   }
 
-  renderProbes(p);
+  renderWalkthrough(state);
+  renderProbes(state);
+  renderReceipts(state);
+  renderVerificationSummary(state);
   renderForged(state.last_forged_test);
   renderActions(state);
 
@@ -1950,12 +2353,12 @@ function render(state) {
           const proto = (sc.protocol || 'tcp').toUpperCase();
           const applied = (r.applied_at_utc || '—').replace('T', ' ');
           return `<tr>
-            <td><code>#${esc(r.nft_rule_handle ?? r.handle ?? '—')}</code></td>
-            <td><code>${esc(r.nft_subchain || r.subchain || '—')}</code></td>
-            <td><code>${esc(r.nft_interface || r.interface || '—')}</code></td>
-            <td><code>${esc(r.target_asset_id || r.target || '—')}</code></td>
-            <td><code>${esc(sc.source_ip || '?')} → ${esc(sc.dest_ip || '?')}:${esc(sc.dest_port ?? '?')} · ${esc(proto)} · ${esc(verdict)}</code></td>
-            <td><code>${esc(applied)}</code></td>
+            <td><code class="nw">#${esc(r.nft_rule_handle ?? r.handle ?? '—')}</code></td>
+            <td><code class="nw">${esc(r.nft_subchain || r.subchain || '—')}</code></td>
+            <td><code class="nw">${esc(r.nft_interface || r.interface || '—')}</code></td>
+            <td><code class="nw">${esc(r.target_asset_id || r.target || '—')}</code></td>
+            <td><code class="nw">${esc(sc.source_ip || '?')} → ${esc(sc.dest_ip || '?')}:${esc(sc.dest_port ?? '?')} · ${esc(proto)} · ${esc(verdict)}</code></td>
+            <td><code class="nw">${esc(applied)}</code></td>
             <td><code>${esc(r.comment_tag || '—')}</code></td>
           </tr>`;
         }).join('')
@@ -1993,7 +2396,11 @@ async function openEvidenceModal(actionId) {
     const ver = d.verification || {};
     const cycles = ver.cycles || [];
     const vr = ver.result;
-    const kv = (pairs) => '<div class="kv-grid">' + pairs.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => `<div><span>${esc(k)}</span><code>${esc(v)}</code></div>`).join('') + '</div>';
+    const kv = (pairs) => '<div class="kv-grid">' + pairs.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => {
+      const s = String(v);
+      const isLong = s.length > 34 || s.startsWith('sha256:');
+      return `<div><span>${esc(k)}</span><code${isLong ? ' class="hash-code"' : ''}>${esc(s)}</code></div>`;
+    }).join('') + '</div>';
 
     let sumTone = 'wait';
     let sumText = 'This containment request is still in progress.';
@@ -2023,7 +2430,13 @@ async function openEvidenceModal(actionId) {
     }).join('') : '<tr><td colspan="6" class="empty-cell">No verification probes recorded yet.</td></tr>';
 
     const c07Tone = !g ? 'wait' : g.decision === 'ADMIT' ? 'recorded' : g.decision === 'REJECT' ? 'bad' : 'wait';
-    const authTone = !auth ? (g?.decision === 'REJECT' ? 'bad' : 'neutral') : auth.grant_recorded ? (auth.grant_expired ? 'wait' : 'recorded') : 'wait';
+    const grantConsumed = Boolean(auth?.grant_recorded && auth?.grant_expired && ex?.actuator_status === 'accepted_applied');
+    const authBadgeLabel = !auth
+      ? (g?.decision === 'REJECT' ? 'Blocked by Policy' : 'None')
+      : auth.grant_recorded
+        ? (grantConsumed ? 'Consumed (Start Window Closed)' : (auth.grant_expired ? 'Grant Expired' : 'Signed & Stored'))
+        : 'Reserved Only';
+    const authTone = !auth ? (g?.decision === 'REJECT' ? 'bad' : 'neutral') : auth.grant_recorded ? (grantConsumed ? 'recorded' : (auth.grant_expired ? 'wait' : 'recorded')) : 'wait';
     const exTone = !ex ? 'neutral' : ex.actuator_status === 'accepted_applied' ? 'recorded' : ex.actuator_status ? 'bad' : 'wait';
     const verTone = vr?.final_classification === 'verified_effective' ? 'verified' : vr ? 'bad' : 'wait';
 
@@ -2059,7 +2472,7 @@ async function openEvidenceModal(actionId) {
       </div>
 
       <div class="ev-card">
-        <div class="ev-card-head"><h3>3. Signed Authorization Grant (Ed25519)</h3>${badge(auth ? (auth.grant_recorded ? (auth.grant_expired ? 'Grant Expired' : 'Signed & Stored') : 'Reserved Only') : (g?.decision === 'REJECT' ? 'Blocked by Policy' : 'None'), authTone)}</div>
+        <div class="ev-card-head"><h3>3. Signed Authorization Grant (Ed25519)</h3>${badge(authBadgeLabel, authTone)}</div>
         <div class="ev-card-body">${auth ? kv([
           ['Attempt ID', auth.attempt_id],
           ['Authorization ID', auth.authorization_id],
@@ -2072,6 +2485,7 @@ async function openEvidenceModal(actionId) {
           ['Trust Domain', auth.grant_attestation?.trust_domain],
           ['Signature Present', auth.grant_attestation ? String(auth.grant_attestation.signature_present) : 'false'],
         ]) : '<span class="mono-dim">No authorization grant was issued for this request.</span>'}</div>
+        ${grantConsumed ? `<div class="ev-warn" style="background:var(--rec-bg);border-color:var(--rec-bd);color:#1e3a8a">The single-use grant was consumed before its 30s start deadline. The deployed nftables rule stays active for its ${esc(auth.restriction_ttl_seconds ?? 300)}s TTL.</div>` : ''}
       </div>
 
       <div class="ev-card">
@@ -2171,6 +2585,11 @@ async function refreshState() {
     const r = await fetch('/demo/api/state', { credentials: 'same-origin', cache: 'no-store' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     render(await r.json());
+    if (pendingModalAction) {
+      const mid = pendingModalAction;
+      pendingModalAction = null;
+      openEvidenceModal(mid);
+    }
   } catch (err) {
     document.getElementById('liveDot').className = 'dot err';
     document.getElementById('sbDot').className = 'dot err';
@@ -2179,6 +2598,15 @@ async function refreshState() {
   }
 }
 
+(() => {
+  const qs = new URLSearchParams(window.location.search);
+  const v = qs.get('view');
+  if (v && Object.prototype.hasOwnProperty.call(VIEW_META, v)) {
+    switchView(v);
+  }
+  const m = qs.get('modal');
+  if (m) pendingModalAction = m;
+})();
 refreshState();
 setInterval(refreshState, 1500);
 </script>
@@ -2212,10 +2640,19 @@ def _attach_routes(app: FastAPI, h: Live5VmHarness) -> None:
     def probe_ws01() -> JSONResponse:
         return JSONResponse(h.probe_ws01())
 
+    @app.get("/demo/api/evidence-manifest", include_in_schema=False)
+    def evidence_manifest(download: bool = False) -> JSONResponse:
+        headers = {"Cache-Control": "no-store"}
+        if download:
+            headers["Content-Disposition"] = 'attachment; filename="f2_5vm_live_lab_manifest.json"'
+        return JSONResponse(h.build_evidence_manifest(), headers=headers)
+
     @app.post("/demo/api/run-positive", include_in_schema=False)
-    def run_pos(trigger_c09: bool = True) -> JSONResponse:
+    def run_pos(trigger_c09: bool = True, action_id: str | None = None) -> JSONResponse:
+        if action_id is not None and not re.fullmatch(r"[A-Za-z0-9_-]{3,48}", action_id):
+            raise HTTPException(status_code=400, detail="Invalid action_id format")
         try:
-            return JSONResponse(h.run_positive(trigger_c09=trigger_c09))
+            return JSONResponse(h.run_positive(action_id=action_id, trigger_c09=trigger_c09))
         except Exception as exc:
             raise HTTPException(status_code=500, detail=str(exc)) from exc
 

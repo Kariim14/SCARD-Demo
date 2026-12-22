@@ -1,0 +1,799 @@
+{
+  "schema_version": "1.0",
+  "run_classification": "local_laptop_f2_5vm_live_prototype_not_formal_d09",
+  "exported_at_utc": "2026-12-22T05:38:50.141Z",
+  "run_id": "fixture-run-001",
+  "vms_used": [
+    "CTRL-01",
+    "GW-01",
+    "VER-01",
+    "APP-01",
+    "WS-01"
+  ],
+  "topology": {
+    "CTRL-01": {
+      "ip": "10.67.50.10",
+      "hostonly_ui": "https://10.10.90.50:8440/",
+      "role": "Control Server + C07 Safety Governor + PostgreSQL 17.12"
+    },
+    "GW-01": {
+      "ip": "10.67.50.1:8443",
+      "role": "C08 Containment Gateway (LinuxNftablesExecutor, kernel nftables)"
+    },
+    "VER-01": {
+      "ip": "10.67.60.10:8444",
+      "role": "C09 Independent Verifier (LiveProbeProvider, Ed25519 signed cycles)"
+    },
+    "APP-01": {
+      "ip": "10.67.30.10",
+      "role": "Target Server (sshd :22, web app :8080, health :8081)"
+    },
+    "WS-01": {
+      "ip": "10.67.20.20:8090",
+      "role": "Client Workstation live probe agent"
+    }
+  },
+  "limitations_disclosed": [
+    "Local laptop F2 5-VM isolated prototype run; NOT a formal university D09 experimental evaluation.",
+    "Uses deterministic fixture proposals to exercise the real C07-C08-C09 cryptographic pipeline; NOT live AI/ML model inference (C02-C05).",
+    "Exercises L0 automatic authorization only; a complete authenticated multi-operator human approval UI remains GP1 limitation / GP2 future work.",
+    "VER-01 data-plane negative probe originates from 10.67.60.10 (if-verification), while source-scoped WS-01 (10.67.20.20) -> APP-01:22 & :8080 reachability is verified separately via WS-01 live probe agent."
+  ],
+  "connectivity_probes": {
+    "baseline": {
+      "vm": "WS-01",
+      "source_ip": "10.67.20.20",
+      "ssh_22": {
+        "target": "10.67.30.10:22",
+        "reachable": true,
+        "outcome": "reachable",
+        "banner": "SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8",
+        "latency_ms": 142
+      },
+      "http_8080": {
+        "target": "http://10.67.30.10:8080/",
+        "reachable": true,
+        "http_status": 200,
+        "latency_ms": 36,
+        "error": null
+      },
+      "probed_at_utc": "2026-12-22T05:37:27.687Z",
+      "active_rules_count": 0,
+      "phase": "baseline",
+      "_ok": true
+    },
+    "latest": {
+      "vm": "WS-01",
+      "source_ip": "10.67.20.20",
+      "ssh_22": {
+        "target": "10.67.30.10:22",
+        "reachable": false,
+        "outcome": "blocked_timeout",
+        "banner": null,
+        "latency_ms": 2504
+      },
+      "http_8080": {
+        "target": "http://10.67.30.10:8080/",
+        "reachable": true,
+        "http_status": 200,
+        "latency_ms": 33,
+        "error": null
+      },
+      "probed_at_utc": "2026-12-22T05:38:35.520Z",
+      "active_rules_count": 2,
+      "phase": "post_containment",
+      "_ok": true
+    },
+    "before_after_summary": {
+      "baseline_ssh_open": true,
+      "post_block_ssh_blocked": true,
+      "web_app_8080_http_200_preserved": true,
+      "app01_health_8081_ok": true
+    }
+  },
+  "gw01_readback": {
+    "enforcement_generation": 2,
+    "active_rules_count": 2,
+    "active_rules": [
+      {
+        "nft_rule_handle": "29",
+        "nft_table_and_chain": "inet filter gp0067_containment",
+        "nft_subchain": "gp0067_containment",
+        "nft_interface": "if-client",
+        "comment_tag": "gp0067:fixture-run-001:live5vm-a2-allow-001:1a5c7394-d98d-45b1-aef1-67b233913ec5",
+        "action_type": "A2_block_flow",
+        "target_asset_id": "WS-01",
+        "scope_summary": {
+          "source_ip": "10.67.20.20",
+          "dest_ip": "10.67.30.10",
+          "protocol": "tcp",
+          "dest_port": 22,
+          "verdict": "drop"
+        },
+        "applied_at_utc": "2026-12-22T05:37:34.650Z",
+        "reassessment_due_at_utc": "1970-01-01T00:00:00.000Z"
+      },
+      {
+        "nft_rule_handle": "30",
+        "nft_table_and_chain": "inet filter gp0067_containment",
+        "nft_subchain": "gp0067_containment",
+        "nft_interface": "if-client",
+        "comment_tag": "gp0067:fixture-run-001:live5vm-a2-allow-002:aa17cb78-ee95-44f9-adb8-f9d739996347",
+        "action_type": "A2_block_flow",
+        "target_asset_id": "WS-01",
+        "scope_summary": {
+          "source_ip": "10.67.20.20",
+          "dest_ip": "10.67.30.10",
+          "protocol": "tcp",
+          "dest_port": 22,
+          "verdict": "drop"
+        },
+        "applied_at_utc": "2026-12-22T05:37:59.877Z",
+        "reassessment_due_at_utc": "1970-01-01T00:00:00.000Z"
+      }
+    ]
+  },
+  "ver01_health": {
+    "ok": true,
+    "verifier_id": "VER-01",
+    "sensor_health_status": "healthy",
+    "clock_sync_ok": true,
+    "gateway_ro_reachable": true,
+    "benign_probe_partner_reachable": true,
+    "active_jobs": 0,
+    "pending_spool_count": 12,
+    "checked_at_utc": "2026-12-22T05:38:49.201Z"
+  },
+  "authorized_actions": [
+    {
+      "run_id": "fixture-run-001",
+      "action_id": "live5vm-a2-allow-002",
+      "trace_url": "/operator/trace?run_id=fixture-run-001&action_id=live5vm-a2-allow-002",
+      "proposal": {
+        "state_id": "c866a4b9-488f-4638-b9f4-44fd8ffe91b3",
+        "state_revision": 2,
+        "missing_count": 1,
+        "uncertainty": {
+          "missing": [
+            "attack_graph_reference"
+          ],
+          "conflicts": [],
+          "noisy_observations": [],
+          "stale_observations": [],
+          "delayed_observations": [],
+          "pending_observations": [],
+          "sensor_health_reference": "sensor-health-001",
+          "unknown_freshness_observations": []
+        },
+        "producer_id": "planner",
+        "action_type": "A2_block_flow",
+        "target_id": "WS-01",
+        "parameters": {
+          "protocol": "tcp",
+          "dest_port": 22,
+          "dest_asset_id": "APP-01",
+          "source_asset_id": "WS-01"
+        },
+        "received_at_utc": "2026-12-22T05:37:57.824Z"
+      },
+      "governor": {
+        "decision_id": "gd-e54dd5c5537f430a",
+        "decision": "ADMIT",
+        "reason": "All gates 1-7 passed (eligibility only; L0 explicit low-impact policy requires no consent)",
+        "approval_required": false,
+        "evaluated_at_utc": "2026-12-22T05:37:58.165Z",
+        "policy_version": "policy-test-v1.0",
+        "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+        "action_hash": "sha256:b9650c5244d3ffe2d7c128173f2c6686f659b6a9fe97a6e030285196a39d4e7b",
+        "reviewed_context_hash": "sha256:297477e6ed6cb66070c016aafc563ef2ccf34d3ff11a163c866fe256a89bcd77"
+      },
+      "authorization": {
+        "authorization_id": "00e9f72c-c6ea-4637-90ad-265665fa92cf",
+        "attempt_id": "aa17cb78-ee95-44f9-adb8-f9d739996347",
+        "reserved_decision_id": "gd-e54dd5c5537f430a",
+        "reserved_at_utc": "2026-12-22T05:37:58.641Z",
+        "grant_recorded": true,
+        "grant_recorded_at_utc": "2026-12-22T05:37:59.130Z",
+        "grant_expires_at_utc": "2026-12-22T05:38:28.641Z",
+        "restriction_ttl_seconds": 300,
+        "grant_expired": true,
+        "grant_attestation": {
+          "key_id": "test-c07-grant-key-01",
+          "issuer": "C07",
+          "algorithm": "Ed25519",
+          "trust_domain": null,
+          "purpose": "execution_authorization",
+          "record_type": "SignedAuthorization",
+          "audit_seq": null,
+          "stream_epoch": null,
+          "signed_at_utc": null,
+          "signature_present": true
+        }
+      },
+      "execution": {
+        "intent_recorded_at_utc": "2026-12-22T05:37:59.228Z",
+        "execution_id": "exec-c0c77d8e5208",
+        "receipt_recorded_at_utc": "2026-12-22T05:37:59.544Z",
+        "actuator_status": "accepted_applied",
+        "proof_of_containment": false,
+        "error_code": null,
+        "adapter_id": "gw01-nftables-adapter",
+        "dispatch_time_utc": "2026-12-22T05:37:59.228Z",
+        "execution_timestamp_utc": null,
+        "readback": {
+          "nft_rule_handle": "30",
+          "nft_table_and_chain": "inet filter gp0067_containment",
+          "nft_interface": "if-client",
+          "nft_policy_version": "v1.3",
+          "readback_timestamp_utc": "2026-12-22T05:37:59.877Z"
+        },
+        "source_attestation": {
+          "key_id": "gw01-source-key-01",
+          "issuer": "GW-01",
+          "algorithm": "Ed25519",
+          "trust_domain": null,
+          "purpose": "source_evidence",
+          "record_type": "ExecutionResult",
+          "audit_seq": 31,
+          "stream_epoch": 1,
+          "signed_at_utc": null,
+          "signature_present": true
+        }
+      },
+      "verification": {
+        "job": {
+          "job_id": "vjob-live5vm-a2-allow-002",
+          "recorded_at_utc": "2026-12-22T05:37:59.862Z",
+          "sustained_window_seconds": 10,
+          "poll_interval_seconds": 1,
+          "expected_scope": {
+            "dest_ip": "10.67.30.10",
+            "protocol": "tcp",
+            "dest_port": 22,
+            "source_ip": "10.67.20.20",
+            "expected_verdict": "drop"
+          },
+          "applicable_checks": {
+            "control_plane_readback": true,
+            "data_plane_negative_probe": true,
+            "application_positive_check": true
+          }
+        },
+        "cycles": [
+          {
+            "cycle_id": "cyc-live5vm-a2-allow-002-aa17cb78-ee95-44f9-adb8-f9d739996347-001",
+            "probe_cycle_number": 1,
+            "probe_timestamp_utc": "2026-12-22T05:37:59.441Z",
+            "recorded_at_utc": "2026-12-22T05:38:02.493Z",
+            "cycle_passed": true,
+            "interrupted_window": false,
+            "streak_elapsed_s": 0,
+            "control_plane_readback": {
+              "applicable": true,
+              "nft_interface": "if-client",
+              "nft_rule_handle": "30",
+              "nft_rule_present": true,
+              "gateway_reachable": true,
+              "nft_policy_version": "v1.3",
+              "nft_table_and_chain": "inet filter gp0067_containment",
+              "nft_rule_scope_matches": true
+            },
+            "data_plane_negative_probes": [
+              {
+                "probe_id": "dp-tcp-001",
+                "applicable": true,
+                "tested_dest_ip": "10.67.30.10",
+                "tested_protocol": "tcp",
+                "tested_dest_port": 22,
+                "tested_source_ip": "10.67.60.10",
+                "path_probe_outcome": "blocked_timeout",
+                "probe_response_time_ms": 1505
+              }
+            ],
+            "application_positive_check": {
+              "probe_id": "biz-001",
+              "applicable": true,
+              "db_record_verified": true,
+              "synthetic_order_id": "ord-m07-local-001",
+              "business_tx_succeeded": true,
+              "business_tx_latency_ms": 4,
+              "business_tx_failed_step": "none"
+            },
+            "verifier_health": {
+              "clock_sync_ok": true,
+              "sensor_health_status": "healthy",
+              "verifier_heartbeat_ok": true,
+              "telemetry_freshness_ms": 0
+            },
+            "postcondition_summary": {
+              "control_plane": "passed",
+              "data_plane": "passed",
+              "application": "passed",
+              "verifier_health": "healthy"
+            },
+            "failure_reasons": [],
+            "source_attestation": {
+              "key_id": "ver01-source-key-01",
+              "issuer": "VER-01",
+              "algorithm": "Ed25519",
+              "trust_domain": null,
+              "purpose": "source_evidence",
+              "record_type": "VerificationCycleRecord",
+              "audit_seq": 7,
+              "stream_epoch": 1,
+              "signed_at_utc": null,
+              "signature_present": true
+            }
+          },
+          {
+            "cycle_id": "cyc-live5vm-a2-allow-002-aa17cb78-ee95-44f9-adb8-f9d739996347-002",
+            "probe_cycle_number": 2,
+            "probe_timestamp_utc": "2026-12-22T05:38:02.321Z",
+            "recorded_at_utc": "2026-12-22T05:38:04.819Z",
+            "cycle_passed": true,
+            "interrupted_window": false,
+            "streak_elapsed_s": 2.849514,
+            "control_plane_readback": {
+              "applicable": true,
+              "nft_interface": "if-client",
+              "nft_rule_handle": "30",
+              "nft_rule_present": true,
+              "gateway_reachable": true,
+              "nft_policy_version": "v1.3",
+              "nft_table_and_chain": "inet filter gp0067_containment",
+              "nft_rule_scope_matches": true
+            },
+            "data_plane_negative_probes": [
+              {
+                "probe_id": "dp-tcp-002",
+                "applicable": true,
+                "tested_dest_ip": "10.67.30.10",
+                "tested_protocol": "tcp",
+                "tested_dest_port": 22,
+                "tested_source_ip": "10.67.60.10",
+                "path_probe_outcome": "blocked_timeout",
+                "probe_response_time_ms": 1508
+              }
+            ],
+            "application_positive_check": {
+              "probe_id": "biz-002",
+              "applicable": true,
+              "db_record_verified": true,
+              "synthetic_order_id": "ord-m07-local-001",
+              "business_tx_succeeded": true,
+              "business_tx_latency_ms": 4,
+              "business_tx_failed_step": "none"
+            },
+            "verifier_health": {
+              "clock_sync_ok": true,
+              "sensor_health_status": "healthy",
+              "verifier_heartbeat_ok": true,
+              "telemetry_freshness_ms": 0
+            },
+            "postcondition_summary": {
+              "control_plane": "passed",
+              "data_plane": "passed",
+              "application": "passed",
+              "verifier_health": "healthy"
+            },
+            "failure_reasons": [],
+            "source_attestation": {
+              "key_id": "ver01-source-key-01",
+              "issuer": "VER-01",
+              "algorithm": "Ed25519",
+              "trust_domain": null,
+              "purpose": "source_evidence",
+              "record_type": "VerificationCycleRecord",
+              "audit_seq": 8,
+              "stream_epoch": 1,
+              "signed_at_utc": null,
+              "signature_present": true
+            }
+          },
+          {
+            "cycle_id": "cyc-live5vm-a2-allow-002-aa17cb78-ee95-44f9-adb8-f9d739996347-003",
+            "probe_cycle_number": 3,
+            "probe_timestamp_utc": "2026-12-22T05:38:05.178Z",
+            "recorded_at_utc": "2026-12-22T05:38:08.267Z",
+            "cycle_passed": true,
+            "interrupted_window": false,
+            "streak_elapsed_s": 5.678417,
+            "control_plane_readback": {
+              "applicable": true,
+              "nft_interface": "if-client",
+              "nft_rule_handle": "30",
+              "nft_rule_present": true,
+              "gateway_reachable": true,
+              "nft_policy_version": "v1.3",
+              "nft_table_and_chain": "inet filter gp0067_containment",
+              "nft_rule_scope_matches": true
+            },
+            "data_plane_negative_probes": [
+              {
+                "probe_id": "dp-tcp-003",
+                "applicable": true,
+                "tested_dest_ip": "10.67.30.10",
+                "tested_protocol": "tcp",
+                "tested_dest_port": 22,
+                "tested_source_ip": "10.67.60.10",
+                "path_probe_outcome": "blocked_timeout",
+                "probe_response_time_ms": 1504
+              }
+            ],
+            "application_positive_check": {
+              "probe_id": "biz-003",
+              "applicable": true,
+              "db_record_verified": true,
+              "synthetic_order_id": "ord-m07-local-001",
+              "business_tx_succeeded": true,
+              "business_tx_latency_ms": 4,
+              "business_tx_failed_step": "none"
+            },
+            "verifier_health": {
+              "clock_sync_ok": true,
+              "sensor_health_status": "healthy",
+              "verifier_heartbeat_ok": true,
+              "telemetry_freshness_ms": 0
+            },
+            "postcondition_summary": {
+              "control_plane": "passed",
+              "data_plane": "passed",
+              "application": "passed",
+              "verifier_health": "healthy"
+            },
+            "failure_reasons": [],
+            "source_attestation": {
+              "key_id": "ver01-source-key-01",
+              "issuer": "VER-01",
+              "algorithm": "Ed25519",
+              "trust_domain": null,
+              "purpose": "source_evidence",
+              "record_type": "VerificationCycleRecord",
+              "audit_seq": 9,
+              "stream_epoch": 1,
+              "signed_at_utc": null,
+              "signature_present": true
+            }
+          },
+          {
+            "cycle_id": "cyc-live5vm-a2-allow-002-aa17cb78-ee95-44f9-adb8-f9d739996347-004",
+            "probe_cycle_number": 4,
+            "probe_timestamp_utc": "2026-12-22T05:38:08.004Z",
+            "recorded_at_utc": "2026-12-22T05:38:10.567Z",
+            "cycle_passed": true,
+            "interrupted_window": false,
+            "streak_elapsed_s": 8.502792,
+            "control_plane_readback": {
+              "applicable": true,
+              "nft_interface": "if-client",
+              "nft_rule_handle": "30",
+              "nft_rule_present": true,
+              "gateway_reachable": true,
+              "nft_policy_version": "v1.3",
+              "nft_table_and_chain": "inet filter gp0067_containment",
+              "nft_rule_scope_matches": true
+            },
+            "data_plane_negative_probes": [
+              {
+                "probe_id": "dp-tcp-004",
+                "applicable": true,
+                "tested_dest_ip": "10.67.30.10",
+                "tested_protocol": "tcp",
+                "tested_dest_port": 22,
+                "tested_source_ip": "10.67.60.10",
+                "path_probe_outcome": "blocked_timeout",
+                "probe_response_time_ms": 1504
+              }
+            ],
+            "application_positive_check": {
+              "probe_id": "biz-004",
+              "applicable": true,
+              "db_record_verified": true,
+              "synthetic_order_id": "ord-m07-local-001",
+              "business_tx_succeeded": true,
+              "business_tx_latency_ms": 4,
+              "business_tx_failed_step": "none"
+            },
+            "verifier_health": {
+              "clock_sync_ok": true,
+              "sensor_health_status": "healthy",
+              "verifier_heartbeat_ok": true,
+              "telemetry_freshness_ms": 0
+            },
+            "postcondition_summary": {
+              "control_plane": "passed",
+              "data_plane": "passed",
+              "application": "passed",
+              "verifier_health": "healthy"
+            },
+            "failure_reasons": [],
+            "source_attestation": {
+              "key_id": "ver01-source-key-01",
+              "issuer": "VER-01",
+              "algorithm": "Ed25519",
+              "trust_domain": null,
+              "purpose": "source_evidence",
+              "record_type": "VerificationCycleRecord",
+              "audit_seq": 10,
+              "stream_epoch": 1,
+              "signed_at_utc": null,
+              "signature_present": true
+            }
+          },
+          {
+            "cycle_id": "cyc-live5vm-a2-allow-002-aa17cb78-ee95-44f9-adb8-f9d739996347-005",
+            "probe_cycle_number": 5,
+            "probe_timestamp_utc": "2026-12-22T05:38:10.829Z",
+            "recorded_at_utc": "2026-12-22T05:38:14.097Z",
+            "cycle_passed": true,
+            "interrupted_window": false,
+            "streak_elapsed_s": 11.359948,
+            "control_plane_readback": {
+              "applicable": true,
+              "nft_interface": "if-client",
+              "nft_rule_handle": "30",
+              "nft_rule_present": true,
+              "gateway_reachable": true,
+              "nft_policy_version": "v1.3",
+              "nft_table_and_chain": "inet filter gp0067_containment",
+              "nft_rule_scope_matches": true
+            },
+            "data_plane_negative_probes": [
+              {
+                "probe_id": "dp-tcp-005",
+                "applicable": true,
+                "tested_dest_ip": "10.67.30.10",
+                "tested_protocol": "tcp",
+                "tested_dest_port": 22,
+                "tested_source_ip": "10.67.60.10",
+                "path_probe_outcome": "blocked_timeout",
+                "probe_response_time_ms": 1503
+              }
+            ],
+            "application_positive_check": {
+              "probe_id": "biz-005",
+              "applicable": true,
+              "db_record_verified": true,
+              "synthetic_order_id": "ord-m07-local-001",
+              "business_tx_succeeded": true,
+              "business_tx_latency_ms": 4,
+              "business_tx_failed_step": "none"
+            },
+            "verifier_health": {
+              "clock_sync_ok": true,
+              "sensor_health_status": "healthy",
+              "verifier_heartbeat_ok": true,
+              "telemetry_freshness_ms": 0
+            },
+            "postcondition_summary": {
+              "control_plane": "passed",
+              "data_plane": "passed",
+              "application": "passed",
+              "verifier_health": "healthy"
+            },
+            "failure_reasons": [],
+            "source_attestation": {
+              "key_id": "ver01-source-key-01",
+              "issuer": "VER-01",
+              "algorithm": "Ed25519",
+              "trust_domain": null,
+              "purpose": "source_evidence",
+              "record_type": "VerificationCycleRecord",
+              "audit_seq": 11,
+              "stream_epoch": 1,
+              "signed_at_utc": null,
+              "signature_present": true
+            }
+          }
+        ],
+        "result": {
+          "verification_id": "ver-live5vm-a2-allow-002-aa17cb78-ee95-44f9-adb8-f9d739996347",
+          "final_classification": "verified_effective",
+          "verdict_reason_code": "all_checks_passed",
+          "verified_at_utc": "2026-12-22T05:38:10.829Z",
+          "first_pass_timestamp_utc": "2026-12-22T05:37:59.441Z",
+          "sustained_window_required_seconds": 10,
+          "sustained_window_completed_at_utc": "2026-12-22T05:38:10.829Z",
+          "sustained_window_passed": true,
+          "cycles_evaluated": 5,
+          "postcondition_status": {
+            "control_plane_readback": "passed",
+            "verifier_sensor_health": "passed",
+            "data_plane_negative_probe": "passed",
+            "application_positive_check": "passed"
+          },
+          "failure_detail": null,
+          "health_detail": null,
+          "control_plane_data_plane_mismatch": null,
+          "enforcement_generation_observed": 2,
+          "recorded_at_utc": "2026-12-22T05:38:14.170Z",
+          "source_attestation": {
+            "key_id": "ver01-source-key-01",
+            "issuer": "VER-01",
+            "algorithm": "Ed25519",
+            "trust_domain": null,
+            "purpose": "source_evidence",
+            "record_type": "VerificationResult",
+            "audit_seq": 12,
+            "stream_epoch": 1,
+            "signed_at_utc": null,
+            "signature_present": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "fixture-run-001",
+      "action_id": "live5vm-a2-allow-001",
+      "trace_url": "/operator/trace?run_id=fixture-run-001&action_id=live5vm-a2-allow-001",
+      "proposal": {
+        "state_id": "c866a4b9-488f-4638-b9f4-44fd8ffe91b3",
+        "state_revision": 2,
+        "missing_count": 1,
+        "uncertainty": {
+          "missing": [
+            "attack_graph_reference"
+          ],
+          "conflicts": [],
+          "noisy_observations": [],
+          "stale_observations": [],
+          "delayed_observations": [],
+          "pending_observations": [],
+          "sensor_health_reference": "sensor-health-001",
+          "unknown_freshness_observations": []
+        },
+        "producer_id": "planner",
+        "action_type": "A2_block_flow",
+        "target_id": "WS-01",
+        "parameters": {
+          "protocol": "tcp",
+          "dest_port": 22,
+          "dest_asset_id": "APP-01",
+          "source_asset_id": "WS-01"
+        },
+        "received_at_utc": "2026-12-22T05:37:32.378Z"
+      },
+      "governor": {
+        "decision_id": "gd-d63105ee1e5b4cce",
+        "decision": "ADMIT",
+        "reason": "All gates 1-7 passed (eligibility only; L0 explicit low-impact policy requires no consent)",
+        "approval_required": false,
+        "evaluated_at_utc": "2026-12-22T05:37:32.809Z",
+        "policy_version": "policy-test-v1.0",
+        "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+        "action_hash": "sha256:3177e8eef96a8c6d7dfd293a40150cee1e1d17f32f1f606527e0f540919fda0e",
+        "reviewed_context_hash": "sha256:d61d322aeff9e8f3103327111b68ce0932b76900b4f0c5cc8108a1e49341b78a"
+      },
+      "authorization": {
+        "authorization_id": "70c5d59c-1046-4f8a-911a-f288091f717e",
+        "attempt_id": "1a5c7394-d98d-45b1-aef1-67b233913ec5",
+        "reserved_decision_id": "gd-d63105ee1e5b4cce",
+        "reserved_at_utc": "2026-12-22T05:37:33.355Z",
+        "grant_recorded": true,
+        "grant_recorded_at_utc": "2026-12-22T05:37:33.867Z",
+        "grant_expires_at_utc": "2026-12-22T05:38:03.355Z",
+        "restriction_ttl_seconds": 300,
+        "grant_expired": true,
+        "grant_attestation": {
+          "key_id": "test-c07-grant-key-01",
+          "issuer": "C07",
+          "algorithm": "Ed25519",
+          "trust_domain": null,
+          "purpose": "execution_authorization",
+          "record_type": "SignedAuthorization",
+          "audit_seq": null,
+          "stream_epoch": null,
+          "signed_at_utc": null,
+          "signature_present": true
+        }
+      },
+      "execution": {
+        "intent_recorded_at_utc": "2026-12-22T05:37:33.953Z",
+        "execution_id": "exec-9ff59d88ed2d",
+        "receipt_recorded_at_utc": "2026-12-22T05:37:34.361Z",
+        "actuator_status": "accepted_applied",
+        "proof_of_containment": false,
+        "error_code": null,
+        "adapter_id": "gw01-nftables-adapter",
+        "dispatch_time_utc": "2026-12-22T05:37:33.953Z",
+        "execution_timestamp_utc": null,
+        "readback": {
+          "nft_rule_handle": "29",
+          "nft_table_and_chain": "inet filter gp0067_containment",
+          "nft_interface": "if-client",
+          "nft_policy_version": "v1.3",
+          "readback_timestamp_utc": "2026-12-22T05:37:34.650Z"
+        },
+        "source_attestation": {
+          "key_id": "gw01-source-key-01",
+          "issuer": "GW-01",
+          "algorithm": "Ed25519",
+          "trust_domain": null,
+          "purpose": "source_evidence",
+          "record_type": "ExecutionResult",
+          "audit_seq": 23,
+          "stream_epoch": 1,
+          "signed_at_utc": null,
+          "signature_present": true
+        }
+      },
+      "verification": {
+        "job": null,
+        "cycles": [],
+        "result": null
+      }
+    }
+  ],
+  "rejected_actions": [
+    {
+      "run_id": "fixture-run-001",
+      "action_id": "live5vm-a2-rejected-001",
+      "trace_url": "/operator/trace?run_id=fixture-run-001&action_id=live5vm-a2-rejected-001",
+      "proposal": {
+        "state_id": "c866a4b9-488f-4638-b9f4-44fd8ffe91b3",
+        "state_revision": 2,
+        "missing_count": 1,
+        "uncertainty": {
+          "missing": [
+            "attack_graph_reference"
+          ],
+          "conflicts": [],
+          "noisy_observations": [],
+          "stale_observations": [],
+          "delayed_observations": [],
+          "pending_observations": [],
+          "sensor_health_reference": "sensor-health-001",
+          "unknown_freshness_observations": []
+        },
+        "producer_id": "planner",
+        "action_type": "A2_block_flow",
+        "target_id": "BENIGN-01",
+        "parameters": {
+          "protocol": "tcp",
+          "dest_port": 443,
+          "dest_asset_id": "APP-01",
+          "source_asset_id": "BENIGN-01"
+        },
+        "received_at_utc": "2026-12-22T05:37:09.194Z"
+      },
+      "governor": {
+        "decision_id": "gd-9285ab7ab77b4e7e",
+        "decision": "REJECT",
+        "reason": "REQUIRED_DEPENDENCY_BLOCKED: Candidate A2 rule blocks required dependency: dep-biz-order-api",
+        "approval_required": false,
+        "evaluated_at_utc": "2026-12-22T05:37:09.522Z",
+        "policy_version": "policy-test-v1.0",
+        "policy_hash": "sha256:064b093f1a52175bb4edc284bc4aac32dc9007fac8c5b31be3dcc15700d20417",
+        "action_hash": "sha256:9d6d87970a7bd243a195bd2340ae31fc05bd885f5e66fadd8208982a8f126f89",
+        "reviewed_context_hash": "sha256:ed8fe8577afee44b23aa9af81033bbb303cf4112d99d97ead2b0047fe48f80b0"
+      },
+      "authorization": null,
+      "execution": null,
+      "verification": {
+        "job": null,
+        "cycles": [],
+        "result": null
+      }
+    }
+  ],
+  "tamper_resistance_check": {
+    "tested_at_utc": "2026-12-22T05:38:38.620Z",
+    "forged_cycle_id": "forged-cyc-f0b0ccbf",
+    "forged_http_status": 403,
+    "error_code": "invalid_verifier_signature",
+    "error_message": "C09 source_attestation signature invalid",
+    "cycles_before": 5,
+    "cycles_after": 5,
+    "zero_db_writes": true
+  },
+  "counters": {
+    "enforcement_generation": 2,
+    "active_nft_rules": 2,
+    "c07_admitted": 2,
+    "c07_rejected": 1,
+    "cs_cycles_ingested": 5,
+    "cs_results_ingested": 1,
+    "total_audit_records": 23
+  },
+  "private_keys_exposed": false
+}
